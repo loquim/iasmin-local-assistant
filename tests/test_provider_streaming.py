@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from core.provider import KoboldCppClient
+from core.provider import KoboldCppClient, ProviderError
 
 
 class FakeStreamingResponse:
@@ -56,39 +56,65 @@ class StreamingProviderTests(unittest.TestCase):
         payload = json.loads(request.data.decode("utf-8"))
         self.assertTrue(payload["stream"])
         self.assertEqual(request.get_header("Accept"), "text/event-stream")
+        self.assertEqual(mock_urlopen.call_count, 1)
 
     @patch("core.provider.urlopen")
-    def test_reasoning_only_stream_falls_back_without_exposing_reasoning(self, mock_urlopen):
-        stream_response = FakeStreamingResponse([
+    def test_reasoning_only_stream_fails_without_second_generation(self, mock_urlopen):
+        mock_urlopen.return_value = FakeStreamingResponse([
             sse_line({"choices": [{"delta": {"reasoning_content": "pensamento oculto"}}]}),
             b"data: [DONE]\n",
         ])
-        complete_payload = {
-            "choices": [{
-                "message": {
-                    "role": "assistant",
-                    "content": "Resposta final para o usuário."
-                }
-            }]
-        }
-        complete_response = FakeStreamingResponse([
-            json.dumps(complete_payload).encode("utf-8")
+        received = []
+
+        with self.assertRaisesRegex(ProviderError, "Nenhuma segunda geração"):
+            self.client.chat(
+                [{"role": "user", "content": "Diga oi"}],
+                on_token=received.append,
+            )
+
+        self.assertEqual(received, [])
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+    @patch("core.provider.urlopen")
+    def test_think_tags_are_removed_even_when_split_between_chunks(self, mock_urlopen):
+        mock_urlopen.return_value = FakeStreamingResponse([
+            sse_line({"choices": [{"delta": {"content": "Olá! "}}]}),
+            sse_line({"choices": [{"delta": {"content": "<thi"}}]}),
+            sse_line({"choices": [{"delta": {"content": "nk>raciocínio privado"}}]}),
+            sse_line({"choices": [{"delta": {"content": " não exibir</thi"}}]}),
+            sse_line({"choices": [{"delta": {"content": "nk> Tudo certo por aqui."}}]}),
+            b"data: [DONE]\n",
         ])
-        mock_urlopen.side_effect = [stream_response, complete_response]
         received = []
 
         answer = self.client.chat(
-            [{"role": "user", "content": "Diga oi"}],
+            [{"role": "user", "content": "Como vai?"}],
             on_token=received.append,
         )
 
-        self.assertEqual(answer, "Resposta final para o usuário.")
-        self.assertEqual(received, ["Resposta final para o usuário."])
-        self.assertNotIn("pensamento oculto", "".join(received))
-        self.assertEqual(mock_urlopen.call_count, 2)
-        fallback_request = mock_urlopen.call_args.args[0]
-        fallback_payload = json.loads(fallback_request.data.decode("utf-8"))
-        self.assertFalse(fallback_payload["stream"])
+        self.assertEqual(answer, "Olá!  Tudo certo por aqui.")
+        self.assertEqual("".join(received), answer)
+        self.assertNotIn("raciocínio privado", "".join(received))
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+    @patch("core.provider.urlopen")
+    def test_non_stream_response_also_removes_think_block(self, mock_urlopen):
+        payload = {
+            "choices": [{
+                "message": {
+                    "role": "assistant",
+                    "content": "<think>análise interna</think>Resposta final."
+                }
+            }]
+        }
+        mock_urlopen.return_value = FakeStreamingResponse([
+            json.dumps(payload).encode("utf-8")
+        ])
+
+        answer = self.client.chat([{"role": "user", "content": "Diga oi"}])
+
+        self.assertEqual(answer, "Resposta final.")
+        self.assertEqual(mock_urlopen.call_count, 1)
 
 
 if __name__ == "__main__":

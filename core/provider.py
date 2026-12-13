@@ -10,6 +10,69 @@ class ProviderError(RuntimeError):
     """Falha ao comunicar com o modelo local."""
 
 
+class _ReasoningTagFilter:
+    """Remove blocos <think> mesmo quando as tags chegam divididas entre chunks."""
+
+    OPEN_TAG = "<think>"
+    CLOSE_TAG = "</think>"
+
+    def __init__(self):
+        self._buffer = ""
+        self._inside_reasoning = False
+
+    def feed(self, text: str) -> str:
+        self._buffer += text
+        output: list[str] = []
+
+        while self._buffer:
+            lowered = self._buffer.lower()
+
+            if self._inside_reasoning:
+                close_at = lowered.find(self.CLOSE_TAG)
+                if close_at < 0:
+                    keep = len(self.CLOSE_TAG) - 1
+                    self._buffer = self._buffer[-keep:] if keep else ""
+                    break
+                self._buffer = self._buffer[close_at + len(self.CLOSE_TAG):]
+                self._inside_reasoning = False
+                continue
+
+            open_at = lowered.find(self.OPEN_TAG)
+            if open_at >= 0:
+                output.append(self._buffer[:open_at])
+                self._buffer = self._buffer[open_at + len(self.OPEN_TAG):]
+                self._inside_reasoning = True
+                continue
+
+            possible_tag = 0
+            max_suffix = min(len(self._buffer), len(self.OPEN_TAG) - 1)
+            for size in range(max_suffix, 0, -1):
+                if lowered.endswith(self.OPEN_TAG[:size]):
+                    possible_tag = size
+                    break
+
+            safe_length = len(self._buffer) - possible_tag
+            if safe_length:
+                output.append(self._buffer[:safe_length])
+                self._buffer = self._buffer[safe_length:]
+            break
+
+        return "".join(output)
+
+    def finish(self) -> str:
+        if self._inside_reasoning:
+            self._buffer = ""
+            return ""
+        remaining = self._buffer
+        self._buffer = ""
+        return remaining
+
+
+def _strip_reasoning_tags(text: str) -> str:
+    filter_ = _ReasoningTagFilter()
+    return (filter_.feed(text) + filter_.finish()).strip()
+
+
 class KoboldCppClient:
     def __init__(
         self,
@@ -79,12 +142,12 @@ class KoboldCppClient:
         try:
             data = json.loads(raw.decode("utf-8"))
             message = data["choices"][0]["message"]
-            content = self._extract_text(message.get("content", "")).strip()
+            content = _strip_reasoning_tags(self._extract_text(message.get("content", "")))
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
             raise ProviderError("A resposta da API local veio em um formato inesperado.") from exc
 
         if not content:
-            raise ProviderError("O modelo retornou uma resposta vazia.")
+            raise ProviderError("O modelo não retornou texto final; conteúdo de raciocínio foi descartado.")
         return content
 
     def chat(
@@ -92,11 +155,11 @@ class KoboldCppClient:
         messages: list[dict],
         on_token: Callable[[str], None] | None = None,
     ) -> str:
-        """Gera resposta e, quando informado, envia cada bloco final ao callback.
+        """Gera resposta e envia somente texto final ao callback.
 
-        Raciocínio interno enviado separadamente como reasoning_content nunca é exibido.
-        Se o servidor terminar o SSE sem enviar texto final, uma chamada normal é usada
-        como fallback para que o usuário ainda receba a resposta.
+        Campos reasoning_content e blocos <think> nunca são exibidos nem salvos.
+        Não inicia uma segunda geração automática quando o SSE termina sem resposta,
+        evitando processar o mesmo prompt duas vezes.
         """
         if on_token is None:
             return self._chat_complete(messages)
@@ -105,14 +168,11 @@ class KoboldCppClient:
         with self._request(payload, "text/event-stream") as response:
             answer = self._read_stream(response, on_token)
 
-        if answer:
-            return answer
-
-        # Alguns modelos enviam reasoning_content separado e podem não emitir
-        # delta.content no fluxo. Não exibimos o raciocínio; tentamos obter a
-        # resposta final pela rota não-streaming em vez de falhar silenciosamente.
-        answer = self._chat_complete(messages)
-        on_token(answer)
+        if not answer:
+            raise ProviderError(
+                "O KoboldCpp encerrou o streaming sem enviar texto final. "
+                "Nenhuma segunda geração foi iniciada para evitar duplicar o processamento."
+            )
         return answer
 
     def _read_stream(
@@ -121,6 +181,7 @@ class KoboldCppClient:
         on_token: Callable[[str], None],
     ) -> str:
         parts: list[str] = []
+        reasoning_filter = _ReasoningTagFilter()
 
         for raw_line in response:
             line = raw_line.decode("utf-8", errors="replace").strip()
@@ -143,15 +204,20 @@ class KoboldCppClient:
 
             for choice in chunk.get("choices", []):
                 delta = choice.get("delta") or {}
-                # reasoning_content é separado do texto final nos modelos de raciocínio.
-                # Ele não deve ser exibido como resposta ao usuário.
                 text = self._extract_text(delta.get("content", ""))
                 if not text and "message" in choice:
                     text = self._extract_text((choice.get("message") or {}).get("content", ""))
                 if not text and "text" in choice:
                     text = self._extract_text(choice.get("text", ""))
                 if text:
-                    parts.append(text)
-                    on_token(text)
+                    visible = reasoning_filter.feed(text)
+                    if visible:
+                        parts.append(visible)
+                        on_token(visible)
+
+        tail = reasoning_filter.finish()
+        if tail:
+            parts.append(tail)
+            on_token(tail)
 
         return "".join(parts).strip()

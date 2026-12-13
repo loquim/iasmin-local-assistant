@@ -31,13 +31,11 @@ class ConversationHistoryTests(unittest.TestCase):
         first_run.provider = first_provider
         first_run.respond("Meu projeto se chama Eco-Terraform.")
 
-        # Simula fechar e reabrir a aplicação, mantendo o mesmo banco SQLite.
         second_run = IasminAssistant(self.config)
         second_provider = FakeProvider("Você mencionou Eco-Terraform.")
         second_run.provider = second_provider
         second_run.respond("Qual é o nome do meu projeto?")
 
-        self.assertIsNotNone(second_provider.messages)
         user_history = [
             item["content"]
             for item in second_provider.messages
@@ -52,13 +50,11 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Você mencionou Eco-Terraform.", assistant_history)
         self.assertIn("Qual é o nome do meu projeto?", user_history)
 
-
-    def test_full_history_is_sent_even_beyond_display_window(self):
+    def test_model_context_is_limited_to_configured_recent_window(self):
         assistant = IasminAssistant(self.config)
-        provider = FakeProvider("Histórico mantido.")
+        provider = FakeProvider("Histórico recente mantido.")
         assistant.provider = provider
 
-        # Ultrapassa a janela de exibição configurada (12 mensagens).
         for index in range(20):
             assistant.memory.add_message(
                 assistant.conversation_id,
@@ -72,10 +68,14 @@ class ConversationHistoryTests(unittest.TestCase):
             )
 
         assistant.respond("Esta é a mensagem mais recente.")
-        contents = [item["content"] for item in provider.messages]
+        context = [
+            item for item in provider.messages
+            if item["role"] != "system"
+        ]
+        contents = [item["content"] for item in context]
 
-        self.assertIn("Mensagem antiga do usuário 0.", contents)
-        self.assertIn("Resposta antiga da Iasmin 0.", contents)
+        self.assertEqual(len(context), self.config.history_messages)
+        self.assertNotIn("Mensagem antiga do usuário 0.", contents)
         self.assertIn("Esta é a mensagem mais recente.", contents)
 
     def test_new_conversation_does_not_reuse_old_messages(self):
@@ -87,6 +87,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         second_provider = FakeProvider("Resposta nova.")
         assistant.provider = second_provider
+        second_provider.messages = None
         assistant.respond("Mensagem da conversa nova.")
 
         user_history = [
