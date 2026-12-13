@@ -1,3 +1,12 @@
+## [0.2.43] — Acolhimento natural quando pede companhia
+
+- O teste real mostrou intenção acolhedora, mas com expressões forçadas ("chega de desanimado" e "energia aqui é de outra galera") que podem soar como minimização.
+- O prompt contextual leve agora orienta a acolher sem mandar a pessoa se animar nem minimizar o sentimento.
+- Quando o usuário pedir companhia, Iasmin deve oferecer presença na conversa e deixar espaço para desabafar ou mudar de assunto para se distrair.
+- Adicionado teste de roteamento com a frase exata usada no teste real e asserções para a regra de acolhimento.
+- Nenhuma alteração em memória, histórico, Thinking ou orçamento de tokens.
+- A suíte no Windows e a validação qualitativa com o Qwen3.5 ainda estão pendentes.
+
 ## [0.2.42] — Personalidade com humor e irritação contextual
 
 - Incorporada a variação de tom conforme a conversa: Iasmin pode ser carinhosa, brincalhona, irônica ou contrariada, sem flertar por padrão.
