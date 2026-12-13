@@ -5,10 +5,12 @@ from core.personality import (
     build_system_prompt,
     requests_memory_exclusion,
     is_lightweight_casual_message,
+    is_lightweight_contextual_turn,
     requests_deep_reasoning,
     QUICK_CONVERSATION_PROMPT,
     MICRO_CONVERSATION_PROMPT,
     CONTEXTUAL_CONVERSATION_PROMPT,
+    LIGHT_CONTEXT_PROMPT,
     is_micro_casual_message,
     is_short_conversational_turn,
     is_standalone_simple_code_request,
@@ -79,6 +81,27 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_standalone_simple_code_request(
             "Crie uma função que faça isso."
         ))
+
+    def test_lightweight_contextual_turns_keep_chat_simple_but_exclude_deep_work(self):
+        self.assertTrue(is_lightweight_contextual_turn("Por que ele fez isso?"))
+        self.assertTrue(is_lightweight_contextual_turn("Acho que vou tentar outra estratégia."))
+        self.assertTrue(is_lightweight_contextual_turn("Hoje foi um dia complicado, acredita?"))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Explique detalhadamente passo a passo como funciona."
+        ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Analise a arquitetura do projeto e investigue a causa do bug."
+        ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Crie um script em Python para organizar meus arquivos."
+        ))
+        self.assertFalse(is_lightweight_contextual_turn("a" * 401))
+
+    def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
+        self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("resistência a um elemento não prova fraqueza a outro", LIGHT_CONTEXT_PROMPT)
+        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 500)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
         self.assertTrue(is_short_conversational_turn("Encontrei um chefe muito difícil. Ele levantou um escudo."))
