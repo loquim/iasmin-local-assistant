@@ -120,12 +120,15 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Medir com o Qwen3.5 o novo convite casual: prompt de 153 tokens, prefill de 1,85 s, geração de 78 tokens em 6,00 s e total de 7,88 s; Thinking desligado (13/12/2026).
 - [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
 - [x] Implementar um caminho mínimo para conversas comuns: prompt curto, Thinking desligado, sem injetar memórias permanentes e com apenas as 8 mensagens mais recentes (até quatro trocas) para preservar o assunto atual.
-- [x] Limitar a geração das conversas comuns a 96 tokens; tarefas explicitamente complexas continuam no caminho completo.
+- [x] Limitar a geração das conversas comuns a 64 tokens; tarefas explicitamente complexas continuam no caminho completo.
 - [x] Corrigir roteamento: perguntas explícitas como “Sobre o que estamos trabalhando?” e “O que você lembra sobre o projeto?” ficam fora do modo leve para consultar memórias confirmadas.
 - [x] Alinhar o teste da janela de 12 mensagens ao caminho de contexto completo; o modo leve usa deliberadamente no máximo 8 mensagens recentes.
 - [x] Alinhar teste de personalidade à redação atual do prompt contextual compacto.
 - [x] Reexecutar a suíte completa no Windows após as correções da versão 0.2.21: o usuário confirmou 44/44 testes aprovados em 0,797 s, sem falhas (13/12/2026).
-- [ ] Validar no Windows que o caminho leve reduz o prefill e mantém referências em conversas com várias trocas; o histórico completo continua salvo no SQLite.
+- [x] Testar no Qwen3.5 uma conversa normal em nova sessão (13/12/2026): saudação 57 tokens de prompt / 2,34 s; descrição do chefe 174 tokens / 9,68 s; pergunta contextual 144 tokens / 9,21 s com cache KV; pergunta estratégica 271 tokens / 10,28 s com cache KV. Thinking permaneceu desligado.
+- [x] Confirmar que o modo leve manteve o assunto do chefe e discordou respeitosamente da estratégia de usar somente fogo.
+- [ ] Corrigir saídas contextuais truncadas: três respostas atingiram o teto anterior de 96 tokens e terminaram no meio da frase; a geração foi reduzida para 64 tokens e o prompt passou a exigir até duas frases completas.
+- [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
