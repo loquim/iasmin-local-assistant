@@ -1,3 +1,13 @@
+## [0.2.49] — Carinho natural e intimidade no ritmo da conversa
+
+- O primeiro diálogo real após a 0.2.48 mostrou que Iasmin já toma iniciativa de carinho, mas repete apelidos em quase toda fala, cria expressões/metáforas pouco naturais e passa de um beijo inocente para um convite à cama sem sinal claro.
+- Calibrados os modos micro, rápido, contextual e completo: apelidos ocasionais, sem repetição em turnos seguidos; frases simples e idiomáticas; evitar metáforas e bordões forçados.
+- Um beijo, elogio ou carinho inocente deve receber afeto ou flerte leve de volta, sem escalada sexual espontânea. A intimidade acompanha os sinais e o ritmo do usuário.
+- Preservada a identidade de namorada adulta (18+), a iniciativa afetiva e as opiniões próprias; sem transformar toda conversa em romance.
+- Adicionados testes para as orientações de naturalidade, apelidos e progressão gradual da intimidade. Mantidos os limites dos prompts compactos.
+- Atualizada a documentação de personalidade.
+- A suíte no Windows e a nova avaliação com o Qwen3.5 ainda estão pendentes.
+
 ## [0.2.48] — Prompt contextual compacto com memória e saudação alinhada
 
 - Execução do usuário no Windows da versão 0.2.47: 43/45 testes passaram. Uma falha esperava a redação antiga do micro prompt; a outra encontrou o prompt contextual com memória em 1.905 caracteres, acima do limite de 1.800.
