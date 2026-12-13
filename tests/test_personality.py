@@ -111,7 +111,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
         self.assertIn("considere fato apenas o que o usuário informou ou observou", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Resistência a fogo não revela outra fraqueza", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não presuma que gelo, água, ataques físicos, distração ou itens", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", LIGHT_CONTEXT_PROMPT)
         self.assertIn("testes observáveis como hipóteses, não conclusões", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 950)
