@@ -205,8 +205,8 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Em jogos, trate convenções do gênero", prompt)
-        self.assertIn("como hipóteses", prompt)
+        self.assertIn("Em jogos, trate o gênero", prompt)
+        self.assertIn("como hipótese", prompt)
         self.assertIn("considere custo e risco", prompt)
         self.assertIn("Ideias arriscadas devem ser condicionais", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
@@ -359,8 +359,8 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
-        self.assertIn("não retome temas antigos sem ligação", provider.messages[0]["content"])
+        self.assertIn("Fale em português brasileiro coloquial", provider.messages[0]["content"])
+        self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
             "Por que o céu parece azul durante o dia? Explique de forma simples.",
