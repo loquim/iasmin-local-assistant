@@ -27,3 +27,5 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Baixado KoboldCpp 1.126.2 `koboldcpp-nocuda.exe` para `runtime/koboldcpp/`.
 - SHA-256 local conferido e correspondente ao digest SHA-256 publicado para o asset oficial do GitHub.
 - Próximo passo: validar opções CLI e detecção do backend Vulkan antes de carregar o modelo.
+
+- Confirmadas pela saída `--help` as opções `--usevulkan`, `--gpulayers`, `--contextsize` e a versão 1.126.2.
