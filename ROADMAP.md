@@ -107,8 +107,14 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.
+- [ ] Reforçar a personalidade central nos prompts rápido, micro e completo sem aumentar desnecessariamente o tamanho dos prompts compactos.
+- [ ] Validar que Iasmin discorda com respeito, tem opiniões fundamentadas e não concorda automaticamente apenas para agradar.
+- [ ] Validar preferências conversacionais simuladas e recusas leves em brincadeiras/roleplay, sem recusar tarefas úteis e inofensivas.
+- [ ] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo compacto.
+- [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
+- [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
-**Critério de saída:** Iasmin retoma informações autorizadas de um projeto e o usuário consegue revisar e apagar o que foi guardado.
+**Critério de saída:** Iasmin retoma informações autorizadas de um projeto e o usuário consegue revisar e apagar o que foi guardado, mantendo a personalidade consistente nos modos rápido e profundo.
 
 ## Fase 3 — Voz
 
