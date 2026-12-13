@@ -1,3 +1,14 @@
+## [0.2.27] — Hipóteses calibradas e proteção de perguntas sérias
+
+- Ajustado o modo leve para permitir palpites baseados em convenções comuns de jogos (por exemplo, água/gelo contra fogo), desde que sejam apresentados como hipóteses e não como fraquezas confirmadas.
+- Orientado considerar custo e risco antes de sugerir testes. Ideias arriscadas, como usar um personagem frágil, podem aparecer como brincadeira ou opção condicionada à aceitação do jogador, não como recomendação automática.
+- O prompt contextual completo recebeu a mesma distinção entre observações e hipóteses, além de instruções específicas de rigor para saúde, segurança, direito e finanças pessoais.
+- O roteador agora envia esses assuntos e perguntas explicitamente sérias para o prompt contextual completo, mesmo quando a mensagem é curta. Thinking continua desligado, salvo quando o pedido também exige raciocínio profundo.
+- Reforçado o prompt leve para ir direto ao ponto, sem introduções vazias ou listas longas.
+- Aumentado o teto de geração do modo leve de 64 para 80 tokens para reduzir cortes de frases; o limite permanece abaixo dos 96 tokens anteriores.
+- Adicionados testes para hipóteses calibradas, custo/risco e roteamento de perguntas sérias.
+- A suíte automatizada e a qualidade real com o Qwen3.5 nesta versão ainda aguardam validação no Windows.
+
 ## [0.2.26] — Alinhamento da expectativa do teste de saudação
 
 - Corrigida a asserção de `test_casual_greeting_uses_compact_prompt_without_history_or_memory`: agora verifica “natural, calorosa e espontânea”, redação atual do micro prompt.
