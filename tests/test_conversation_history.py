@@ -10,11 +10,16 @@ class FakeProvider:
     def __init__(self, answer):
         self.answer = answer
         self.messages = None
+        self.requests = []
 
     def chat(self, messages, on_token=None, enable_thinking=False, max_tokens=None):
         self.messages = messages
         self.enable_thinking = enable_thinking
         self.max_tokens = max_tokens
+        self.requests.append({
+            "enable_thinking": enable_thinking,
+            "max_tokens": max_tokens,
+        })
         return self.answer
 
 
@@ -161,6 +166,25 @@ class ConversationHistoryTests(unittest.TestCase):
             item["content"] for item in provider.messages
         ))
         self.assertIn("HISTÓRICO", provider.messages[0]["content"])
+
+    def test_thinking_is_disabled_again_after_a_technical_request(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Resposta de teste.")
+        assistant.provider = provider
+
+        assistant.respond("Ajude a programar uma função em Python.")
+        self.assertTrue(provider.requests[-1]["enable_thinking"])
+
+        assistant.respond("Explique em termos simples como funciona a memória RAM.")
+        self.assertFalse(provider.requests[-1]["enable_thinking"])
+
+        assistant.respond("Oi, Iasmin!")
+        self.assertFalse(provider.requests[-1]["enable_thinking"])
+
+        self.assertEqual(
+            [request["enable_thinking"] for request in provider.requests],
+            [True, False, False],
+        )
 
     def test_new_conversation_does_not_reuse_old_messages(self):
         assistant = IasminAssistant(self.config)
