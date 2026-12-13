@@ -86,7 +86,9 @@ class IasminAssistant:
                     if not content:
                         continue
                 messages.append({"role": item["role"], "content": content})
-            request_max_tokens = 80
+            # Conversas com histórico precisam de margem para concluir a ideia
+            # sem transformar cada turno em uma resposta longa.
+            request_max_tokens = 128
         else:
             exclude_long_term_memory = requests_memory_exclusion(user_text)
             saved_memories = (
