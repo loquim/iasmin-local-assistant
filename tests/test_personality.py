@@ -141,7 +141,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("como hipóteses", LIGHT_CONTEXT_PROMPT)
         self.assertIn("considere custo e risco", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Ideias arriscadas devem ser condicionais", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("sugestões devem ser diretas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("sugestões diretas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
         self.assertIn("nem diga que age dentro do jogo", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
