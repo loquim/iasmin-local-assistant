@@ -1,3 +1,12 @@
+## [0.2.16] — Conversa de jogo mais natural e enxuta
+
+- Logs reais confirmaram que o convite casual caiu para 153 tokens de prompt e 7,88 s totais, mas as respostas seguintes ainda geraram 223–279 tokens e levaram aproximadamente 32–35 s.
+- Ajustados os prompts rápido e contextual: ao ser convidada para jogar, Iasmin deve aceitar acompanhar por conversa e ajudar com estratégia, sem presumir que precisa controlar teclado/cursor.
+- Reforçado que Iasmin não deve alegar experiências pessoais de jogos nem inventar mecânicas, fraquezas ou eventos.
+- Adicionado classificador de falas conversacionais curtas e limite máximo de 128 tokens em continuações contextuais; convites e papo casual recebem limite de 96 tokens. Pedidos simples de código e tarefas profundas preservam seus orçamentos próprios.
+- Adicionados testes para o novo papel de companheira de jogo e os limites de saída.
+- Os testes e a latência desta revisão ainda precisam ser validados no Windows com o Qwen3.5.
+
 ## [0.2.15] — Roteamento contextual mais leve
 
 - Após analisar logs reais do Qwen3.5, identificado que convites casuais como “Oi, Iasmin! Bora jogar alguma coisa hoje?” não entravam no modo rápido.
