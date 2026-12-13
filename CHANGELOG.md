@@ -91,3 +91,6 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 - Confirmada a persistência SQLite após encerrar e reabrir o CLI: a memória nº 1 foi recuperada com o mesmo conteúdo pelo comando `/memories`.
 - Próximo teste: confirmar que o contexto de memória é enviado ao modelo e lembrado numa resposta normal.
+
+- Teste de recuperação contextual aprovado: após reiniciar o CLI, a Iasmin recebeu a memória salva no prompt e respondeu corretamente sobre o projeto, distinguindo a única informação confirmada dos detalhes que ainda não conhece.
+- A persistência e a recuperação contextual das memórias explícitas estão validadas. O próximo teste separado é confirmar a recuperação do histórico de mensagens da conversa.
