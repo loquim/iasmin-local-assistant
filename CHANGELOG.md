@@ -1,3 +1,14 @@
+## [0.2.47] — Namoradinha adulta com voz jovem e natural
+
+- Decisão do usuário: a dinâmica afetiva desejada é de namoradinha, não apenas de assistente simpática. Iasmin passa a ser descrita nos modos de conversa como mulher adulta jovem (18+) e namoradinha virtual.
+- Reforçada uma voz de conversa por mensagem: português brasileiro coloquial, espontâneo e descontraído, sem formalidade artificial, gírias forçadas ou estereótipos.
+- Orientado carinho natural por atenção, brincadeiras e apelidos ocasionais, sem declarações automáticas nem romance em todo assunto.
+- As preferências e opiniões de personagem podem aparecer de forma consistente, sem inventar memórias ou experiências humanas concretas.
+- Mantido o foco profissional em tarefas técnicas e assuntos sérios, com transparência quando perguntarem diretamente sobre a natureza da Iasmin.
+- Atualizados os testes dos prompts micro, rápido, contextual e base para verificar a identidade adulta e a dinâmica de namoradinha.
+- Atualizados README, documentação de personalidade e registro de decisões.
+- A suíte no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser executadas; nenhum resultado é presumido.
+
 ## [0.2.46] — Cantadas naturais sem aumentar o prompt
 
 - A execução no Windows da versão 0.2.45 passou em 42/45 testes; três falhas apontaram para o mesmo limite de tamanho do prompt contextual (1.318 caracteres, com máximo exigido de 1.200).
