@@ -190,7 +190,7 @@ class ConversationHistoryTests(unittest.TestCase):
             [True, False, False],
         )
 
-    def test_simple_code_generation_keeps_thinking_disabled(self):
+    def test_simple_code_generation_uses_compact_prompt_without_thinking(self):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Segue a função.")
         assistant.provider = provider
@@ -200,8 +200,14 @@ class ConversationHistoryTests(unittest.TestCase):
         )
 
         self.assertFalse(provider.enable_thinking)
-        self.assertGreater(len(provider.messages), 2)
-        self.assertIn("HISTÓRICO", provider.messages[0]["content"])
+        self.assertEqual(len(provider.messages), 2)
+        self.assertIn("Priorize somente a mensagem atual", provider.messages[0]["content"])
+        self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
+        self.assertEqual(
+            provider.messages[1]["content"],
+            "Crie uma função em Python chamada contar_vogais(texto) que conte as vogais.",
+        )
+        self.assertIsNone(provider.max_tokens)
 
     def test_standalone_general_question_uses_compact_prompt(self):
         assistant = IasminAssistant(self.config)
