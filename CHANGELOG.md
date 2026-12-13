@@ -1,3 +1,10 @@
+## [0.2.54] — Asserções alinhadas aos prompts compactos
+
+- A execução local da versão 0.2.53 passou em 44/46 testes (0,825 s). As duas falhas eram expectativas textuais antigas: uma descrevia o trecho anterior sobre fraquezas em jogos; a outra esperava a formulação anterior sobre o idioma no modo rápido.
+- Atualizados os testes para conferir o conteúdo realmente enviado nos prompts leves: hipóteses de jogo sem inventar mecânicas e português brasileiro coloquial.
+- Nenhuma mudança nos prompts de produção, personalidade, roteamento, memória, histórico, Thinking ou limites de tokens.
+- A suíte no Windows precisa ser repetida para confirmar 46/46.
+
 ## [0.2.53] — Flerte sem recuo automático e sem ciúme inventado
 
 - O teste real da 0.2.52 mostrou que Iasmin reconhece duplo sentido, mas recua com frases como "deixa pra lá" e "prefiro só se divertindo", passando impressão de autocensura.
