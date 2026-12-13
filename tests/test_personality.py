@@ -237,7 +237,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("humor espontâneo", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Fique na personagem", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("leia o contexto e responda com frase curta", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("não invente trocadilho confuso para fugir", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("nem invente trocadilho confuso para fugir", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Brincadeira não é irritação", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente que está brava/cansada", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
