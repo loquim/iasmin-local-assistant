@@ -229,3 +229,15 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Implementação inicial nesta revisão:** reforço da personalidade nos prompts base, rápido e micro; novos marcadores conservadores para referências contextuais; testes de regressão para preservar o histórico numa pergunta curta sobre uma situação de jogo.
 
 **Validação:** alterações documentais, código e testes estão sendo registrados no GitHub. Ainda é necessária execução da suíte no Windows do usuário e avaliação comportamental com o Qwen3.5 real. Nenhuma validação local será presumida.
+
+
+## D-033 — Correção do modo rápido após a primeira execução local da revisão de personalidade
+
+**Resultado reportado pelo usuário em 13/12/2026:** a suíte executou 36 testes e encontrou 4 falhas após a atualização D-032. Três falhas eram expectativas de testes que ainda procuravam frases antigas dos prompts; uma falha era regressão real no classificador de código simples.
+
+**Correção:**
+- A palavra “código” deixa de ser tratada como referência contextual quando aparece em um pedido autossuficiente para criar uma função.
+- Referências demonstrativas/pronominais (“isso”, “ele”, “essa”, “e agora?”) continuam bloqueando o modo compacto quando indicam dependência do histórico.
+- Testes de prompt passam a verificar o conteúdo realmente definido para os modos micro e rápido.
+
+**Validação pendente:** executar novamente a suíte completa no Windows. A publicação do patch não será considerada prova de que os testes passaram.
