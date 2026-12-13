@@ -1,3 +1,11 @@
+## [0.2.50] — Testes alinhados aos prompts de personalidade
+
+- Execução do usuário no Windows da versão 0.2.49: 43/45 testes passaram. As duas falhas eram asserções literais desatualizadas, não falhas de execução da assistente.
+- O teste de assunto sério agora verifica a frase atual “Em saúde, direito, segurança e finanças”.
+- O teste do micro prompt agora respeita a capitalização atual “Sem frases de atendimento”.
+- Nenhum prompt de produção, roteamento, memória ou limite de tokens foi alterado nesta correção.
+- A suíte completa no Windows precisa ser repetida para confirmar 45/45 após o alinhamento.
+
 ## [0.2.49] — Carinho natural e intimidade no ritmo da conversa
 
 - O primeiro diálogo real após a 0.2.48 mostrou que Iasmin já toma iniciativa de carinho, mas repete apelidos em quase toda fala, cria expressões/metáforas pouco naturais e passa de um beijo inocente para um convite à cama sem sinal claro.
@@ -7,7 +15,7 @@
 - O micro prompt de saudação também orienta respostas simples, sem inventar assunto ou criar frases poéticas para um simples “oi”.
 - Adicionados testes para as orientações de naturalidade, apelidos e progressão gradual da intimidade. Mantidos os limites dos prompts compactos.
 - Atualizada a documentação de personalidade.
-- A suíte no Windows e a nova avaliação com o Qwen3.5 ainda estão pendentes.
+- Execução do usuário no Windows: 43/45 testes passaram; as duas falhas eram asserções antigas que foram alinhadas na versão 0.2.50. A nova avaliação com o Qwen3.5 ainda está pendente.
 
 ## [0.2.48] — Prompt contextual compacto com memória e saudação alinhada
 
