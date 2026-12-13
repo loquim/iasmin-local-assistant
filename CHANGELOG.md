@@ -41,3 +41,10 @@ Mudanças relevantes do projeto serão registradas aqui.
 - O carregamento e a geração de texto ainda precisam ser testados localmente.
 
 - Pré-download do Qwen: 71,24 GB livres no disco C e 8,26 GB de RAM disponíveis; modelo fixado na revisão `9f870da1e1c96da710c13926d36c6946bb7ebb38` para tornar a verificação SHA-256 reproduzível.
+
+## [0.1.4] — Modelo baixado e verificado
+
+- Baixado `Qwen3.5-9B-Q4_K_M.gguf` da revisão fixada do repositório Unsloth.
+- Download concluído com 5.417 MiB transferidos.
+- SHA-256 local conferido: `03B74727A860A56338E042C4420BB3F04B2FEC5734175F4CB9FA853DAF52B7E8` (correspondente ao hash esperado).
+- Próxima etapa: primeiro carregamento no KoboldCpp usando Vulkan, auto-fit de camadas e contexto conservador.
