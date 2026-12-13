@@ -54,6 +54,9 @@ Primeira implementação em core/memory.py usa SQLite em data/memory/iasmin.sqli
 - Conversas e mensagens recentes são persistidas automaticamente no computador.
 - Memórias de longo prazo são explícitas: o usuário usa /remember.
 - O CLI oferece /memories, /edit e /forget.
+- Quando o usuário pede explicitamente para não usar memórias permanentes, o orquestrador omite as notas SQLite do prompt daquele turno e mantém o histórico da conversa.
+- O comando /history permite inspecionar as mensagens recentes que são enviadas ao modelo.
+- A API do KoboldCpp é chamada em modo SSE quando o CLI fornece callback, para exibir os blocos de texto enquanto são gerados.
 - Os dados em data/ são ignorados pelo Git.
 - A próxima etapa poderá acrescentar edição pela interface e exportação JSON.
 - Busca semântica/vectorial é opcional e posterior; iniciar com SQL e busca textual simples.

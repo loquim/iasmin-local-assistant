@@ -4,7 +4,7 @@
 
 A meta é construir uma companheira digital útil — por texto e voz — que também ajude a programar, organizar projetos, trabalhar com o ComfyUI e participar de jogos por integrações explícitas.
 
-> **Estado atual:** KoboldCpp 1.126.2 com Qwen3.5 9B já foi validado no computador do usuário. O repositório agora contém o primeiro protótipo de conversa por terminal e memória SQLite; essa nova aplicação ainda precisa ser testada localmente.
+> **Estado atual:** KoboldCpp 1.126.2 com Qwen3.5 9B já foi validado no computador do usuário. O protótipo de terminal já conversa com o modelo e mantém memórias SQLite entre reinícios. O streaming e a exclusão determinística de memórias por pedido explícito foram implementados e aguardam novo teste local.
 
 ## Objetivos
 

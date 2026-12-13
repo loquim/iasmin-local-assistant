@@ -119,3 +119,5 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Adicionada orientação temporária explícita ao prompt para responder somente com base nas mensagens do histórico.
 - Adicionados testes para exclusão real das memórias do contexto, preservação do histórico e manutenção do comportamento normal em perguntas comuns.
 - Ainda é necessária execução dos testes e validação local pelo usuário.
+
+- Correção de escopo da memória publicada: pedidos explícitos para não usar memórias permanentes agora removem essas notas do prompt daquele turno, mantendo o histórico recente; os novos testes automatizados aguardam execução local.

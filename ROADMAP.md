@@ -6,8 +6,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 
 - [x] Repositório criado.
 - [x] Identidade e objetivos iniciais documentados.
-- [ ] Protótipo local funcional.
-- [ ] Memória persistente.
+- [x] Protótipo local funcional (CLI básico conectado ao KoboldCpp).
+- [x] Memória persistente (SQLite, confirmada após reinício).
 - [ ] Conversa por texto e voz.
 - [ ] Ferramentas de computador com permissões.
 - [ ] Integração com desenvolvimento de jogos.
