@@ -118,7 +118,7 @@ class PersonalityTests(unittest.TestCase):
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("parceira, não como atendente", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("evite frases prontas de atendimento", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases completas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Pode usar convenções conhecidas do gênero", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
