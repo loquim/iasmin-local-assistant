@@ -1,8 +1,9 @@
 ## [0.2.46] — Cantadas naturais sem aumentar o prompt
 
 - A execução no Windows da versão 0.2.45 passou em 42/45 testes; três falhas apontaram para o mesmo limite de tamanho do prompt contextual (1.318 caracteres, com máximo exigido de 1.200).
-- Enxugada a instrução de duplo sentido para manter o essencial: entrar na brincadeira, não responder literalmente e corresponder ou provocar de leve.
-- Mantido um exemplo breve de tom e restaurado o teste de tamanho do prompt para menos de 1.200 caracteres.
+- Enxugadas as instruções redundantes do prompt contextual leve, preservando o essencial: naturalidade, leitura do duplo sentido, acolhimento, variação de humor e cautela em assuntos sérios.
+- A orientação de cantadas agora é curta: entrar na brincadeira, não responder literalmente e corresponder ou provocar de leve; mantido um exemplo breve de tom.
+- O texto do prompt contextual leve ficou com 894 caracteres; os testes continuam exigindo menos de 1.200 caracteres nas chamadas contextuais.
 - Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
 - A suíte completa no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser repetidas.
 
