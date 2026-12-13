@@ -196,3 +196,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Essa substituição por requisição é suportada pela API do KoboldCpp com Jinja, permitindo manter o thinking desligado no launcher e ativá-lo pontualmente para trabalho técnico.
 - Adicionados testes para detecção conservadora, prompt compacto, preservação do histórico em pedidos técnicos e parâmetro de thinking.
 - A execução desses novos testes e o ganho de latência no computador do usuário ainda aguardam validação.
+
+
+- Validação real do modo casual no computador do usuário (13/12/2026): cumprimento processou 110 tokens em 1,79 s (61,32 tokens/s), gerou 18 tokens em 1,34 s e terminou em 3,16 s. O payload confirmou `enable_thinking=false`.
+- Validação real do modo técnico: pedido para programar uma função de ordenação em Python processou 1.276 tokens em 13,87 s e gerou 511 tokens em 40,05 s (12,76 tokens/s), totalizando 53,95 s. O payload confirmou `enable_thinking=true`.
+- O raciocínio interno do modo técnico não apareceu no terminal do CLI; a resposta final com código e explicação foi exibida normalmente.
+- O modo casual obteve resposta muito mais rápida. O custo temporal do thinking técnico deverá ser avaliado em tarefas de maior complexidade antes de calibrar os critérios de ativação.

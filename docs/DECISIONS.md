@@ -150,3 +150,10 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Proteção:** mensagens que mencionam projetos, continuidade, histórico ou tarefas não reconhecidas como simples papo casual continuam usando o fluxo normal. A classificação não usa outro pedido ao modelo e não consome tokens extras.
 
 **Limite:** o reconhecimento é baseado em expressões explícitas; tarefas técnicas formuladas de maneira indireta podem continuar no modo rápido. A qualidade e a ativação real do thinking devem ser validadas no Qwen3.5 local antes de ampliar as regras.
+
+
+## D-026 — Validação dos modos rápido e técnico
+
+**Resultado confirmado em 13/12/2026:** o modo rápido enviou 110 tokens e terminou em 3,16 s com `enable_thinking=false`. O modo técnico ativou `enable_thinking=true` para uma tarefa de programação, processando 1.276 tokens e gerando 511 tokens de raciocínio em 40,05 s.
+
+**Direção:** manter o modo rápido para conversa casual e reservar thinking para tarefas técnicas. Antes de ampliar a ativação, medir tarefas reais e ajustar o reconhecimento para evitar raciocínio prolongado em operações de código muito simples.

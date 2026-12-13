@@ -87,8 +87,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar que as respostas novas não expõem blocos `<think>` após ativar Jinja com `enable_thinking=false`.
 - [x] Criar modo rápido conservador para cumprimentos e bate-papo curto: prompt compacto, sem histórico ou memória naquele turno, mantendo todas as mensagens salvas no SQLite.
 - [x] Permitir que a API sobrescreva `enable_thinking` por requisição: desativado por padrão e ativado em pedidos reconhecidos como programação/trabalho técnico.
-- [ ] Validar no computador do usuário a redução real do prefill no modo rápido.
-- [ ] Validar no computador do usuário se o Qwen3.5 ativa raciocínio em pedidos de programação e se a qualidade melhora sem latência excessiva.
+- [x] Validar no computador do usuário o modo rápido: saudação com 110 tokens de prompt, 1,79 s de prefill e 3,16 s totais; `enable_thinking=false` confirmado no payload (13/12/2026).
+- [x] Confirmar que pedido de programação ativa `enable_thinking=true`; teste de função Python processou 1.276 tokens em 13,87 s e gerou 511 tokens em 40,05 s (13/12/2026).
+- [ ] Avaliar a qualidade em uma tarefa de programação mais complexa e calibrar quando ativar thinking, pois mesmo um exemplo simples já levou cerca de 54 s.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
