@@ -40,11 +40,14 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_micro_casual_message("Me conte uma curiosidade interessante."))
         self.assertFalse(is_micro_casual_message("Vamos continuar o projeto?"))
 
-    def test_micro_prompt_is_extremely_compact(self):
+    def test_micro_prompt_encourages_natural_concise_conversation(self):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("seis palavras", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("Não finja sentimentos humanos", MICRO_CONVERSATION_PROMPT)
-        self.assertLess(len(MICRO_CONVERSATION_PROMPT), 120)
+        self.assertIn("naturalmente", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("seja breve e espontânea", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("não explique demais", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("nem finja experiências humanas", MICRO_CONVERSATION_PROMPT)
+        self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
+        self.assertLess(len(MICRO_CONVERSATION_PROMPT), 200)
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertTrue(requests_deep_reasoning("Ajude a programar uma função em Python."))
