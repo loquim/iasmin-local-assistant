@@ -182,7 +182,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertTrue(any("Você prefere aventura ou estratégia?" in item for item in second_contents))
         self.assertIn("histórico recente", provider.messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", "\n".join(second_contents))
-        self.assertLess(len(provider.messages[0]["content"]), 500)
+        self.assertLess(len(provider.messages[0]["content"]), 950)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
 
@@ -207,6 +207,8 @@ class ConversationHistoryTests(unittest.TestCase):
         prompt = provider.messages[0]["content"]
         self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
         self.assertIn("Não invente fatos, mecânicas, intenções ou fraquezas", prompt)
+        self.assertIn("não presuma que gelo, água, ataques físicos, distração ou itens", prompt)
+        self.assertIn("testes observáveis como hipóteses, não conclusões", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
@@ -234,7 +236,7 @@ class ConversationHistoryTests(unittest.TestCase):
         )
         self.assertIn("Por que ele fez isso?", contents)
         self.assertIn("histórico recente", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 500)
+        self.assertLess(len(provider.messages[0]["content"]), 950)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
 
@@ -257,7 +259,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         prompt = provider.messages[0]["content"]
         history = provider.messages[1:]
-        self.assertLess(len(prompt), 500)
+        self.assertLess(len(prompt), 950)
         self.assertIn("histórico recente", prompt)
         self.assertNotIn("MEMORIA_ANTIGA_NAO_RELEVANTE", prompt)
         self.assertEqual(len(history), 8)
