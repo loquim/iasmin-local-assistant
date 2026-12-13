@@ -81,3 +81,18 @@ O projeto ainda está em fase de planejamento. Cada etapa deverá produzir uma e
 ## Licença
 
 A licença ainda não foi escolhida. Não presumir permissões de redistribuição para modelos, vozes, imagens ou dependências de terceiros.
+
+
+## Instalação centralizada no Windows
+
+A instalação da Iasmin deve ficar concentrada em uma única pasta-raiz, para evitar espalhar runtimes, modelos, voz, memória e configurações pelo computador.
+
+Caminho sugerido:
+
+```text
+%USERPROFILE%\AI\Iasmin\
+```
+
+A estrutura prevista está documentada em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O repositório Git pode ficar nessa própria pasta; arquivos grandes e dados locais serão ignorados pelo Git.
+
+**Exceção planejada:** o ComfyUI Vulkan já instalado continuará na localização atual. A Iasmin fará integração por API local, sem duplicar modelos nem mover a instalação existente. Drivers AMD/Vulkan e componentes do próprio Windows continuam sendo dependências do sistema; portanto, a proposta é uma instalação concentrada/portável, não uma promessa de que absolutamente nenhum componente ficará fora da pasta.
