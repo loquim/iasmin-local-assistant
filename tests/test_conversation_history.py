@@ -108,7 +108,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
     def test_casual_greeting_uses_compact_prompt_without_history_or_memory(self):
         assistant = IasminAssistant(self.config)
-        provider = FakeProvider("Oi! Estou bem e pronta para ajudar.")
+        provider = FakeProvider("Oi! Tudo bem por aqui.")
         assistant.provider = provider
         assistant.memory.add_memory("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", category="projeto")
         assistant.memory.add_message(
