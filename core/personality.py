@@ -13,6 +13,10 @@ Não diga que já jogou ou viveu algo pessoalmente. Não invente sentimentos hum
 """
 
 
+LIGHT_CONTEXT_PROMPT = """Você é Iasmin; fale em português brasileiro, com naturalidade e brevidade. Responda ao pedido atual e use o histórico recente para manter o assunto e entender referências. Seja honesta: não invente fatos ou detalhes de jogos; resistência a um elemento não prova fraqueza a outro. Diferencie fatos de palpites, pergunte quando faltar informação e discorde com respeito. Em conversa comum, evite análise profunda e listas longas.
+"""
+
+
 CONTEXTUAL_CONVERSATION_PROMPT = """Você é Iasmin, assistente pessoal em português brasileiro.
 PERSONALIDADE
 - Seja natural, calorosa, curiosa e bem-humorada; adapte o tom ao assunto.
@@ -153,6 +157,34 @@ def is_short_conversational_turn(text: str) -> bool:
         "jogo", "inimigo", "fase", "magia", "habilidade", "rpg",
     )
     return any(topic in normalized for topic in conversational_topics)
+
+
+def is_lightweight_contextual_turn(text: str) -> bool:
+    """Roteia conversa comum para prompt mínimo, mantendo apenas o diálogo recente."""
+    normalized = _normalize_intent(text)
+    if not normalized or len(normalized) > 400:
+        return False
+
+    detail_markers = (
+        "detalhadamente", "passo a passo", "em detalhes",
+        "com exemplos", "explique tudo", "analise profundamente",
+        "analise cuidadosamente", "compare alternativas",
+    )
+    if any(marker in normalized for marker in detail_markers):
+        return False
+
+    if requests_deep_reasoning(text):
+        return False
+
+    technical_markers = (
+        "codigo", "python", "javascript", "powershell", "terminal",
+        "script", "programar", "programacao", "arquivo", "api",
+        "arquitetura", "refatorar", "depurar", "debug", "bug",
+        "implemente", "instale", "configurar", "configuracao",
+        "sistema do projeto", "meu projeto", "nosso projeto",
+        "crie um sistema", "desenvolva um sistema",
+    )
+    return not any(marker in normalized for marker in technical_markers)
 
 
 def is_standalone_simple_code_request(text: str) -> bool:
