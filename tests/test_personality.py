@@ -101,20 +101,30 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_lightweight_contextual_turn(
             "Crie um script em Python para organizar meus arquivos."
         ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Estou com dor no peito, o que devo fazer?"
+        ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Posso assinar este contrato sem consultar um advogado?"
+        ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Devo investir minhas economias nessa oportunidade?"
+        ))
         self.assertFalse(is_lightweight_contextual_turn("a" * 401))
 
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("parceira, não como atendente", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("até duas frases curtas e completas", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("considere fato apenas o que o usuário informou ou observou", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Resistência a fogo não revela outra fraqueza", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("testes observáveis como hipóteses, não conclusões", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("até duas frases completas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Pode usar convenções conhecidas do gênero", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("possibilidades, não fraquezas confirmadas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Considere custo e risco", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não recomende sacrificar personagens", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
-        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 950)
+        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
         self.assertTrue(is_short_conversational_turn("Encontrei um chefe muito difícil. Ele levantou um escudo."))
@@ -154,9 +164,12 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("Resistir a um elemento não prova fraqueza a outro", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("não invente mecânicas, fraquezas, imunidades, eventos ou intenções de chefes", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1600)
+        self.assertIn("Pode usar convenções conhecidas do gênero", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("não recomende sacrificar personagens", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Em saúde, segurança, direito e finanças pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 2000)
 
     def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
         prompt = build_system_prompt(
