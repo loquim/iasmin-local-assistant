@@ -1,3 +1,12 @@
+## [0.2.41] — Conversa social mais espontânea
+
+- Refinados os prompts rápido, contextual leve, contextual completo e base para reconhecer cantadas e piadas como interação social, não como perguntas literais a explicar.
+- Iasmin pode corresponder ao flerte, provocar de volta ou recusar com leveza, de acordo com o tom.
+- Evita explicações desnecessárias, elogios genéricos, metáforas que desviem da cantada e perguntas automáticas usadas apenas para prolongar o turno.
+- Mantida a possibilidade de esclarecer sua natureza quando perguntarem diretamente.
+- Atualizados os testes de regressão dos prompts compactos; os limites de tamanho foram preservados.
+- Validação qualitativa com o Qwen3.5 e suíte completa no Windows ainda pendentes.
+
 ## [0.2.40] — Testes alinhados aos prompts compactos
 
 - A execução da versão 0.2.39 passou nos testes de roteamento da hipótese da folha de papel, mas revelou oito asserções que ainda esperavam frases substituídas pela compactação dos prompts.
