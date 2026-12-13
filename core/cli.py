@@ -120,7 +120,8 @@ def main() -> int:
     print("Iasmin — protótipo local de conversa")
     print(f"API: {config.api_base_url}")
     print(f"Memória local: {config.database_path}")
-    print("Digite /help para ver os comandos ou /exit para sair.\n")
+    print(f"Conversa ativa: #{assistant.conversation_id}. O histórico é retomado entre sessões.")
+    print("Digite /new para iniciar uma conversa limpa, /help para ver os comandos ou /exit para sair.\n")
 
     try:
         while True:
