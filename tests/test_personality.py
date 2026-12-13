@@ -10,6 +10,7 @@ from core.personality import (
     MICRO_CONVERSATION_PROMPT,
     CONTEXTUAL_CONVERSATION_PROMPT,
     is_micro_casual_message,
+    is_short_conversational_turn,
     is_standalone_simple_code_request,
 )
 
@@ -79,6 +80,12 @@ class PersonalityTests(unittest.TestCase):
             "Crie uma função que faça isso."
         ))
 
+    def test_short_conversational_turns_are_identified_for_output_budget(self):
+        self.assertTrue(is_short_conversational_turn("Encontrei um chefe muito difícil. Ele levantou um escudo."))
+        self.assertTrue(is_short_conversational_turn("Por que ele fez isso?"))
+        self.assertTrue(is_short_conversational_turn("Acho que vou usar fogo contra ele."))
+        self.assertFalse(is_short_conversational_turn("Explique detalhadamente como funciona a dispersão de Rayleigh."))
+
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertFalse(requests_deep_reasoning(
             "Ajude a programar uma função em Python."
@@ -99,15 +106,19 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", QUICK_CONVERSATION_PROMPT)
         self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não concorde automaticamente", QUICK_CONVERSATION_PROMPT)
-        self.assertIn("1 a 3 frases", QUICK_CONVERSATION_PROMPT)
-        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 700)
+        self.assertIn("1 a 2 frases curtas", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("aceite acompanhá-lo por conversa", QUICK_CONVERSATION_PROMPT)
+        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("opiniões fundamentadas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("referências curtas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1200)
+        self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1600)
 
     def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
         prompt = build_system_prompt(
