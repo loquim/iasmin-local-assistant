@@ -1,3 +1,14 @@
+## [0.2.25] — Conversa mais natural e estratégia de jogo baseada em evidências
+
+- Reforçado o prompt contextual leve: em jogos, a Iasmin deve tratar como fato somente o que o usuário informou ou observou.
+- Explicitado que resistência a fogo não revela outra fraqueza nem explica como funciona um escudo. O prompt agora proíbe presumir que gelo, água, ataques físicos, distração ou itens quebrem o escudo, e orienta a propor testes observáveis como hipóteses, aguardando resultados antes de recomendar uma estratégia.
+- A Iasmin não deve narrar ações como se pudesse agir dentro do jogo.
+- Ajustado o tom do prompt leve para conversa de parceira, evitando frases prontas de atendimento e perguntas genéricas.
+- Ajustado o micro prompt de saudações para evitar respostas automáticas como “pronta para ajudar” e “como posso ajudar?”.
+- Adicionados testes de regressão para essas regras e ampliado o limite de tamanho validado do prompt contextual (continua abaixo de 950 caracteres).
+- Não houve alteração no roteamento, no histórico de oito mensagens, no teto de 64 tokens ou no estado do Thinking.
+- A validação automatizada e a conversa real com o Qwen3.5 nesta versão ainda aguardam execução no Windows do usuário.
+
 ## [0.2.24] — Última correção textual da suíte
 
 - Corrigida a asserção restante em `test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions`: o teste agora procura exatamente “Não invente fatos, mecânicas, intenções ou fraquezas”, conforme o prompt mínimo atual.
