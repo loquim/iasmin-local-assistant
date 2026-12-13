@@ -1,4 +1,12 @@
 
+## [0.2.56] — Asserções alinhadas aos prompts 0.2.55
+
+- A execução local da versão 0.2.55 passou em 41/47 testes (0,926 s). As seis falhas eram expectativas textuais antigas: capitalização do modo rápido, formulação de opiniões e frases/expressões que deixaram de fazer parte dos prompts compactos.
+- Atualizadas as verificações para aceitar capitalização independente e conferir as instruções atuais de variação, flerte e mudança de assunto.
+- Nenhuma alteração nos prompts de produção, personalidade, roteamento, memória, histórico, Thinking, provedor ou limites de tokens.
+- Reexecutar a suíte no Windows para confirmar 47/47.
+
+
 ## [0.2.55] — Conversa menos repetitiva e melhor mudança de assunto
 
 - O teste real com o Qwen3.5 mostrou que Iasmin acompanhou cantadas adultas, mas repetiu aberturas como "Hahaha, seu maluco", apelidos e provocações, além de tentar retomar o flerte quando o usuário mudou para outro assunto.
