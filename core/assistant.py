@@ -10,6 +10,7 @@ from .personality import (
     build_system_prompt,
     is_lightweight_casual_message,
     is_micro_casual_message,
+    is_short_conversational_turn,
     is_standalone_simple_code_request,
     requests_deep_reasoning,
     requests_memory_exclusion,
@@ -59,8 +60,11 @@ class IasminAssistant:
             ]
             enable_thinking = False
             if micro_mode:
-                # Saudações e agradecimentos devem terminar sem uma resposta longa.
+                # Saudações simples continuam com um teto muito baixo.
                 request_max_tokens = 24
+            elif not simple_code_mode:
+                # Conversa casual não precisa de uma resposta de vários parágrafos.
+                request_max_tokens = 96
         else:
             exclude_long_term_memory = requests_memory_exclusion(user_text)
             saved_memories = (
@@ -74,6 +78,10 @@ class IasminAssistant:
                 exclude_long_term_memory=exclude_long_term_memory,
                 compact=not enable_thinking,
             )
+            if not enable_thinking and is_short_conversational_turn(user_text):
+                # Mantém a conversa ágil sem limitar pedidos técnicos/detalhados.
+                request_max_tokens = 128
+
             history = self.memory.recent_messages(
                 self.conversation_id,
                 limit=self.config.history_messages,
