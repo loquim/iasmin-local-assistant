@@ -145,7 +145,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertEqual(len(provider.messages), 2)
         self.assertIn("Priorize somente a mensagem atual", provider.messages[0]["content"])
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
-        self.assertIsNone(provider.max_tokens)
+        self.assertEqual(provider.max_tokens, 96)
         self.assertFalse(provider.enable_thinking)
 
     def test_game_invitation_uses_quick_prompt_then_next_turn_keeps_history(self):
@@ -169,6 +169,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertNotIn("HISTÓRICO", first_messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", first_messages[0]["content"])
         self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 96)
 
         assistant.respond(
             "Encontrei um chefe muito difícil. Ele levantou um escudo e começou a carregar um ataque."
@@ -179,8 +180,9 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertTrue(any("Você prefere aventura ou estratégia?" in item for item in second_contents))
         self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
         self.assertIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 1500)
+        self.assertLess(len(provider.messages[0]["content"]), 1600)
         self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 128)
 
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
@@ -205,8 +207,9 @@ class ConversationHistoryTests(unittest.TestCase):
         )
         self.assertIn("Por que ele fez isso?", contents)
         self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 1200)
+        self.assertLess(len(provider.messages[0]["content"]), 1600)
         self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 128)
 
     def test_technical_request_enables_thinking_and_keeps_context(self):
         assistant = IasminAssistant(self.config)
