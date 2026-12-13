@@ -56,3 +56,14 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Próximo passo: observar tokens por segundo e confirmar uso da RX 580 durante a geração, além de testar estabilidade.
 
 - Testada uma resposta longa em português: o Qwen estruturou oito etapas de desenvolvimento de jogos com boa coerência geral e sem erro aparente; ainda mostrou personalidade genérica e algumas escolhas de expressão pouco naturais. Velocidade em tokens/s e estabilidade prolongada ainda não foram medidas.
+
+## [0.1.6] — Diagnóstico do primeiro carregamento
+
+- O KoboldCpp 1.126.2 reconheceu a Radeon RX 580 2048SP pelo Vulkan; memória gráfica detectada: 7.936 MB.
+- O Qwen3.5 9B Q4_K_M carregou sem erro aparente. Foram descarregadas 33/33 camadas para GPU (`Vulkan0`).
+- Buffers reportados: Vulkan0 4.861,28 MiB; Vulkan_Host 545,63 MiB; cache KV 520 MiB; compute buffer Vulkan0 533,33 MiB.
+- AutoFit ativo: resultado `-c 16512 -ngl -1`; contexto reportado pelo llama.cpp `n_ctx=16640`. A interface enviou `max_context_length=16384`.
+- Velocidades medidas: 42 tokens gerados em 3,17 s (13,24 tokens/s); 576 tokens em 45,53 s (12,65 tokens/s); prompt de 135 tokens processado a 64,41 tokens/s.
+- Inicialização detectou 8.545 MB de RAM disponível; este valor é instantâneo e não representa o consumo máximo durante o uso.
+- Flash Attention estava ativado. O log registrou `jinja=false` e heurística `ChatML (Generic)`; revisar template em teste separado, sem alterar uma configuração que já funciona antes de comparar.
+- Conclusão: primeira execução funcional e desempenho inicial consistente. Ainda faltam medições de uso de memória em sessão prolongada e testes de estabilidade/qualidade adicionais.
