@@ -146,7 +146,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Windows se o novo teto de 128 tokens melhora a conclusão de conversas leves com histórico, sem tornar respostas casuais longas (versão 0.2.34).
 - [ ] Validar no Qwen3.5 se a Iasmin permanece na personagem em conversas afetivas e brincadeiras, sem avisos espontâneos de que é IA, mantendo transparência quando perguntada diretamente (versão 0.2.35).
 - [ ] Reexecutar no Windows a suíte após alinhar quatro asserções textuais do prompt rápido à redação compacta da versão 0.2.35 (versão 0.2.36).
-- [ ] Validar no Qwen3.5 os prompts 0.2.37–0.2.39: responder a hipóteses afetivas e absurdas diretamente, sem ressalvas automáticas ou explicações de limites físicos, mantendo transparência quando perguntada.
+- [x] Validar no Qwen3.5 os prompts 0.2.37–0.2.39: no teste da folha de papel, o modelo entrou na brincadeira com trocadilho, respondeu em primeira pessoa e não apresentou ressalvas artificiais nem explicações de limites físicos (13/12/2026).
 - [ ] Reexecutar no Windows a suíte após alinhar oito asserções de texto que esperavam formulações substituídas nos prompts compactos (0.2.40); execução seguinte passou em 44/45 e revelou uma última asserção antiga, já corrigida.
 - [x] Reexecutar a suíte no Windows após compactar o prompt contextual que excedeu o limite de 1.800 caracteres com memória (0.2.38); usuário confirmou 45/45 testes aprovados em 0,803 s (13/12/2026).
 
