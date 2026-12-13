@@ -134,9 +134,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Use o histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Evite formalidade, frases prontas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("responda à intenção social sem rodeios", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Quando houver duplo sentido", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não trate a frase como pergunta factual", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("corresponda de leve ou provoque de volta", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("cantadas com duplo sentido", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não responda literalmente", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("corresponda ou provoque de leve", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Pode olhar de pertinho", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Ajuste o tom ao clima", LIGHT_CONTEXT_PROMPT)
         self.assertIn('"vai se lascar" se contrariada', LIGHT_CONTEXT_PROMPT)
@@ -154,7 +154,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("sugestões diretas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
         self.assertIn("nem diga que age dentro do jogo", LIGHT_CONTEXT_PROMPT)
-        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1450)
+        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
         self.assertTrue(is_short_conversational_turn("Encontrei um chefe muito difícil. Ele levantou um escudo."))
