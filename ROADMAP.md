@@ -109,7 +109,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.
 - [x] Reforçar a personalidade central nos prompts rápido, micro e completo sem aumentar desnecessariamente o tamanho dos prompts compactos.
-- [ ] Validar que Iasmin discorda com respeito, tem opiniões fundamentadas e não concorda automaticamente apenas para agradar.
+- [x] Validar no Qwen3.5 a discordância respeitosa sobre estratégia: diante de um chefe que resiste a fogo, a Iasmin desaconselhou usar somente fogo sem hostilizar o usuário (13/12/2026).
+- [x] Repetir a sequência de conversa em contexto limpo: convite 196 tokens / 5,32 s; descrição do chefe 537 tokens / 10,63 s; continuação contextual 108 tokens / 5,85 s com cache KV; pergunta estratégica 190 tokens / 6,87 s. Thinking permaneceu desligado nas quatro chamadas.
+- [ ] Melhorar precisão estratégica: o modelo sugeriu gelo/dano físico como alternativas sem evidência de que sejam fraquezas; não inferir vulnerabilidades ou intenções de chefes sem informação do jogo.
+- [ ] Melhorar a pergunta "Por que ele fez isso?": apresentar propósito de design somente como hipótese e reconhecer que o motivo exato depende do jogo.
 - [ ] Validar preferências conversacionais simuladas e recusas leves em brincadeiras/roleplay, sem recusar tarefas úteis e inofensivas.
 - [x] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo sem histórico; teste de regressão aprovado.
 - [x] Reconhecer convites casuais autossuficientes, como “Oi, Iasmin! Bora jogar alguma coisa hoje?”, para usar o prompt rápido sem reenviar temas antigos.
