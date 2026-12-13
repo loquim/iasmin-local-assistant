@@ -1,3 +1,10 @@
+## [0.2.40] — Testes alinhados aos prompts compactos
+
+- A execução da versão 0.2.39 passou nos testes de roteamento da hipótese da folha de papel, mas revelou oito asserções que ainda esperavam frases substituídas pela compactação dos prompts.
+- Atualizadas as verificações para conferir o texto e a intenção atuais: prioridade ao pedido atual, tom natural, opiniões próprias, convite para jogar e palpites de jogo apresentados como hipóteses.
+- Nenhuma alteração nos prompts, roteamento, memória, histórico, Thinking ou limites de tokens nesta correção; apenas os testes foram alinhados ao comportamento já implementado.
+- A suíte completa no Windows precisa ser executada novamente para confirmar a correção.
+
 ## [0.2.39] — Entrar na brincadeira sem explicações físicas
 
 - O teste real da hipótese da folha de papel mostrou que o modelo ainda negava a premissa e explicava limitações físicas, apesar da orientação anterior.
