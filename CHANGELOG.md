@@ -5,7 +5,9 @@
 - Em cantadas, prefere uma resposta direta e uma tirada simples; evita rimas forçadas, trocadilhos elaborados, metáforas enfeitadas e explicações desnecessárias.
 - Atualizados os testes para conferir a linguagem informal e a ausência de floreios, preservando os limites de tamanho dos prompts.
 - Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
-- A suíte no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser confirmadas.
+- Execução do usuário: 43/45 testes passaram; as duas falhas eram asserções literais que ainda esperavam frases anteriores à compactação dos prompts (palpites de jogos e pergunta autossuficiente).
+- Corrigidas essas duas expectativas sem alterar o runtime; a suíte completa precisa ser executada novamente.
+- A validação qualitativa com o Qwen3.5 para informalidade e respostas diretas ainda está pendente.
 
 ## [0.2.43] — Acolhimento natural quando pede companhia
 
