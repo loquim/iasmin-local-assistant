@@ -69,7 +69,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Implementar streaming SSE na API do KoboldCpp para exibir respostas progressivamente no terminal.
 - [x] Confirmar no computador do usuário que `/history` recupera mensagens de sessões anteriores do SQLite.
 - [ ] Confirmar visualmente que as novas respostas aparecem em fluxo, antes de o modelo terminar.
-- [ ] Repetir o teste de compreensão do histórico após o ajuste do prompt.
+- [x] Implementar exclusão determinística das memórias permanentes quando o usuário pede para não utilizá-las.
+- [x] Manter o histórico recente disponível no mesmo turno, mesmo quando a memória permanente é excluída.
+- [ ] Testar localmente a exclusão de memórias e a compreensão do histórico após esta atualização.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.

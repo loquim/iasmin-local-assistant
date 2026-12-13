@@ -110,3 +110,12 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 - Verificação local do comando `/history` concluída: após iniciar novamente o CLI, o usuário confirmou que mensagens anteriores de usuário e Iasmin continuam listadas no SQLite.
 - Isso confirma persistência e leitura do histórico. A interpretação correta pelo Qwen e a exibição incremental do streaming ainda aguardam teste específico.
+
+## [0.2.2] — Separação determinística entre histórico e memória permanente
+
+- Identificado que o orquestrador anexava as memórias permanentes em todas as perguntas e dependia apenas da obediência do modelo para ignorá-las.
+- Adicionada detecção de pedidos explícitos para não usar memórias permanentes, normalizando acentos e pontuação em português.
+- Quando o pedido é detectado, o orquestrador deixa de consultar/injetar as memórias SQLite naquele turno; o histórico recente da conversa continua sendo enviado.
+- Adicionada orientação temporária explícita ao prompt para responder somente com base nas mensagens do histórico.
+- Adicionados testes para exclusão real das memórias do contexto, preservação do histórico e manutenção do comportamento normal em perguntas comuns.
+- Ainda é necessária execução dos testes e validação local pelo usuário.

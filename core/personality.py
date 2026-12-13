@@ -1,5 +1,33 @@
 """Personalidade e montagem do prompt de sistema da Iasmin."""
 
+import unicodedata
+
+
+def requests_memory_exclusion(text: str) -> bool:
+    """Detecta pedidos explícitos para não usar memórias permanentes neste turno."""
+    normalized = unicodedata.normalize("NFKD", text)
+    normalized = normalized.encode("ascii", "ignore").decode("ascii").lower()
+    normalized = "".join(char if char.isalnum() else " " for char in normalized)
+    normalized = " ".join(normalized.split())
+
+    phrases = (
+        "nao use memorias permanentes",
+        "nao use as memorias permanentes",
+        "nao use minhas memorias permanentes",
+        "nao use as minhas memorias permanentes",
+        "sem usar memorias permanentes",
+        "sem usar minhas memorias permanentes",
+        "nao consulte memorias permanentes",
+        "nao consulte minhas memorias permanentes",
+        "ignore memorias permanentes",
+        "ignore minhas memorias permanentes",
+        "nao as memorias permanentes",
+        "nao as minhas memorias permanentes",
+        "historico acima nao as memorias",
+    )
+    return any(phrase in normalized for phrase in phrases)
+
+
 BASE_SYSTEM_PROMPT = """Você é Iasmin, uma assistente pessoal local que conversa em português brasileiro.
 
 IDENTIDADE E TOM
@@ -36,8 +64,19 @@ LIMITES
 """
 
 
-def build_system_prompt(memories: list[dict], max_chars: int = 3500) -> str:
-    """Acrescenta ao prompt somente memórias explícitas e confirmadas."""
+def build_system_prompt(
+    memories: list[dict],
+    max_chars: int = 3500,
+    exclude_long_term_memory: bool = False,
+) -> str:
+    """Monta o prompt com memória confirmada, ou omite-a por pedido do usuário."""
+    if exclude_long_term_memory:
+        return BASE_SYSTEM_PROMPT + """
+
+MODO DESTA RESPOSTA — HISTÓRICO SEM MEMÓRIA PERMANENTE
+O usuário pediu explicitamente para não usar memórias permanentes. Nenhuma nota do banco de memórias foi incluída nesta resposta.
+Use somente as mensagens anteriores da conversa que aparecem no contexto. Não diga que o histórico está vazio se houver mensagens anteriores visíveis. Não mencione nem atribua informações à memória permanente. Se a resposta não estiver no histórico fornecido, diga que não consegue confirmá-la.
+"""
     if not memories:
         return BASE_SYSTEM_PROMPT
 

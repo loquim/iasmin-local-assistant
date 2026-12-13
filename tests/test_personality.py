@@ -1,6 +1,10 @@
 import unittest
 
-from core.personality import BASE_SYSTEM_PROMPT, build_system_prompt
+from core.personality import (
+    BASE_SYSTEM_PROMPT,
+    build_system_prompt,
+    requests_memory_exclusion,
+)
 
 
 class PersonalityTests(unittest.TestCase):
@@ -21,6 +25,25 @@ class PersonalityTests(unittest.TestCase):
 
     def test_empty_memory_does_not_add_memory_section(self):
         self.assertEqual(build_system_prompt([]), BASE_SYSTEM_PROMPT)
+
+    def test_explicit_memory_exclusion_phrases_are_detected(self):
+        self.assertTrue(requests_memory_exclusion(
+            "Sem usar minhas memórias permanentes, consulte o histórico."
+        ))
+        self.assertTrue(requests_memory_exclusion(
+            "Consulte o histórico acima, não as memórias permanentes."
+        ))
+        self.assertFalse(requests_memory_exclusion(
+            "Quais memórias permanentes você tem?"
+        ))
+
+    def test_memory_exclusion_prompt_is_explicit(self):
+        prompt = build_system_prompt(
+            [{"category": "projeto", "content": "NAO DEVE APARECER"}],
+            exclude_long_term_memory=True,
+        )
+        self.assertNotIn("NAO DEVE APARECER", prompt)
+        self.assertIn("Use somente as mensagens anteriores", prompt)
 
 
 if __name__ == "__main__":

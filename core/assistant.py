@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 from .config import AppConfig
 from .memory import MemoryStore
-from .personality import build_system_prompt
+from .personality import build_system_prompt, requests_memory_exclusion
 from .provider import KoboldCppClient
 
 
@@ -35,10 +35,16 @@ class IasminAssistant:
             raise ValueError("Escreva uma mensagem antes de enviar.")
 
         self.memory.add_message(self.conversation_id, "user", user_text)
-        saved_memories = self.memory.list_memories(limit=100)
+        exclude_long_term_memory = requests_memory_exclusion(user_text)
+        saved_memories = (
+            []
+            if exclude_long_term_memory
+            else self.memory.list_memories(limit=100)
+        )
         system_prompt = build_system_prompt(
             saved_memories,
             max_chars=self.config.memory_context_chars,
+            exclude_long_term_memory=exclude_long_term_memory,
         )
         history = self.memory.recent_messages(
             self.conversation_id,
