@@ -135,6 +135,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_short_conversational_turn("Por que ele fez isso?"))
         self.assertTrue(is_short_conversational_turn("Acho que vou usar fogo contra ele."))
         self.assertFalse(is_short_conversational_turn("Explique detalhadamente como funciona a dispersão de Rayleigh."))
+        self.assertFalse(is_short_conversational_turn(
+            "Uma função Python calcula a média de notas, mas retorna o resultado dentro do laço for. Explique o erro e apresente uma correção que também trate uma lista vazia. Seja objetiva."
+        ))
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertFalse(requests_deep_reasoning(
