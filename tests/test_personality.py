@@ -104,7 +104,7 @@ class PersonalityTests(unittest.TestCase):
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("resistência a um elemento não prova fraqueza a outro", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases curtas e completas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("não deduza como funciona um escudo", LIGHT_CONTEXT_PROMPT)
         self.assertIn("sem perguntas extras", LIGHT_CONTEXT_PROMPT)
