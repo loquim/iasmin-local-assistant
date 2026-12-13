@@ -4,8 +4,9 @@
 - Enxugadas as instruções redundantes do prompt contextual leve, preservando o essencial: naturalidade, leitura do duplo sentido, acolhimento, variação de humor e cautela em assuntos sérios.
 - A orientação de cantadas agora é curta: entrar na brincadeira, não responder literalmente e corresponder ou provocar de leve; mantido um exemplo breve de tom.
 - O texto do prompt contextual leve ficou com 894 caracteres; os testes continuam exigindo menos de 1.200 caracteres nas chamadas contextuais.
+- Corrigidas as três asserções antigas do teste de contexto de jogos (expressão inicial, singular/plural de hipótese e formulação de ideias condicionais); nenhuma alteração no comportamento de produção.
 - Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
-- A suíte completa no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser repetidas.
+- Execução do usuário no Windows: 44/45 testes passaram; a única falha era uma asserção que ainda esperava três trechos da redação anterior sobre fraquezas de jogos. As verificações foram alinhadas ao texto atual sem alterar o prompt.
 
 ## [0.2.45] — Cantadas com duplo sentido mais naturais
 
