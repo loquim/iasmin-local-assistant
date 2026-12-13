@@ -84,11 +84,13 @@ class IasminAssistant:
                         continue
                 messages.append({"role": item["role"], "content": content})
 
-        answer = self.provider.chat(
-            messages,
-            on_token=on_token,
-            enable_thinking=enable_thinking,
-            max_tokens=request_max_tokens,
-        )
+        provider_options = {
+            "on_token": on_token,
+            "enable_thinking": enable_thinking,
+        }
+        if request_max_tokens is not None:
+            provider_options["max_tokens"] = request_max_tokens
+
+        answer = self.provider.chat(messages, **provider_options)
         self.memory.add_message(self.conversation_id, "assistant", answer)
         return answer
