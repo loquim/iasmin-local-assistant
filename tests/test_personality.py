@@ -32,11 +32,18 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_casual_message("Me conte uma curiosidade interessante."))
         self.assertFalse(is_lightweight_casual_message("Oi, vamos continuar o projeto do jogo?"))
         self.assertFalse(is_lightweight_casual_message("Qual foi a ferramenta que mencionei antes?"))
+        self.assertTrue(is_lightweight_casual_message(
+            "Por que o céu parece azul durante o dia? Explique de forma simples."
+        ))
+        self.assertFalse(is_lightweight_casual_message(
+            "Por que o sistema do meu projeto está falhando?"
+        ))
 
     def test_micro_casual_messages_are_a_conservative_subset(self):
         self.assertTrue(is_micro_casual_message("Oi, Iasmin! Como você está?"))
         self.assertTrue(is_micro_casual_message("Obrigado!"))
         self.assertTrue(is_micro_casual_message("Como foi seu dia?"))
+        self.assertTrue(is_micro_casual_message("Oi, Iasmin! Tudo bem?"))
         self.assertFalse(is_micro_casual_message("Me conte uma curiosidade interessante."))
         self.assertFalse(is_micro_casual_message("Vamos continuar o projeto?"))
 
@@ -50,8 +57,18 @@ class PersonalityTests(unittest.TestCase):
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 200)
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
-        self.assertTrue(requests_deep_reasoning("Ajude a programar uma função em Python."))
-        self.assertTrue(requests_deep_reasoning("Vamos corrigir esse bug e revisar o código."))
+        self.assertFalse(requests_deep_reasoning(
+            "Ajude a programar uma função em Python."
+        ))
+        self.assertFalse(requests_deep_reasoning(
+            "Crie uma função chamada contar_vogais(texto)."
+        ))
+        self.assertTrue(requests_deep_reasoning(
+            "Analise a arquitetura do projeto, encontre esse bug e proponha uma correção."
+        ))
+        self.assertTrue(requests_deep_reasoning(
+            "Vamos depurar e refatorar esse código."
+        ))
         self.assertFalse(requests_deep_reasoning("Oi, Iasmin! Como você está?"))
         self.assertFalse(requests_deep_reasoning("Me conte uma curiosidade interessante."))
 
