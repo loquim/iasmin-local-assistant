@@ -37,18 +37,8 @@ class KoboldCppClient:
             )
         return ""
 
-    def chat(
-        self,
-        messages: list[dict],
-        on_token: Callable[[str], None] | None = None,
-    ) -> str:
-        """Gera resposta e, quando informado, envia cada bloco ao callback.
-
-        O callback ativa SSE (stream=true). Sem callback, mantém o modo
-        tradicional de resposta completa para compatibilidade com testes e uso externo.
-        """
-        streaming = on_token is not None
-        payload = {
+    def _payload(self, messages: list[dict], streaming: bool) -> dict:
+        return {
             "model": self.model_name,
             "messages": messages,
             "temperature": self.temperature,
@@ -56,21 +46,19 @@ class KoboldCppClient:
             "max_tokens": self.max_tokens,
             "stream": streaming,
         }
+
+    def _request(self, payload: dict, accept: str):
         request = Request(
             self.endpoint,
             data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
-                "Accept": "text/event-stream" if streaming else "application/json",
+                "Accept": accept,
             },
             method="POST",
         )
-
         try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                if streaming:
-                    return self._read_stream(response, on_token)
-                raw = response.read()
+            return urlopen(request, timeout=self.timeout_seconds)
         except HTTPError as exc:
             detail = exc.read(1200).decode("utf-8", errors="replace")
             raise ProviderError(f"KoboldCpp respondeu HTTP {exc.code}: {detail}") from exc
@@ -83,6 +71,11 @@ class KoboldCppClient:
         except TimeoutError as exc:
             raise ProviderError("O KoboldCpp demorou além do tempo limite para responder.") from exc
 
+    def _chat_complete(self, messages: list[dict]) -> str:
+        payload = self._payload(messages, streaming=False)
+        with self._request(payload, "application/json") as response:
+            raw = response.read()
+
         try:
             data = json.loads(raw.decode("utf-8"))
             message = data["choices"][0]["message"]
@@ -93,6 +86,34 @@ class KoboldCppClient:
         if not content:
             raise ProviderError("O modelo retornou uma resposta vazia.")
         return content
+
+    def chat(
+        self,
+        messages: list[dict],
+        on_token: Callable[[str], None] | None = None,
+    ) -> str:
+        """Gera resposta e, quando informado, envia cada bloco final ao callback.
+
+        Raciocínio interno enviado separadamente como reasoning_content nunca é exibido.
+        Se o servidor terminar o SSE sem enviar texto final, uma chamada normal é usada
+        como fallback para que o usuário ainda receba a resposta.
+        """
+        if on_token is None:
+            return self._chat_complete(messages)
+
+        payload = self._payload(messages, streaming=True)
+        with self._request(payload, "text/event-stream") as response:
+            answer = self._read_stream(response, on_token)
+
+        if answer:
+            return answer
+
+        # Alguns modelos enviam reasoning_content separado e podem não emitir
+        # delta.content no fluxo. Não exibimos o raciocínio; tentamos obter a
+        # resposta final pela rota não-streaming em vez de falhar silenciosamente.
+        answer = self._chat_complete(messages)
+        on_token(answer)
+        return answer
 
     def _read_stream(
         self,
@@ -122,12 +143,15 @@ class KoboldCppClient:
 
             for choice in chunk.get("choices", []):
                 delta = choice.get("delta") or {}
+                # reasoning_content é separado do texto final nos modelos de raciocínio.
+                # Ele não deve ser exibido como resposta ao usuário.
                 text = self._extract_text(delta.get("content", ""))
+                if not text and "message" in choice:
+                    text = self._extract_text((choice.get("message") or {}).get("content", ""))
+                if not text and "text" in choice:
+                    text = self._extract_text(choice.get("text", ""))
                 if text:
                     parts.append(text)
                     on_token(text)
 
-        answer = "".join(parts).strip()
-        if not answer:
-            raise ProviderError("O fluxo terminou sem texto de resposta.")
-        return answer
+        return "".join(parts).strip()

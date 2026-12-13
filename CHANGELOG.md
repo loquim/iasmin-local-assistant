@@ -121,3 +121,11 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Ainda é necessária execução dos testes e validação local pelo usuário.
 
 - Correção de escopo da memória publicada: pedidos explícitos para não usar memórias permanentes agora removem essas notas do prompt daquele turno, mantendo o histórico recente; os novos testes automatizados aguardam execução local.
+
+## [0.2.3] — Compatibilidade com campos de raciocínio do streaming
+
+- Corrigida a camada SSE: o KoboldCpp pode separar conteúdo de raciocínio em `reasoning_content`, distinto de `delta.content`.
+- O cliente continua exibindo somente texto final em `content`; conteúdo de raciocínio nunca é repassado ao terminal.
+- Se o fluxo terminar sem texto final, o cliente repete automaticamente a solicitação em modo não-streaming para tentar recuperar a resposta final em vez de apresentar erro vazio.
+- Adicionado teste automatizado simulando fluxo com somente `reasoning_content`, validando fallback e garantindo que o conteúdo de raciocínio não seja exibido.
+- O fallback foi implementado no repositório, mas ainda precisa ser testado com o Qwen3.5 e KoboldCpp reais no computador do usuário.
