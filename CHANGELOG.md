@@ -1,3 +1,13 @@
+## [0.2.19] — Cautela factual nas conversas sobre jogos
+
+- O prompt contextual agora proíbe atribuir intenções ao chefe como fato, inventar nomes técnicos e deduzir uma fraqueza a partir da resistência a outro elemento.
+- A Iasmin deve separar observações de hipóteses e pedir detalhes do jogo quando uma mecânica não estiver clara.
+- O prompt rápido deixa mais explícito que ela pode acompanhar o usuário enquanto ele joga ou propor um jogo simples no próprio chat.
+- Adicionados testes de regressão para impedir inferências não fundamentadas sobre fraquezas e intenções de chefes.
+- Validação real do usuário em 13/12/2026: convite — 196 tokens, 5,32 s; descrição do chefe — 537 tokens, 10,63 s; continuação — 108 tokens, 5,85 s (cache KV restaurado); pergunta estratégica — 190 tokens, 6,87 s. Thinking desligado nas quatro chamadas.
+- Resultado qualitativo: convite natural, continuidade correta, pergunta curta respondida em contexto e discordância respeitosa. A resposta ainda sugeriu gelo/dano físico como fraquezas sem evidência; essa regressão motivou o reforço do prompt.
+- A nova suíte automatizada ainda precisa ser executada no Windows do usuário.
+
 ## [0.2.18] — Retomada de conversa explícita e diagnóstico de latência
 
 - O CLI agora informa qual conversa está ativa e avisa que o histórico é retomado entre sessões; também lembra que `/new` inicia uma conversa limpa. O histórico existente não é apagado nem descartado automaticamente.
