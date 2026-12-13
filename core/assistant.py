@@ -10,6 +10,7 @@ from .personality import (
     build_system_prompt,
     is_lightweight_casual_message,
     is_micro_casual_message,
+    is_standalone_simple_code_request,
     requests_deep_reasoning,
     requests_memory_exclusion,
 )
@@ -44,7 +45,8 @@ class IasminAssistant:
 
         self.memory.add_message(self.conversation_id, "user", user_text)
         micro_mode = is_micro_casual_message(user_text)
-        quick_mode = is_lightweight_casual_message(user_text)
+        simple_code_mode = is_standalone_simple_code_request(user_text)
+        quick_mode = is_lightweight_casual_message(user_text) or simple_code_mode
         enable_thinking = requests_deep_reasoning(user_text)
         request_max_tokens = None
 
