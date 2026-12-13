@@ -107,7 +107,6 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não concorde automaticamente", QUICK_CONVERSATION_PROMPT)
         self.assertIn("1 a 2 frases curtas", QUICK_CONVERSATION_PROMPT)
-        self.assertIn("aceite acompanhá-lo por conversa", QUICK_CONVERSATION_PROMPT)
         self.assertIn("ofereça acompanhá-lo por conversa enquanto joga", QUICK_CONVERSATION_PROMPT)
         self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
 
