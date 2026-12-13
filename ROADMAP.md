@@ -49,7 +49,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Validar conversa real pelo CLI conectado ao KoboldCpp: resposta em português recebida.
 - [x] Salvar explicitamente a memória nº 1 e listá-la pelo comando `/memories`.
 - [x] Confirmar persistência da memória nº 1 após fechar e reabrir o CLI; o registro foi recuperado pelo comando `/memories`.
-- [ ] Confirmar que memórias persistidas são injetadas no contexto e utilizadas corretamente em uma resposta.
+- [x] Confirmar recuperação da memória persistida e uso no contexto do Qwen: respondeu com o único fato salvo e não inventou detalhes do projeto.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
 - [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
 - [ ] Permitir parar o modelo e liberar memória.
@@ -62,7 +62,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Criar o prompt-base da personalidade em core/personality.py, com tom contextual e regras de honestidade.
 - [x] Criar camada SQLite em core/memory.py para conversas, mensagens e memórias confirmadas.
 - [x] Adicionar comandos CLI para listar, corrigir e apagar memórias; salvar memória somente por solicitação explícita.
-- [ ] Validar no computador do usuário que histórico e memória persistem após reiniciar.
+- [x] Validar que a memória persiste após reiniciar o CLI e é utilizada numa resposta normal.
+- [ ] Testar recuperação do histórico de mensagens da conversa após reiniciar o CLI.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.
