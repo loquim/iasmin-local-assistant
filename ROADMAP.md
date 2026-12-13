@@ -22,7 +22,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Criar README, arquitetura, decisões e este roadmap.
 - [x] Registrar RX 580 2048SP com 8 GB de VRAM conforme informação do usuário; Win32_VideoController reportou 4 GB via AdapterRAM, campo uint32 limitado a aproximadamente 4 GB.
 - [ ] Confirmar os 8 GB usando GPU-Z ou AMD Software: Adrenalin.
-- [x] Registrar diagnóstico: 15,95 GB RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C.
+- [x] Registrar diagnóstico inicial: 15,95 GB RAM total, 7,69 GB livres e 71,33 GB livres no disco C.
+- [x] Reconfirmar antes do download em 12/12/2026: 8,26 GB RAM livres e 71,24 GB livres no disco C.
 - [ ] Reconfirmar espaço livre e memória disponível antes do download/carregamento do modelo.
 - [x] Confirmar pela documentação do KoboldCpp que Qwen 3.5 é suportado em versões recentes e que a build nocuda com Vulkan é a recomendada para AMD no Windows.
 - [ ] Validar carregamento real do arquivo Qwen3.5-9B-Q4_K_M.gguf no computador (compatibilidade documental não substitui teste local).
@@ -37,7 +38,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Executar --help e confirmar as opções --usevulkan, --gpulayers e --contextsize.
 - [x] Abrir o launcher sem modelo, selecionar Vulkan e confirmar que a RX 580 foi detectada.
 - [x] Encerrar o launcher sem carregar modelo.
-- [ ] Baixar unsloth/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf (5,68 GB; SHA-256 publicado: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8) em models/llm e configurar como primeira opção.
+- [ ] Baixar unsloth/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf (5,68 GB; revisão fixada 9f870da1e1c96da710c13926d36c6946bb7ebb38; SHA-256 publicado: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8) em models/llm e configurar como primeira opção.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
