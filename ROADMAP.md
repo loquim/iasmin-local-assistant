@@ -93,7 +93,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Substituir a regra rígida de até seis palavras por uma orientação de conversa natural, espontânea e proporcional ao assunto; manter 24 tokens apenas como teto técnico da resposta micro.
 - [x] Corrigir compatibilidade do orquestrador: `max_tokens` só é passado a provedores quando há um limite específico; chamadas comuns não recebem `max_tokens=None`.
 - [x] Atualizar os testes que ainda esperavam a regra fixa de seis palavras.
-- [ ] Reexecutar os 31 testes no computador do usuário após a correção. A execução anterior teve 29 aprovações e 2 erros de `TypeError` por `max_tokens` inesperado em `CaptureProvider`.
+- [x] Reexecutar os 31 testes no computador do usuário após a correção: 31/31 aprovados em 0,542 s, sem falhas (13/12/2026).
 - [ ] Medir prefill, geração e tempo total após a correção e o ajuste de personalidade; meta desejada pelo usuário: aproximadamente 0,5–1,0 s para saudações simples (ainda não comprovada e pode exceder o limite no modelo 9B).
 - [ ] Comparar várias saudações consecutivas para verificar se FastForwarding reaproveita o prefixo estável do prompt.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
