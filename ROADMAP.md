@@ -121,6 +121,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
 - [x] Implementar um caminho mínimo para conversas comuns: prompt curto, Thinking desligado, sem injetar memórias permanentes e com apenas as 8 mensagens mais recentes (até quatro trocas) para preservar o assunto atual.
 - [x] Limitar a geração das conversas comuns a 96 tokens; tarefas explicitamente complexas continuam no caminho completo.
+- [x] Corrigir roteamento: perguntas explícitas como “Sobre o que estamos trabalhando?” e “O que você lembra sobre o projeto?” ficam fora do modo leve para consultar memórias confirmadas.
+- [x] Alinhar o teste da janela de 12 mensagens ao caminho de contexto completo; o modo leve usa deliberadamente no máximo 8 mensagens recentes.
+- [x] Alinhar teste de personalidade à redação atual do prompt contextual compacto.
+- [ ] Reexecutar a suíte completa no Windows após corrigir as três falhas observadas em 44 testes (13/12/2026); ainda não há confirmação de aprovação total.
 - [ ] Validar no Windows que o caminho leve reduz o prefill e mantém referências em conversas com várias trocas; o histórico completo continua salvo no SQLite.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
