@@ -1,3 +1,12 @@
+## [0.2.15] — Roteamento contextual mais leve
+
+- Após analisar logs reais do Qwen3.5, identificado que convites casuais como “Oi, Iasmin! Bora jogar alguma coisa hoje?” não entravam no modo rápido.
+- Adicionado reconhecimento conservador de convites para jogar, brincar e conversar, mantendo referências explícitas ao histórico fora do caminho sem contexto.
+- Criado um prompt contextual compacto para turnos que precisam manter histórico e memórias, mas não exigem Thinking; o prompt completo permanece reservado a tarefas profundas.
+- Reforçada a orientação para respostas casuais de uma a três frases, sem listas desnecessárias.
+- Adicionados testes para o convite casual, preservação do histórico na mensagem seguinte, continuidade em “Por que ele fez isso?” e inclusão de memórias no prompt contextual compacto.
+- A suíte automatizada e a medição de latência com o Qwen3.5 ainda precisam ser executadas no Windows do usuário.
+
 ## [0.2.14] — Suíte de regressão aprovada no Windows
 
 - O usuário atualizou a branch main após a correção do classificador e executou a suíte completa em 13/12/2026.
