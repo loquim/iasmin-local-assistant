@@ -1,3 +1,10 @@
+## [0.2.24] — Última correção textual da suíte
+
+- Corrigida a asserção restante em `test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions`: o teste agora procura exatamente “Não invente fatos, mecânicas, intenções ou fraquezas”, conforme o prompt mínimo atual.
+- Na execução do usuário em 13/12/2026, 43/44 testes passaram; a única falha era a expectativa literal “não invente fatos, mecânicas ou intenções”, que não correspondia à redação enviada ao Qwen.
+- Nenhuma lógica do modo leve, contexto, memória ou geração foi alterada nesta correção.
+- A suíte precisa ser executada novamente no Windows para confirmar 44/44.
+
 ## [0.2.23] — Correção das verificações do prompt mínimo
 
 - Corrigidas duas asserções automatizadas que ainda procuravam a frase antiga “resistência a um elemento não prova fraqueza a outro”.
