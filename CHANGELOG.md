@@ -2,6 +2,15 @@
 
 Mudanças relevantes do projeto serão registradas aqui.
 
+## [0.2.13-dev] — Validação real dos fluxos compactos no Qwen3.5
+
+- Validação real confirmada pelo usuário em 13/12/2026, com `enable_thinking=false` nas três requisições e respostas finais recebidas normalmente no CLI.
+- Função Python independente: prompt de 161 tokens, prefill em 2,22 s, 104 tokens gerados em 7,99 s; total de 10,22 s.
+- Pergunta geral sobre o céu: prompt de 126 tokens, prefill em 1,80 s, 86 tokens gerados em 6,57 s; total de 8,40 s.
+- Saudação: prompt de 59 tokens, prefill em 0,85 s, 12 tokens gerados em 0,87 s; total de 1,75 s.
+- Os três fluxos usaram somente a instrução compacta e a mensagem atual; o histórico antigo não foi enviado. O teste completo pelo CLI reproduziu as respostas dos logs do servidor.
+- Próximos refinamentos de qualidade: avaliar vogais acentuadas em código destinado ao português e manter explicações científicas simples sem analogias imprecisas. A meta de 0,5–1,0 s para saudações ainda não foi atingida.
+
 ## [0.2.12-dev] — Thinking mais seletivo e prompt compacto para perguntas simples
 
 - Removidos gatilhos genéricos de Thinking como nomes de linguagens, "programar", "código" e "criar função". A ativação agora busca sinais mais claros de depuração, bugs, refatoração, arquitetura ou planejamento complexo.
