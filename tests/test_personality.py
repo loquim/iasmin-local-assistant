@@ -108,6 +108,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não concorde automaticamente", QUICK_CONVERSATION_PROMPT)
         self.assertIn("1 a 2 frases curtas", QUICK_CONVERSATION_PROMPT)
         self.assertIn("aceite acompanhá-lo por conversa", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("ofereça acompanhá-lo por conversa enquanto joga", QUICK_CONVERSATION_PROMPT)
         self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
@@ -118,6 +119,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Resistir a um elemento não prova fraqueza a outro", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("não atribua intenções ao chefe como fato", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1600)
 
     def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
