@@ -133,7 +133,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
 - [ ] Validar com o Qwen3.5 o prompt contextual 0.2.25: não inferir fraquezas de gelo/água, dano físico, vulnerabilidade por distração ou itens anti-escudo sem evidência; sugerir apenas testes observáveis.
 - [ ] Confirmar que saudações e papo leve soam como conversa espontânea, sem frases automáticas de atendimento.
-- [x] Corrigir a asserção textual do teste de saudação: a execução da versão 0.2.25 passou em 43/44 testes; a falha restante esperava a formulação antiga “natural, breve e espontânea”, enquanto o micro prompt atual usa “natural, calorosa e espontânea”. Correção publicada na 0.2.26; falta reexecutar a suíte no Windows.
+- [x] Corrigir a asserção textual do teste de saudação: a execução da versão 0.2.25 passou em 43/44 testes; a falha restante esperava a formulação antiga “natural, breve e espontânea”, enquanto o micro prompt atual usa “natural, calorosa e espontânea”. Correção publicada na 0.2.26.
+- [x] Confirmar no Windows a suíte completa da versão 0.2.26: 44/44 testes aprovados em 0,886 s (13/12/2026).
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
