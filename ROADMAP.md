@@ -90,6 +90,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Validar no computador do usuário o modo rápido: saudação com 110 tokens de prompt, 1,79 s de prefill e 3,16 s totais; `enable_thinking=false` confirmado no payload (13/12/2026).
 - [x] Confirmar que pedido de programação ativa `enable_thinking=true`; teste de função Python processou 1.276 tokens em 13,87 s e gerou 511 tokens em 40,05 s (13/12/2026).
 - [ ] Avaliar a qualidade em uma tarefa de programação mais complexa e calibrar quando ativar thinking, pois mesmo um exemplo simples já levou cerca de 54 s.
+- [ ] Validar no computador do usuário o micro-modo de saudações: prompt de até seis palavras na resposta e limite de 24 tokens por requisição.
+- [ ] Medir prefill, geração e tempo total após a redução do prompt; meta desejada pelo usuário: aproximadamente 0,5–1,0 s para saudações simples (ainda não comprovada e pode exceder o limite no modelo 9B).
+- [ ] Comparar várias saudações consecutivas para verificar se FastForwarding reaproveita o prefixo estável do prompt.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
