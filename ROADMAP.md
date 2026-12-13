@@ -95,6 +95,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Atualizar os testes que ainda esperavam a regra fixa de seis palavras.
 - [x] Reexecutar os 31 testes no computador do usuário após a correção: 31/31 aprovados em 0,542 s, sem falhas (13/12/2026).
 - [x] Validar a regressão do Thinking por chamada: teste local no Windows confirmou a sequência tarefa técnica (`true`) → pergunta comum (`false`) → saudação (`false`); 32/32 testes aprovados em 0,587 s (13/12/2026).
+- [ ] Executar a nova suíte após refinar o classificador: tarefas simples de código e perguntas gerais independentes devem manter o Thinking desligado.
+- [ ] Confirmar que perguntas gerais curtas e autossuficientes usam o prompt compacto, sem enviar histórico antigo.
+- [ ] Confirmar que variações naturais de saudação, como "Oi, Iasmin! Tudo bem?", entram no micro-modo.
+- [ ] Repetir o teste local de geração de código simples: a execução anterior com Thinking ativado atingiu o teto de 700 tokens sem entregar resposta final ao CLI.
 - [ ] Medir prefill, geração e tempo total após a correção e o ajuste de personalidade; meta desejada pelo usuário: aproximadamente 0,5–1,0 s para saudações simples (ainda não comprovada e pode exceder o limite no modelo 9B).
 - [ ] Comparar várias saudações consecutivas para verificar se FastForwarding reaproveita o prefixo estável do prompt.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
