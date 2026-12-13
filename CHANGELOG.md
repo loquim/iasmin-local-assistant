@@ -1,3 +1,12 @@
+## [0.2.18] — Retomada de conversa explícita e diagnóstico de latência
+
+- O CLI agora informa qual conversa está ativa e avisa que o histórico é retomado entre sessões; também lembra que `/new` inicia uma conversa limpa. O histórico existente não é apagado nem descartado automaticamente.
+- Validação local confirmada pelo usuário em 13/12/2026: 40/40 testes aprovados em 0,770 s após atualizar para a versão 0.2.17.
+- Medição real no Qwen3.5: convite casual — 196 tokens de prompt, prefill de 2,36 s, 35 tokens gerados em 2,72 s, total de 5,10 s.
+- Mensagens contextuais — prompts de 1.600–1.640 tokens, prefill de 17,35–18,68 s, geração de 117–128 tokens em 9,36–10,12 s, total de 27,16–28,09 s.
+- Diagnóstico: o usuário reabriu o CLI sem executar `/new`; a aplicação retomou corretamente a conversa anterior, que continha afirmações antigas sobre resistência a fogo. Isso contaminou o teste do novo chefe e explica boa parte do aumento do prefill. Não tratar esses números como latência de uma conversa limpa.
+- Ainda falta repetir a sequência após `/new` para avaliar a qualidade sem dados antigos e medir o prefill com apenas o contexto da nova partida.
+
 ## [0.2.17] — Correção dos testes de contexto e escopo de memória
 
 - Pedidos explícitos para não usar memórias permanentes deixam de receber o limite de saída reservado a conversas curtas, pois podem exigir recuperação textual mais completa.
