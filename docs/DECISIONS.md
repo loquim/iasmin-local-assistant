@@ -157,3 +157,11 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Resultado confirmado em 13/12/2026:** o modo rápido enviou 110 tokens e terminou em 3,16 s com `enable_thinking=false`. O modo técnico ativou `enable_thinking=true` para uma tarefa de programação, processando 1.276 tokens e gerando 511 tokens de raciocínio em 40,05 s.
 
 **Direção:** manter o modo rápido para conversa casual e reservar thinking para tarefas técnicas. Antes de ampliar a ativação, medir tarefas reais e ajustar o reconhecimento para evitar raciocínio prolongado em operações de código muito simples.
+
+## D-027 — Meta de latência para interações sociais muito curtas
+
+**Pedido do usuário:** buscar aproximadamente 0,5–1,0 segundo para saudações e respostas sociais simples, aproximando a sensação de uma conversa natural.
+
+**Implementação inicial:** criar um micro-modo com prompt de sistema reduzido, instrução de resposta em até seis palavras e limite de 24 tokens na requisição. O modo se aplica somente a saudações, agradecimentos e frases sociais reconhecidas; pedidos abertos como curiosidades e piadas preservam espaço para respostas maiores.
+
+**Limite e validação:** a meta é um objetivo, não uma garantia. O tempo medido anteriormente foi 3,16 s (110 tokens de prompt e 18 tokens gerados) no Qwen3.5 9B com RX 580. A nova versão ainda precisa ser executada e medida na máquina do usuário antes de ser considerada aprovada. Não alterar flags de cache do KoboldCpp sem um teste comparável.
