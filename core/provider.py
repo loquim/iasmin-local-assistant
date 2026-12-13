@@ -100,13 +100,13 @@ class KoboldCppClient:
             )
         return ""
 
-    def _payload(self, messages: list[dict], streaming: bool, enable_thinking: bool = False) -> dict:
+    def _payload(self, messages: list[dict], streaming: bool, enable_thinking: bool = False, max_tokens: int | None = None) -> dict:
         return {
             "model": self.model_name,
             "messages": messages,
             "temperature": self.temperature,
             "top_p": 0.9,
-            "max_tokens": self.max_tokens,
+            "max_tokens": max_tokens if max_tokens is not None else self.max_tokens,
             "stream": streaming,
             "chat_template_kwargs": {"enable_thinking": enable_thinking},
         }
@@ -135,8 +135,8 @@ class KoboldCppClient:
         except TimeoutError as exc:
             raise ProviderError("O KoboldCpp demorou além do tempo limite para responder.") from exc
 
-    def _chat_complete(self, messages: list[dict], enable_thinking: bool = False) -> str:
-        payload = self._payload(messages, streaming=False, enable_thinking=enable_thinking)
+    def _chat_complete(self, messages: list[dict], enable_thinking: bool = False, max_tokens: int | None = None) -> str:
+        payload = self._payload(messages, streaming=False, enable_thinking=enable_thinking, max_tokens=max_tokens)
         with self._request(payload, "application/json") as response:
             raw = response.read()
 
@@ -156,6 +156,7 @@ class KoboldCppClient:
         messages: list[dict],
         on_token: Callable[[str], None] | None = None,
         enable_thinking: bool = False,
+        max_tokens: int | None = None,
     ) -> str:
         """Gera resposta e envia somente texto final ao callback.
 
@@ -164,9 +165,9 @@ class KoboldCppClient:
         evitando processar o mesmo prompt duas vezes.
         """
         if on_token is None:
-            return self._chat_complete(messages, enable_thinking=enable_thinking)
+            return self._chat_complete(messages, enable_thinking=enable_thinking, max_tokens=max_tokens)
 
-        payload = self._payload(messages, streaming=True, enable_thinking=enable_thinking)
+        payload = self._payload(messages, streaming=True, enable_thinking=enable_thinking, max_tokens=max_tokens)
         with self._request(payload, "text/event-stream") as response:
             answer = self._read_stream(response, on_token)
 
