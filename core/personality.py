@@ -5,7 +5,7 @@ import unicodedata
 
 QUICK_CONVERSATION_PROMPT = """Você é Iasmin, uma assistente pessoal local que conversa em português brasileiro.
 Responda com naturalidade, calor e concisão. Priorize somente a mensagem atual.
-Em cumprimentos e bate-papo breve, responda diretamente, sem puxar assuntos antigos.
+Em cumprimentos, bate-papo breve e perguntas gerais curtas e autossuficientes, responda diretamente, sem puxar assuntos antigos.
 Não invente experiências ou sentimentos humanos. Não revele raciocínio interno; apresente somente a resposta final.
 """
 
@@ -31,6 +31,8 @@ def is_lightweight_casual_message(text: str) -> bool:
         "bom dia iasmin", "boa tarde iasmin", "boa noite iasmin",
         "oi iasmin como voce esta", "oi iasmin como voce ta",
         "ola iasmin como voce esta", "ola iasmin como voce ta",
+        "oi iasmin tudo bem", "ola iasmin tudo bem",
+        "oi tudo bem", "ola tudo bem",
         "como voce esta", "como voce ta", "como vc esta", "como vc ta",
         "como esta seu dia", "como ta seu dia", "como ta seu dia hoje",
         "como foi seu dia", "como vai", "tudo bem", "ta tudo bem",
@@ -40,7 +42,25 @@ def is_lightweight_casual_message(text: str) -> bool:
         "me conte uma piada", "me conta uma piada",
         "obrigado", "obrigada", "valeu", "valeu pela ajuda",
     }
-    return normalized in patterns
+    if normalized in patterns:
+        return True
+
+    # Perguntas gerais curtas podem usar o prompt compacto, desde que não
+    # dependam de contexto pessoal, histórico ou de um projeto em andamento.
+    contextual_markers = (
+        "projeto", "meu ", "minha ", "nosso ", "nossa ", "jogo", "arquivo",
+        "codigo", "historico", "conversa anterior", "antes", "continuar",
+        "retomar", "lembra", "essa funcao", "aquela funcao", "na aplicacao",
+    )
+    if any(marker in normalized for marker in contextual_markers):
+        return False
+
+    standalone_question_starts = (
+        "por que ", "porque ", "o que e ", "o que sao ", "como funciona ",
+        "como funcionam ", "qual a diferenca ", "quanto tempo ",
+        "quem foi ", "onde fica ", "como se forma ",
+    )
+    return normalized.startswith(standalone_question_starts)
 
 
 MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Fale naturalmente em português brasileiro. Em assuntos simples, seja breve e espontânea; não explique demais nem finja experiências humanas.
@@ -67,20 +87,27 @@ def is_micro_casual_message(text: str) -> bool:
 
 
 def requests_deep_reasoning(text: str) -> bool:
-    """Ativa thinking somente quando a mensagem pede trabalho técnico ou de projeto."""
+    """Ativa thinking para depuração, análise ou planejamento realmente complexos.
+
+    Linguagens, palavras como 'código' ou pedidos simples de função não bastam
+    para ativar o modo lento. A ativação exige um sinal explícito de maior
+    complexidade; cada requisição é classificada independentemente.
+    """
     normalized = _normalize_intent(text)
-    work_terms = (
-        "programar", "programacao", "codigo", "codar", "script",
-        "debug", "depurar", "depuracao", "bug", "refatorar", "refatoracao",
-        "implementar", "implementacao", "algoritmo", "arquitetura de software",
-        "resolver erro", "corrigir erro", "corrigir bug", "analisar codigo",
-        "revisar codigo", "escrever codigo", "criar funcao", "teste automatizado",
-        "testes automatizados", "otimizar codigo", "sistema de inventario",
-        "balanceamento", "balancear", "mecanica de jogo", "mecanicas de jogo",
-        "sistema de habilidades", "sistema de inimigos", "godot", "python",
-        "javascript", "typescript", "c++", "sql",
+    deep_work_terms = (
+        "debug", "depurar", "depuracao", "bug", "bugs",
+        "refatorar", "refatoracao", "arquitetura",
+        "resolver erro", "corrigir erro", "corrigir bug",
+        "analisar codigo", "revisar codigo", "otimizar codigo",
+        "otimizacao", "diagnosticar", "investigar a causa",
+        "comparar alternativas", "pense profundamente",
+        "analise cuidadosamente", "planeje a arquitetura",
+        "sistema de inventario", "sistema de habilidades",
+        "sistema de inimigos", "mecanica de jogo", "mecanicas de jogo",
+        "balanceamento", "balancear", "integracao complexa",
+        "migracao de sistema", "reorganizar arquitetura",
     )
-    return any(term in normalized for term in work_terms)
+    return any(term in normalized for term in deep_work_terms)
 
 def requests_memory_exclusion(text: str) -> bool:
     """Detecta pedidos explícitos para não usar memórias permanentes neste turno."""
