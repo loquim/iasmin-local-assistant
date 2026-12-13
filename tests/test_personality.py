@@ -9,6 +9,7 @@ from core.personality import (
     QUICK_CONVERSATION_PROMPT,
     MICRO_CONVERSATION_PROMPT,
     is_micro_casual_message,
+    is_standalone_simple_code_request,
 )
 
 
@@ -55,6 +56,17 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("nem finja experiências humanas", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 200)
+
+    def test_standalone_simple_code_requests_are_compact_but_project_work_is_not(self):
+        self.assertTrue(is_standalone_simple_code_request(
+            "Crie uma função em Python chamada contar_vogais(texto) que conte quantas vogais existem em uma frase, ignorando espaços e diferenças entre maiúsculas e minúsculas. Mostre o código e explique brevemente como funciona."
+        ))
+        self.assertFalse(is_standalone_simple_code_request(
+            "Crie uma função para o sistema de inventário do meu projeto."
+        ))
+        self.assertFalse(is_standalone_simple_code_request(
+            "Analise a arquitetura do projeto e corrija o bug."
+        ))
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertFalse(requests_deep_reasoning(
