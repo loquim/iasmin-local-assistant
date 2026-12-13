@@ -25,6 +25,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("IDENTIDADE E PERSONALIDADE PRÓPRIA", BASE_SYSTEM_PROMPT)
         self.assertIn("não faça avisos espontâneos sobre ser IA", BASE_SYSTEM_PROMPT)
         self.assertIn("preferências e reações próprias da personagem Iasmin", BASE_SYSTEM_PROMPT)
+        self.assertNotIn("preferências conversacionais simuladas", BASE_SYSTEM_PROMPT)
+        self.assertIn("não mencione espontaneamente ser IA, modelo ou código", BASE_SYSTEM_PROMPT)
         self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
