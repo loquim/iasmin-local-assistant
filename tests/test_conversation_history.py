@@ -52,6 +52,32 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Você mencionou Eco-Terraform.", assistant_history)
         self.assertIn("Qual é o nome do meu projeto?", user_history)
 
+
+    def test_full_history_is_sent_even_beyond_display_window(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Histórico mantido.")
+        assistant.provider = provider
+
+        # Ultrapassa a janela de exibição configurada (12 mensagens).
+        for index in range(20):
+            assistant.memory.add_message(
+                assistant.conversation_id,
+                "user",
+                f"Mensagem antiga do usuário {index}.",
+            )
+            assistant.memory.add_message(
+                assistant.conversation_id,
+                "assistant",
+                f"Resposta antiga da Iasmin {index}.",
+            )
+
+        assistant.respond("Esta é a mensagem mais recente.")
+        contents = [item["content"] for item in provider.messages]
+
+        self.assertIn("Mensagem antiga do usuário 0.", contents)
+        self.assertIn("Resposta antiga da Iasmin 0.", contents)
+        self.assertIn("Esta é a mensagem mais recente.", contents)
+
     def test_new_conversation_does_not_reuse_old_messages(self):
         assistant = IasminAssistant(self.config)
         first_provider = FakeProvider("Resposta antiga.")

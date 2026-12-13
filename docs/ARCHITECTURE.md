@@ -28,9 +28,9 @@ O primeiro protótipo é uma interface de terminal em core/cli.py. A interface d
 
 ## 2. Orquestrador
 
-core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, seleciona histórico recente, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
+core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, recupera todas as mensagens da conversa ativa em ordem cronológica, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
 
-O limite de mensagens recentes é configurável. Ainda não há resumo automático de sessões longas.
+O histórico completo mantém o prefixo do prompt estável entre turnos para permitir que o fast-forward e o ContextShift do KoboldCpp reaproveitem o contexto já processado. O KoboldCpp continua limitando o que cabe na janela ativa; quando ela enche, o ContextShift remove os tokens mais antigos sem exigir que a aplicação descarte mensagens do SQLite. O comando /history continua exibindo apenas as últimas mensagens para facilitar a inspeção. Ainda não há resumo automático de sessões longas.
 
 ## 3. Adaptador de modelo
 

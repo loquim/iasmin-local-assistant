@@ -114,3 +114,12 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Decisão:** não exibir nem narrar uma mensagem como “Iasmin está processando” a cada interação. Durante o processamento do prompt (prefill), a assistente deve permanecer em silêncio; quando começar a resposta, a saída de voz poderá iniciar normalmente.
 
 **Motivo:** evitar uma experiência repetitiva e artificial quando a comunicação por voz for implementada. O tempo de preparação existe antes da geração dos tokens, mas não precisa ser anunciado ao usuário.
+
+
+## D-022 — Histórico estável para reaproveitamento do contexto
+
+**Decisão:** enviar o histórico completo da conversa ativa em ordem cronológica, sem cortar mensagens antigas na camada da aplicação a cada 12 mensagens. O KoboldCpp administra a janela ativa com ContextShift/fast-forward.
+
+**Motivo:** manter o prefixo do prompt estável entre turnos e permitir que o runtime reutilize o contexto já processado, reduzindo o trabalho de prefill repetido. O comando /history pode continuar exibindo somente as últimas mensagens por conveniência.
+
+**Limite:** a janela real continua limitada pelo contexto configurado no KoboldCpp. A aplicação mantém o histórico completo no SQLite; o modelo só consegue atender ao que permanecer dentro da janela ativa. O ganho de velocidade deve ser medido nos logs reais.

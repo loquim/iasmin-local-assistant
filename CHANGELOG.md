@@ -144,3 +144,13 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 - Registrada a decisão de manter a Iasmin em silêncio durante o processamento do prompt, sem anunciar “Iasmin processando”.
 - Na futura interface por voz, a fala deve começar com a resposta propriamente dita, não com avisos repetitivos de processamento.
+
+
+## [0.2.6] — Reaproveitamento do contexto entre turnos
+
+- A aplicação agora envia o histórico completo da conversa ativa em ordem cronológica, em vez de descartar mensagens antigas após uma janela fixa de 12.
+- Isso mantém o prefixo do prompt estável para permitir fast-forward e ContextShift do KoboldCpp, que podem reaproveitar o contexto já processado e evitar reler a conversa inteira a cada turno.
+- O comando /history continua mostrando somente as últimas mensagens para facilitar a leitura no terminal; a aplicação envia o histórico completo ao modelo.
+- O limite real continua sendo a janela de contexto configurada no KoboldCpp; quando ela enche, o servidor gerencia a remoção dos tokens mais antigos.
+- Adicionado teste automatizado garantindo que mensagens além da janela de exibição continuem incluídas no contexto enviado.
+- A melhoria está implementada no código, mas o ganho real de tempo precisa ser confirmado no computador do usuário pelos logs de tokens processados por turno.

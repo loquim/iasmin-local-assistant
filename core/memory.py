@@ -119,6 +119,19 @@ class MemoryStore:
             ).fetchall()
         return [dict(row) for row in reversed(rows)]
 
+    def conversation_messages(self, conversation_id: int) -> list[dict]:
+        """Retorna todo o histórico em ordem, mantendo um prefixo estável para o cache do modelo."""
+        with self._connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT role, content, created_at FROM messages
+                WHERE conversation_id = ?
+                ORDER BY id ASC
+                """,
+                (conversation_id,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
     def add_memory(self, content: str, category: str = "geral", source: str = "confirmada pelo usuário") -> int:
         category = category.strip().lower()
         content = content.strip()

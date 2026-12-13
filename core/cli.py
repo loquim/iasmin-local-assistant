@@ -10,7 +10,7 @@ HELP_TEXT = """
 Comandos:
   /help                 mostra esta ajuda
   /new                  começa uma conversa nova
-  /history              mostra as últimas mensagens da conversa atual
+  /history              mostra as últimas mensagens (o modelo recebe o histórico completo)
   /memories             lista as memórias salvas
   /remember texto       salva uma memória confirmada por você
   /remember projeto: ... salva uma memória com categoria
@@ -43,7 +43,10 @@ def show_history(assistant: IasminAssistant) -> None:
         print("Ainda não há mensagens nesta conversa.")
         return
 
-    print("\nHistórico recente desta conversa (também usado como contexto do modelo):")
+    print(
+        f"\nÚltimas {len(history)} mensagens exibidas. "
+        "O modelo recebe o histórico completo; o KoboldCpp gerencia a janela de contexto."
+    )
     for item in history:
         speaker = "Você" if item["role"] == "user" else "Iasmin"
         print(f"\n{speaker}: {item['content']}")

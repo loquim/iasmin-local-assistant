@@ -46,10 +46,9 @@ class IasminAssistant:
             max_chars=self.config.memory_context_chars,
             exclude_long_term_memory=exclude_long_term_memory,
         )
-        history = self.memory.recent_messages(
-            self.conversation_id,
-            limit=self.config.history_messages,
-        )
+        # Envia o histórico completo para manter o início do prompt estável.
+        # O ContextShift/fast-forward do KoboldCpp administra a janela de contexto.
+        history = self.memory.conversation_messages(self.conversation_id)
         messages = [{"role": "system", "content": system_prompt}]
         messages.extend(
             {"role": item["role"], "content": item["content"]}
