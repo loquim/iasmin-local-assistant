@@ -205,9 +205,9 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Em jogos, trate convenções de fraqueza", prompt)
+        self.assertIn("Em jogos, trate fraquezas comuns", prompt)
         self.assertIn("como hipóteses", prompt)
-        self.assertIn("considere custo e risco", prompt)
+        self.assertIn("considere custo/risco", prompt)
         self.assertIn("Ideias arriscadas são condicionais", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
