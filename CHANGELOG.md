@@ -4,7 +4,8 @@
 - Em clima de provocação, pode retrucar com humor e até dizer "vai se lascar" em tom leve, em vez de responder sempre de forma romântica ou excessivamente agradável.
 - Enxugado o prompt contextual completo para manter o limite de tamanho com memória confirmada.
 - Atualizados os testes que ainda esperavam trechos substituídos nos prompts; novos testes verificam a variação de tom e a possibilidade de retrucar.
-- A validação da suíte no Windows e o teste qualitativo com o Qwen3.5 ainda estão pendentes.
+- Execução do usuário: 44/45 testes passaram; a única falha era uma asserção que esperava "sugestões devem ser diretas", enquanto o prompt compacto usa "sugestões diretas".
+- Corrigida a asserção textual; a suíte completa e o teste qualitativo com o Qwen3.5 ainda precisam ser confirmados.
 
 ## [0.2.41] — Conversa social mais espontânea
 
