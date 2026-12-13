@@ -1,3 +1,11 @@
+## [0.2.23] — Correção das verificações do prompt mínimo
+
+- Corrigidas duas asserções automatizadas que ainda procuravam a frase antiga “resistência a um elemento não prova fraqueza a outro”.
+- Os testes agora verificam a formulação curta efetivamente enviada ao Qwen: não deduzir como funciona um escudo nem fraquezas elementais sem evidência.
+- Na primeira execução da suíte 0.2.22 no Windows, 42/44 testes passaram; as duas falhas eram somente divergências entre texto esperado e texto atual do prompt.
+- Nenhuma mudança de lógica, prompt, orçamento de tokens ou comportamento de execução foi necessária nesta correção.
+- As duas atualizações de teste foram publicadas; a suíte precisa ser executada novamente no Windows para confirmar 44/44.
+
 ## [0.2.22] — Respostas leves completas e mais curtas
 
 - O prompt mínimo agora pede até duas frases curtas e completas, sem perguntas adicionais desnecessárias.
