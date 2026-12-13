@@ -15,7 +15,8 @@
 - Enxugado o prompt leve para preservar o teto de tamanho; a hipótese da folha de papel também foi adicionada a um teste de roteamento.
 - Atualizados os testes dos prompts rápido, contextual leve e contextual completo.
 - Mantida a transparência quando o usuário pergunta diretamente sobre a natureza da assistente ou existe risco concreto de confusão.
-- A suíte no Windows e a nova validação com o Qwen3.5 ainda estão pendentes.
+- Validação qualitativa com o Qwen3.5 concluída em 13/12/2026: diante da hipótese "se eu fosse uma folha de papel", a Iasmin respondeu com trocadilho, entrou na cena e não explicou limitações físicas nem interrompeu a brincadeira com ressalvas artificiais.
+- A confirmação da suíte completa do Windows após a última correção de asserção textual permanece pendente.
 
 ## [0.2.38] — Prompt contextual compacto com afeto natural
 
