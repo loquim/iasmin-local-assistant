@@ -157,7 +157,8 @@ Estrutura esperada:
 - Inicializadores e scripts dentro de `launchers/`.
 - Backups dentro de `backups/`.
 
-- [ ] Criar e validar a estrutura centralizada antes da primeira instalação.
+- [x] Criar a pasta-raiz `%USERPROFILE%\\AI\\Iasmin` e as subpastas de instalação em 12/12/2026.
+- [ ] Validar a estrutura centralizada antes da primeira instalação.
 - [ ] Garantir que os caminhos sejam relativos à pasta-raiz ou configuráveis.
 - [ ] Incluir dados locais, modelos, ambientes virtuais, logs e segredos no `.gitignore`.
 - [ ] Criar um inicializador que use os runtimes e modelos dentro dessa raiz.
@@ -169,7 +170,7 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 ### Runtime/modelo selecionados para a primeira prova
 
 - KoboldCpp 1.126.2, build Windows nocuda, backend Vulkan.
-- Qwen3.5 9B GGUF Q4_K_M, arquivo de aproximadamente 6,13 GB.
+- Qwen3.5 9B GGUF Q4_K_M, arquivo de aproximadamente 6,17 GB (6,17 GB decimal conforme o arquivo publicado).
 - Primeira sessão apenas texto, sem encoder multimodal.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
 - A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
