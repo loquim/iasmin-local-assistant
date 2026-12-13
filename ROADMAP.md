@@ -147,7 +147,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Qwen3.5 se a Iasmin permanece na personagem em conversas afetivas e brincadeiras, sem avisos espontâneos de que é IA, mantendo transparência quando perguntada diretamente (versão 0.2.35).
 - [ ] Reexecutar no Windows a suíte após alinhar quatro asserções textuais do prompt rápido à redação compacta da versão 0.2.35 (versão 0.2.36).
 - [ ] Validar no Qwen3.5 os prompts 0.2.37/0.2.38: responder a hipóteses afetivas diretamente, sem ressalvas automáticas, mantendo transparência quando perguntada.
-- [ ] Reexecutar a suíte no Windows após compactar o prompt contextual que excedeu o limite de 1.800 caracteres com memória (0.2.38).
+- [x] Reexecutar a suíte no Windows após compactar o prompt contextual que excedeu o limite de 1.800 caracteres com memória (0.2.38); usuário confirmou 45/45 testes aprovados em 0,803 s (13/12/2026).
 
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
 - [ ] Repetir a sequência usando `/new` para isolar o teste. Na execução de 13/12/2026, o CLI retomou automaticamente a conversa anterior; o histórico continha afirmações antigas sobre resistência a fogo, contaminando a avaliação do novo chefe. O CLI agora avisa que o histórico é retomado e lembra o comando `/new`.
