@@ -8,6 +8,7 @@ from core.personality import (
     requests_deep_reasoning,
     QUICK_CONVERSATION_PROMPT,
     MICRO_CONVERSATION_PROMPT,
+    CONTEXTUAL_CONVERSATION_PROMPT,
     is_micro_casual_message,
     is_standalone_simple_code_request,
 )
@@ -34,6 +35,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_casual_message("Oi, Iasmin! Como você está?"))
         self.assertTrue(is_lightweight_casual_message("Como tá seu dia hoje?"))
         self.assertTrue(is_lightweight_casual_message("Me conte uma curiosidade interessante."))
+        self.assertTrue(is_lightweight_casual_message("Oi, Iasmin! Bora jogar alguma coisa hoje?"))
+        self.assertTrue(is_lightweight_casual_message("Vamos jogar uma partida?"))
+        self.assertFalse(is_lightweight_casual_message("Bora jogar aquele jogo de ontem?"))
         self.assertFalse(is_lightweight_casual_message("Oi, vamos continuar o projeto do jogo?"))
         self.assertFalse(is_lightweight_casual_message("Qual foi a ferramenta que mencionei antes?"))
         self.assertTrue(is_lightweight_casual_message(
@@ -95,7 +99,24 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", QUICK_CONVERSATION_PROMPT)
         self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não concorde automaticamente", QUICK_CONVERSATION_PROMPT)
-        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 600)
+        self.assertIn("1 a 3 frases", QUICK_CONVERSATION_PROMPT)
+        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 700)
+
+    def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
+        self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("opiniões fundamentadas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("referências curtas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1200)
+
+    def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
+        prompt = build_system_prompt(
+            [{"category": "projeto", "content": "O jogo se chama Teste"}],
+            compact=True,
+        )
+        self.assertIn("O jogo se chama Teste", prompt)
+        self.assertIn("Você é Iasmin", prompt)
+        self.assertLess(len(prompt), 1500)
 
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(
