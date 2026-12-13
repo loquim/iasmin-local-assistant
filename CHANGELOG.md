@@ -1,3 +1,11 @@
+## [0.2.21] — Correções de roteamento e regressões dos testes
+
+- Corrigido o classificador do modo leve: perguntas explícitas sobre o que estamos fazendo ou sobre o que a Iasmin lembra do projeto consultam as memórias permanentes relevantes, em vez de usar somente o diálogo recente.
+- Ajustado o teste da janela de histórico configurável para solicitar uma análise detalhada, exercitando intencionalmente o caminho de contexto completo (12 mensagens), enquanto a conversa normal continua limitada a 8.
+- Atualizada a expectativa do teste de personalidade para refletir a redação concisa atual do prompt contextual.
+- Motivação: o usuário executou 44 testes em 0,864 s no Windows e reportou três falhas: janela de histórico (12 esperadas, 8 enviadas), memória de projeto não injetada numa pergunta sobre o trabalho atual e expectativa textual desatualizada.
+- As correções foram publicadas; a suíte completa ainda precisa ser reexecutada no Windows para confirmar aprovação.
+
 ## [0.2.20] — Conversa normal no modo mínimo
 
 - Criado um caminho leve para mensagens comuns: prompt de sistema curto (menos de 500 caracteres), Thinking desligado, respostas limitadas a 96 tokens e sem injeção de memórias permanentes.
