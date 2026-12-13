@@ -1,3 +1,10 @@
+## [0.2.13] — Correção do classificador e alinhamento dos testes
+
+- Corrigido o classificador de pedidos simples de código: a palavra “código” não deve, por si só, fazer o sistema interpretar uma função independente como continuação de outro assunto.
+- Mantida a proteção contra referências contextuais como “isso”, “ele” e “e agora?”; pedidos curtos que dependem do diálogo continuam usando o histórico.
+- Atualizadas as expectativas dos testes para refletir o texto atual dos prompts micro e rápido, sem remover as verificações de personalidade.
+- A correção foi publicada no repositório; a suíte completa precisa ser repetida no Windows do usuário.
+
 ## [0.2.12] — Personalidade consistente e continuidade em mensagens curtas
 
 - Reforçada a personalidade de Iasmin nos prompts completo, rápido e micro: opiniões próprias, discordância respeitosa, iniciativa conversacional e preferências simuladas.
