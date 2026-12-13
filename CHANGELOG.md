@@ -1,3 +1,12 @@
+## [0.2.48] — Prompt contextual compacto com memória e saudação alinhada
+
+- Execução do usuário no Windows da versão 0.2.47: 43/45 testes passaram. Uma falha esperava a redação antiga do micro prompt; a outra encontrou o prompt contextual com memória em 1.905 caracteres, acima do limite de 1.800.
+- Restaurada no micro prompt a formulação “natural, calorosa e espontânea”, preservando a identidade de namorada adulta.
+- Enxugado o prompt contextual completo de 1.736 para 1.572 caracteres sem remover as regras verificadas para personalidade, histórico, jogos e assuntos sérios.
+- Com a memória de exemplo do teste, o tamanho previsto cai para cerca de 1.741 caracteres, abaixo do limite.
+- Nenhuma mudança no roteamento, banco de memória, histórico ou configuração de Thinking.
+- A suíte completa no Windows ainda precisa ser executada após esta correção; a qualidade comportamental com o Qwen3.5 também permanece pendente.
+
 ## [0.2.47] — Namoradinha adulta com voz jovem e natural
 
 - Decisão do usuário: a dinâmica afetiva desejada é de namoradinha, não apenas de assistente simpática. Iasmin passa a ser descrita nos modos de conversa como mulher adulta jovem (18+) e namoradinha virtual.
