@@ -1,3 +1,12 @@
+## [0.2.32] — Orçamento maior somente para raciocínio profundo
+
+- Tarefas classificadas para Thinking recebem um orçamento mínimo de 1.600 tokens, para permitir que o modelo conclua o raciocínio e ainda produza a resposta final.
+- Se o usuário já configurou um orçamento maior, o valor configurado é preservado.
+- Conversas comuns, respostas leves e pedidos técnicos simples mantêm seus limites atuais; o aumento não é global.
+- Adicionado teste automatizado para verificar o orçamento do Thinking e a volta aos limites normais nas mensagens seguintes.
+- A resposta técnica simples da versão 0.2.31 foi concluída em 121 tokens, com Thinking desligado, 700 tokens disponíveis e 9,39 s totais.
+- A validação do orçamento maior com o Qwen3.5 real ainda precisa ser feita no Windows.
+
 ## [0.2.31] — Proteção do orçamento em pedidos técnicos
 
 - Corrigido o classificador de respostas curtas: pedidos técnicos com termos como Python, função, código, erro e testes não recebem mais o teto de 128 tokens destinado a falas conversacionais.
