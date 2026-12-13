@@ -119,7 +119,11 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Adicionar prompt contextual compacto para conversas em andamento, preservando histórico e memórias; o prompt completo fica reservado a tarefas reconhecidas como profundas.
 - [x] Medir com o Qwen3.5 o novo convite casual: prompt de 153 tokens, prefill de 1,85 s, geração de 78 tokens em 6,00 s e total de 7,88 s; Thinking desligado (13/12/2026).
 - [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
-- [ ] Reduzir respostas de bate-papo e acompanhamento de jogos para 1–2 frases curtas, evitando que respostas longas aumentem o histórico e a latência.
+- [x] Implementar um caminho mínimo para conversas comuns: prompt curto, Thinking desligado, sem injetar memórias permanentes e com apenas as 8 mensagens mais recentes (até quatro trocas) para preservar o assunto atual.
+- [x] Limitar a geração das conversas comuns a 96 tokens; tarefas explicitamente complexas continuam no caminho completo.
+- [ ] Validar no Windows que o caminho leve reduz o prefill e mantém referências em conversas com várias trocas; o histórico completo continua salvo no SQLite.
+- [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
+
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
 - [ ] Repetir a sequência usando `/new` para isolar o teste. Na execução de 13/12/2026, o CLI retomou automaticamente a conversa anterior; o histórico continha afirmações antigas sobre resistência a fogo, contaminando a avaliação do novo chefe. O CLI agora avisa que o histórico é retomado e lembra o comando `/new`.
 - [x] Medir com o Qwen3.5 real após os limites de saída (13/12/2026): convite processou 196 tokens em 2,36 s, gerou 35 tokens em 2,72 s e totalizou 5,10 s; turnos contextuais processaram 1.600–1.640 tokens em 17,35–18,68 s e geraram 117–128 tokens em 9,36–10,12 s, totalizando 27,16–28,09 s. Esses turnos ainda incluíram histórico antigo e não são uma medição limpa.
