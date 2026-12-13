@@ -114,7 +114,12 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo sem histórico; teste de regressão aprovado.
 - [x] Reconhecer convites casuais autossuficientes, como “Oi, Iasmin! Bora jogar alguma coisa hoje?”, para usar o prompt rápido sem reenviar temas antigos.
 - [x] Adicionar prompt contextual compacto para conversas em andamento, preservando histórico e memórias; o prompt completo fica reservado a tarefas reconhecidas como profundas.
-- [ ] Executar a nova suíte e medir no Qwen3.5 o prefill e a latência em três etapas: convite casual, descrição do chefe e pergunta curta de continuação.
+- [x] Medir com o Qwen3.5 o novo convite casual: prompt de 153 tokens, prefill de 1,85 s, geração de 78 tokens em 6,00 s e total de 7,88 s; Thinking desligado (13/12/2026).
+- [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
+- [ ] Reduzir respostas de bate-papo e acompanhamento de jogos para 1–2 frases curtas, evitando que respostas longas aumentem o histórico e a latência.
+- [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
+- [ ] Repetir a sequência usando `/new` para isolar o teste; a execução atual reaproveitou histórico antigo da sessão e incluiu uma memória de projeto sem relação com a partida.
+- [ ] Medir novamente prefill e latência das mensagens seguintes após os limites de saída; os logs atuais mostram 949–1.489 tokens de prompt e 223–279 tokens gerados, com 32,12–34,74 s totais.
 - [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
 - [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
