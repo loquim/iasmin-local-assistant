@@ -35,7 +35,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 
 - [x] Baixar KoboldCpp 1.126.2 (koboldcpp-nocuda.exe) para runtime/koboldcpp e validar SHA-256 contra o asset oficial.
 - [x] Executar --help e confirmar as opções --usevulkan, --gpulayers e --contextsize.
-- [ ] Abrir o launcher sem modelo, selecionar Vulkan, verificar detecção da RX 580 8 GB e encerrar sem carregar modelo.
+- [x] Abrir o launcher sem modelo, selecionar Vulkan e confirmar que a RX 580 foi detectada.
+- [ ] Encerrar o launcher sem carregar modelo.
 - [ ] Baixar vultr/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf em models/llm e configurar como primeira opção.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
