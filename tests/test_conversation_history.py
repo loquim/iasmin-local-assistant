@@ -123,7 +123,7 @@ class ConversationHistoryTests(unittest.TestCase):
             assistant.conversation_id, "assistant", "Resposta antiga sobre o projeto."
         )
 
-        assistant.respond("Oi, Iasmin! Como você está?")
+        assistant.respond("Oi, Iasmin! Tudo bem?")
 
         self.assertEqual(len(provider.messages), 2)
         self.assertEqual(provider.messages[0]["role"], "system")
@@ -131,7 +131,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("seja breve e espontânea", provider.messages[0]["content"])
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
         self.assertNotIn("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", provider.messages[0]["content"])
-        self.assertEqual(provider.messages[1], {"role": "user", "content": "Oi, Iasmin! Como você está?"})
+        self.assertEqual(provider.messages[1], {"role": "user", "content": "Oi, Iasmin! Tudo bem?"})
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 24)
 
@@ -158,7 +158,9 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.memory.add_message(
             assistant.conversation_id, "assistant", "Certo, vou manter o contexto do projeto."
         )
-        assistant.respond("Ajude a programar uma função em Python.")
+        assistant.respond(
+            "Analise a arquitetura do sistema, encontre a causa desse bug e proponha uma correção robusta."
+        )
 
         self.assertTrue(provider.enable_thinking)
         self.assertGreater(len(provider.messages), 2)
@@ -184,6 +186,39 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertEqual(
             [request["enable_thinking"] for request in provider.requests],
             [True, False, False],
+        )
+
+    def test_simple_code_generation_keeps_thinking_disabled(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Segue a função.")
+        assistant.provider = provider
+
+        assistant.respond(
+            "Crie uma função em Python chamada contar_vogais(texto) que conte as vogais."
+        )
+
+        self.assertFalse(provider.enable_thinking)
+        self.assertGreater(len(provider.messages), 2)
+        self.assertIn("HISTÓRICO", provider.messages[0]["content"])
+
+    def test_standalone_general_question_uses_compact_prompt(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("A luz azul se espalha mais pela atmosfera.")
+        assistant.provider = provider
+        assistant.memory.add_message(
+            assistant.conversation_id, "user", "Falamos antes sobre um projeto longo."
+        )
+
+        assistant.respond(
+            "Por que o céu parece azul durante o dia? Explique de forma simples."
+        )
+
+        self.assertFalse(provider.enable_thinking)
+        self.assertEqual(len(provider.messages), 2)
+        self.assertIn("perguntas gerais curtas", provider.messages[0]["content"])
+        self.assertEqual(
+            provider.messages[1]["content"],
+            "Por que o céu parece azul durante o dia? Explique de forma simples.",
         )
 
     def test_new_conversation_does_not_reuse_old_messages(self):
