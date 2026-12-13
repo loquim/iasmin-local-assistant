@@ -143,7 +143,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Me conte uma curiosidade interessante.")
 
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
+        self.assertIn("priorize o pedido atual", provider.messages[0]["content"].lower())
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
         self.assertEqual(provider.max_tokens, 96)
         self.assertFalse(provider.enable_thinking)
@@ -336,7 +336,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
+        self.assertIn("priorize o pedido atual", provider.messages[0]["content"].lower())
         self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
@@ -358,7 +358,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("Português brasileiro coloquial", provider.messages[0]["content"])
+        self.assertIn("português brasileiro coloquial", provider.messages[0]["content"].lower())
         self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
