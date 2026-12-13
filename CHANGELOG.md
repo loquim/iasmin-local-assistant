@@ -2,6 +2,16 @@
 
 Mudanças relevantes do projeto serão registradas aqui.
 
+## [0.2.10] — Micro-respostas para conversas sociais
+
+- Criado um segundo nível de resposta rápida para saudações, agradecimentos e interações sociais muito curtas.
+- O micro-modo usa um prompt de sistema reduzido, orienta respostas de até seis palavras e limita cada geração a 24 tokens.
+- Curiosidades e piadas continuam no modo casual compacto normal, sem o limite rígido de seis palavras.
+- O provedor agora aceita um limite de tokens específico por requisição, preservando o limite global nas demais respostas.
+- Adicionados testes automatizados para classificação, seleção do prompt e envio do limite por requisição; execução local ainda aguarda confirmação.
+- Meta solicitada: 0,5–1,0 s em saudações simples. A medição anterior de 3,16 s é a linha de base; o novo tempo ainda não foi medido.
+
+
 ## [0.1.0] — Planejamento inicial
 
 - Criado o repositório Iasmin Local Assistant.
