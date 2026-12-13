@@ -4,7 +4,15 @@ from collections.abc import Callable
 
 from .config import AppConfig
 from .memory import MemoryStore
-from .personality import (MICRO_CONVERSATION_PROMPT, QUICK_CONVERSATION_PROMPT, build_system_prompt, is_lightweight_casual_message, is_micro_casual_message, requests_deep_reasoning, requests_memory_exclusion)
+from .personality import (
+    MICRO_CONVERSATION_PROMPT,
+    QUICK_CONVERSATION_PROMPT,
+    build_system_prompt,
+    is_lightweight_casual_message,
+    is_micro_casual_message,
+    requests_deep_reasoning,
+    requests_memory_exclusion,
+)
 from .provider import KoboldCppClient, strip_reasoning_tags
 
 
