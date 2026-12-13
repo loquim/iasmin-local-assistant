@@ -185,3 +185,14 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Comparação com a medição anterior (2.619 tokens em 31,57 s): redução de aproximadamente 55–57% na quantidade de tokens do prompt e de 61–63% no tempo de processamento.
 - Duas respostas reais foram concluídas; nenhuma exibiu `<think>`. O usuário confirmou melhora perceptível de velocidade.
 - Ainda falta comparar a qualidade em programação com níveis de esforço de raciocínio diferentes, sem alterar a configuração global no momento.
+
+
+## [0.2.9] — Modo rápido para conversas casuais
+
+- Criado um caminho específico para cumprimentos e bate-papo curto reconhecidos por uma lista conservadora de frases completas.
+- Nesse caminho, a Iasmin envia somente um prompt compacto e a mensagem atual; memórias e histórico não são enviados naquele turno. Todas as mensagens continuam sendo salvas normalmente no SQLite.
+- Mensagens que mencionam continuidade, projetos ou perguntas sobre o histórico não entram nesse caminho rápido.
+- Adicionado controle por requisição de `chat_template_kwargs.enable_thinking`: falso por padrão e verdadeiro para pedidos reconhecidos como programação, depuração, implementação ou trabalho técnico.
+- Essa substituição por requisição é suportada pela API do KoboldCpp com Jinja, permitindo manter o thinking desligado no launcher e ativá-lo pontualmente para trabalho técnico.
+- Adicionados testes para detecção conservadora, prompt compacto, preservação do histórico em pedidos técnicos e parâmetro de thinking.
+- A execução desses novos testes e o ganho de latência no computador do usuário ainda aguardam validação.

@@ -139,3 +139,14 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Preservação:** registros históricos originais permanecem no SQLite. A limpeza afeta somente o conteúdo enviado ao modelo e mostrado pelo comando `/history`.
 
 **Motivo:** os logs locais mostraram que blocos de raciocínio gravados antes da desativação do thinking continuavam sendo reenviados e elevavam o processamento do prompt.
+
+
+## D-025 — Modo rápido casual e raciocínio seletivo
+
+**Decisão:** conversas casuais curtas e autossuficientes usam um prompt compacto, sem incluir memórias permanentes nem histórico antigo naquele turno. As mensagens continuam sendo persistidas integralmente no SQLite.
+
+**Raciocínio:** o thinking fica desligado por padrão nas chamadas. Quando uma regra conservadora reconhece um pedido de programação ou trabalho técnico, a aplicação solicita `enable_thinking=true) por requisição, sem alterar a configuração global do Launcher.
+
+**Proteção:** mensagens que mencionam projetos, continuidade, histórico ou tarefas não reconhecidas como simples papo casual continuam usando o fluxo normal. A classificação não usa outro pedido ao modelo e não consome tokens extras.
+
+**Limite:** o reconhecimento é baseado em expressões explícitas; tarefas técnicas formuladas de maneira indireta podem continuar no modo rápido. A qualidade e a ativação real do thinking devem ser validadas no Qwen3.5 local antes de ampliar as regras.

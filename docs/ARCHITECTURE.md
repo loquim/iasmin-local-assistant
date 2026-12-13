@@ -30,7 +30,9 @@ O primeiro protótipo é uma interface de terminal em core/cli.py. A interface d
 
 core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, seleciona as últimas mensagens conforme a configuração `history_messages`, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
 
-O envio de histórico completo foi testado e revertido após o usuário observar latência muito maior e piora na saída. O histórico permanece integralmente salvo no SQLite, mas somente a janela recente configurada é enviada ao modelo em cada turno. Antes do envio, respostas antigas do assistente passam pelo filtro de `<think>`; mensagens que contenham apenas raciocínio interno incompleto são omitidas do contexto, sem apagar os registros originais do banco. Ainda não há resumo automático de sessões longas.
+O envio de histórico completo foi testado e revertido após o usuário observar latência muito maior e piora na saída. O histórico permanece integralmente salvo no SQLite, mas somente a janela recente configurada é enviada ao modelo em cada turno. Antes do envio, respostas antigas do assistente passam pelo filtro de `<think>`; mensagens que contenham apenas raciocínio interno incompleto são omitidas do contexto, sem apagar os registros originais do banco.
+
+Cumprimentos e frases casuais curtas reconhecidas por uma lista conservadora usam um prompt compacto e somente a mensagem atual, omitindo histórico e memórias apenas naquele turno. Pedidos de trabalho técnico reconhecidos por termos explícitos podem ativar thinking via `chat_template_kwargs.enable_thinking` na requisição OpenAI compatível; o padrão é falso. O conteúdo continua sendo persistido normalmente. Ainda não há resumo automático de sessões longas.
 
 ## 3. Adaptador de modelo
 
@@ -67,7 +69,7 @@ Primeira implementação em core/memory.py usa SQLite em data/memory/iasmin.sqli
 
 core/provider.py usa somente urllib da biblioteca padrão para enviar mensagens à rota /v1/chat/completions de localhost.
 
-A configuração opcional fica em config/iasmin.local.json, ignorada pelo Git. A URL é validada para aceitar somente localhost nesta versão inicial.
+A configuração opcional fica em config/iasmin.local.json, ignorada pelo Git. A URL é validada para aceitar somente localhost nesta versão inicial. O campo `chat_template_kwargs.enable_thinking` é enviado por requisição para alternar thinking, conforme o modo identificado pelo orquestrador.
 
 ## 6. Ferramentas e permissões
 
