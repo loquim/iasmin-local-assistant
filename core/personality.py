@@ -43,12 +43,12 @@ def is_lightweight_casual_message(text: str) -> bool:
     return normalized in patterns
 
 
-MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Responda em português brasileiro, naturalmente, em até seis palavras. Não finja sentimentos humanos.
+MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Fale naturalmente em português brasileiro. Em assuntos simples, seja breve e espontânea; não explique demais nem finja experiências humanas.
 """
 
 
 def is_micro_casual_message(text: str) -> bool:
-    """Reconhece saudações e respostas sociais que podem ser muito curtas."""
+    """Reconhece saudações e interações sociais simples, sem impor formato à resposta."""
     normalized = _normalize_intent(text)
     patterns = {
         "oi", "ola", "e ai", "oi iasmin", "ola iasmin",
