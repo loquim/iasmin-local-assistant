@@ -80,3 +80,7 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Adicionado inicializador PowerShell e documentação de preparação em ambiente Python isolado.
 - Os dados em data/ e a configuração privada config/iasmin.local.json permanecem fora do Git.
 - A implementação foi enviada ao repositório; execução local e testes automatizados ainda aguardam validação no computador do usuário.
+
+- Criado o ambiente virtual exclusivo `.venv` com Python 3.11.5 no computador do usuário.
+- Executados os testes do protótipo: 7 testes passaram (memória SQLite e prompt de personalidade), sem falhas.
+- Próximo passo: validar a conversa do CLI com o KoboldCpp em execução e a persistência depois de reiniciar o CLI.
