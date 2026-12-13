@@ -46,7 +46,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [x] Criar o ambiente virtual isolado `.venv` com Python 3.11.5 no computador do usuário.
 - [x] Executar os testes automatizados iniciais: 7/7 passaram em 0,091 s.
-- [ ] Validar a conversa real pelo CLI conectado ao KoboldCpp.
+- [x] Validar conversa real pelo CLI conectado ao KoboldCpp: resposta em português recebida.
+- [x] Salvar explicitamente a memória nº 1 e listá-la pelo comando `/memories`.
 - [ ] Confirmar persistência do histórico e das memórias após fechar e reabrir o CLI.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
 - [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
