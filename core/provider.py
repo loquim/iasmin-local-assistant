@@ -100,7 +100,13 @@ class KoboldCppClient:
             )
         return ""
 
-    def _payload(self, messages: list[dict], streaming: bool, enable_thinking: bool = False, max_tokens: int | None = None) -> dict:
+    def _payload(
+        self,
+        messages: list[dict],
+        streaming: bool,
+        enable_thinking: bool = False,
+        max_tokens: int | None = None,
+    ) -> dict:
         return {
             "model": self.model_name,
             "messages": messages,
@@ -135,8 +141,18 @@ class KoboldCppClient:
         except TimeoutError as exc:
             raise ProviderError("O KoboldCpp demorou além do tempo limite para responder.") from exc
 
-    def _chat_complete(self, messages: list[dict], enable_thinking: bool = False, max_tokens: int | None = None) -> str:
-        payload = self._payload(messages, streaming=False, enable_thinking=enable_thinking, max_tokens=max_tokens)
+    def _chat_complete(
+        self,
+        messages: list[dict],
+        enable_thinking: bool = False,
+        max_tokens: int | None = None,
+    ) -> str:
+        payload = self._payload(
+            messages,
+            streaming=False,
+            enable_thinking=enable_thinking,
+            max_tokens=max_tokens,
+        )
         with self._request(payload, "application/json") as response:
             raw = response.read()
 
@@ -165,9 +181,18 @@ class KoboldCppClient:
         evitando processar o mesmo prompt duas vezes.
         """
         if on_token is None:
-            return self._chat_complete(messages, enable_thinking=enable_thinking, max_tokens=max_tokens)
+            return self._chat_complete(
+                messages,
+                enable_thinking=enable_thinking,
+                max_tokens=max_tokens,
+            )
 
-        payload = self._payload(messages, streaming=True, enable_thinking=enable_thinking, max_tokens=max_tokens)
+        payload = self._payload(
+            messages,
+            streaming=True,
+            enable_thinking=enable_thinking,
+            max_tokens=max_tokens,
+        )
         with self._request(payload, "text/event-stream") as response:
             answer = self._read_stream(response, on_token)
 
