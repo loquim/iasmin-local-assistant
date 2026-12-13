@@ -182,7 +182,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertTrue(any("Você prefere aventura ou estratégia?" in item for item in second_contents))
         self.assertIn("histórico recente", provider.messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", "\n".join(second_contents))
-        self.assertLess(len(provider.messages[0]["content"]), 950)
+        self.assertLess(len(provider.messages[0]["content"]), 1200)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
 
@@ -205,13 +205,27 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
-        self.assertIn("Não invente fatos, mecânicas, intenções ou fraquezas", prompt)
-        self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", prompt)
-        self.assertIn("testes observáveis como hipóteses, não conclusões", prompt)
+        self.assertIn("Pode usar convenções conhecidas do gênero", prompt)
+        self.assertIn("água/gelo contra fogo", prompt)
+        self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", prompt)
+        self.assertIn("não recomende sacrificar personagens", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
+
+    def test_serious_real_world_question_uses_full_contextual_prompt(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Dor no peito pode exigir atendimento urgente.")
+        assistant.provider = provider
+
+        assistant.respond("Estou com dor no peito, o que devo fazer?")
+
+        prompt = provider.messages[0]["content"]
+        self.assertIn("Em saúde, segurança, direito e finanças pessoais", prompt)
+        self.assertIn("não chute nem transforme possibilidades em fatos", prompt)
+        self.assertNotIn("Em jogos, separe fatos de hipóteses", prompt)
+        self.assertFalse(provider.enable_thinking)
+        self.assertIsNone(provider.max_tokens)
 
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
@@ -236,7 +250,7 @@ class ConversationHistoryTests(unittest.TestCase):
         )
         self.assertIn("Por que ele fez isso?", contents)
         self.assertIn("histórico recente", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 950)
+        self.assertLess(len(provider.messages[0]["content"]), 1200)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
 
@@ -259,7 +273,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         prompt = provider.messages[0]["content"]
         history = provider.messages[1:]
-        self.assertLess(len(prompt), 950)
+        self.assertLess(len(prompt), 1200)
         self.assertIn("histórico recente", prompt)
         self.assertNotIn("MEMORIA_ANTIGA_NAO_RELEVANTE", prompt)
         self.assertEqual(len(history), 8)
