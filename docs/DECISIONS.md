@@ -165,3 +165,13 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Implementação inicial:** criar um micro-modo com prompt de sistema reduzido, instrução de resposta em até seis palavras e limite de 24 tokens na requisição. O modo se aplica somente a saudações, agradecimentos e frases sociais reconhecidas; pedidos abertos como curiosidades e piadas preservam espaço para respostas maiores.
 
 **Limite e validação:** a meta é um objetivo, não uma garantia. O tempo medido anteriormente foi 3,16 s (110 tokens de prompt e 18 tokens gerados) no Qwen3.5 9B com RX 580. A nova versão ainda precisa ser executada e medida na máquina do usuário antes de ser considerada aprovada. Não alterar flags de cache do KoboldCpp sem um teste comparável.
+
+## D-028 — Conversa casual natural, sem contagem rígida de palavras
+
+**Correção de direção confirmada pelo usuário em 13/12/2026:** a Iasmin deve soar como uma assistente conversando normalmente, com espontaneidade e simplicidade. Uma mensagem simples deve receber uma resposta simples, sem tentar produzir uma resposta elaborada ou excessivamente perfeita.
+
+**Implementação:** o micro prompt deixa de exigir até seis palavras. Ele orienta naturalidade, espontaneidade e brevidade proporcional ao assunto. O limite de 24 tokens permanece apenas como teto máximo técnico para saudações curtas, não como objetivo de tamanho.
+
+**Compatibilidade:** o orquestrador só passa `max_tokens` quando um limite específico é necessário. Assim, implementações de provedor e doubles de teste que usam a interface anterior continuam funcionando em chamadas comuns.
+
+**Validação:** a execução do usuário encontrou 29 testes aprovados e dois erros com `TypeError` porque `CaptureProvider.chat()` não aceitava `max_tokens`. A correção foi publicada; a suíte completa ainda precisa ser executada novamente no Windows do usuário.
