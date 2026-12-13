@@ -179,4 +179,14 @@ O checkout Git pode ocupar essa própria pasta-raiz. Dados pessoais, modelos, am
 - Não instalar ferramentas ou runtimes em diretórios globais sem necessidade.
 - Todos os caminhos devem ser relativos à raiz ou definidos em configuração local, nunca codificados com o nome de usuário.
 - A aplicação deve detectar quando um runtime ou modelo está ausente e explicar como restaurá-lo.
+- O clone Git do projeto fica diretamente na pasta-raiz; os binários e modelos locais são ignorados pelo Git.
 - Deve ser possível mover a pasta-raiz para outro disco atualizando somente a configuração, desde que caminhos externos como o ComfyUI sejam novamente apontados.
+
+
+## 12. Compatibilidade inicial confirmada por documentação
+
+- Runtime escolhido para o primeiro teste: KoboldCpp **1.126.2**, arquivo Windows `koboldcpp-nocuda.exe`, com backend Vulkan. O projeto recomenda a build nocuda + Vulkan para GPUs AMD no Windows.
+- O responsável do KoboldCpp confirmou que Qwen 3.5 é suportado em versões recentes; uma issue antiga de falha foi encerrada após orientar a atualização para uma versão atual. Isso não substitui o teste local com o arquivo escolhido.
+- Modelo-alvo: `vultr/Qwen3.5-9B-GGUF`, arquivo `Qwen3.5-9B-Q4_K_M.gguf`, cerca de 6,13 GB, licença indicada Apache-2.0.
+- O encoder visual `mmproj` não será baixado na primeira etapa; começaremos somente com conversa por texto.
+- A RX 580 tem 4 GB de VRAM; usar offload parcial e contexto inicial pequeno. A quantidade de camadas será medida, não presumida.
