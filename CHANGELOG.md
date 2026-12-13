@@ -84,3 +84,7 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Criado o ambiente virtual exclusivo `.venv` com Python 3.11.5 no computador do usuário.
 - Executados os testes do protótipo: 7 testes passaram (memória SQLite e prompt de personalidade), sem falhas.
 - Próximo passo: validar a conversa do CLI com o KoboldCpp em execução e a persistência depois de reiniciar o CLI.
+
+- Testada a aplicação CLI com o KoboldCpp: resposta real em português recebida pela interface própria da Iasmin.
+- Memória explícita de projeto salva como registro nº 1 e exibida pelo comando `/memories`.
+- A confirmação de persistência após fechar e reabrir o processo permanece pendente.
