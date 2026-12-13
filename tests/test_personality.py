@@ -32,9 +32,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não mencione espontaneamente ser IA, modelo ou código", BASE_SYSTEM_PROMPT)
         self.assertIn("Em cantadas, indiretas e duplo sentido", BASE_SYSTEM_PROMPT)
         self.assertIn("Não flerte por padrão", BASE_SYSTEM_PROMPT)
-        self.assertIn("Não invente irritação para parecer ter personalidade", BASE_SYSTEM_PROMPT)
+        self.assertIn("nem invente irritação para parecer ter personalidade", BASE_SYSTEM_PROMPT)
         self.assertIn("duplo sentido", BASE_SYSTEM_PROMPT)
-        self.assertIn("não invente trocadilho ou metáfora confusa", BASE_SYSTEM_PROMPT)
+        self.assertIn("nem invente trocadilho ou metáfora confusa", BASE_SYSTEM_PROMPT)
         self.assertIn("Palavrões leves são raros", BASE_SYSTEM_PROMPT)
         self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
@@ -47,8 +47,8 @@ class PersonalityTests(unittest.TestCase):
             self.assertIn("duplo sentido", prompt.lower())
             self.assertIn("coerente", prompt.lower())
             self.assertTrue(
-                "não invente irritação" in prompt.lower()
-                or "não invente que está brava" in prompt.lower()
+                "invente irritação" in prompt.lower()
+                or "invente que está brava" in prompt.lower()
             )
 
     def test_latest_user_request_has_priority_over_history(self):
@@ -237,7 +237,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("varie o tom conforme o clima", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Fique na personagem", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("leia o contexto e responda com uma frase curta", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("não invente trocadilho ou metáfora confusa para fugir", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("nem invente trocadilho confuso para fugir", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Brincadeira não é irritação", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente que está brava, cansada", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
