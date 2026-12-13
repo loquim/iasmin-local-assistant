@@ -111,7 +111,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Reforçar a personalidade central nos prompts rápido, micro e completo sem aumentar desnecessariamente o tamanho dos prompts compactos.
 - [ ] Validar que Iasmin discorda com respeito, tem opiniões fundamentadas e não concorda automaticamente apenas para agradar.
 - [ ] Validar preferências conversacionais simuladas e recusas leves em brincadeiras/roleplay, sem recusar tarefas úteis e inofensivas.
-- [x] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo compacto; teste de regressão aprovado.
+- [x] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo sem histórico; teste de regressão aprovado.
+- [x] Reconhecer convites casuais autossuficientes, como “Oi, Iasmin! Bora jogar alguma coisa hoje?”, para usar o prompt rápido sem reenviar temas antigos.
+- [x] Adicionar prompt contextual compacto para conversas em andamento, preservando histórico e memórias; o prompt completo fica reservado a tarefas reconhecidas como profundas.
+- [ ] Executar a nova suíte e medir no Qwen3.5 o prefill e a latência em três etapas: convite casual, descrição do chefe e pergunta curta de continuação.
 - [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
 - [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
