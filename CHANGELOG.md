@@ -54,3 +54,5 @@ Mudanças relevantes do projeto serão registradas aqui.
 - O usuário abriu a interface KoboldAI Lite no navegador após iniciar o KoboldCpp.
 - O Qwen3.5 9B respondeu ao primeiro prompt em português rapidamente, sem erro aparente.
 - Próximo passo: observar tokens por segundo e confirmar uso da RX 580 durante a geração, além de testar estabilidade.
+
+- Testada uma resposta longa em português: o Qwen estruturou oito etapas de desenvolvimento de jogos com boa coerência geral e sem erro aparente; ainda mostrou personalidade genérica e algumas escolhas de expressão pouco naturais. Velocidade em tokens/s e estabilidade prolongada ainda não foram medidas.
