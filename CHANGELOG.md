@@ -176,3 +176,6 @@ Mudanças relevantes do projeto serão registradas aqui.
 - O comando `/history` também oculta blocos antigos de raciocínio.
 - Adicionados testes para respostas antigas, blocos sem fechamento e proteção contra vazamento.
 - A redução real do tempo de prefill ainda precisa ser confirmada no computador do usuário.
+
+
+- Validação local confirmada pelo usuário em 13/12/2026: os 21 testes automatizados da versão 0.2.8 passaram. A medição real do tempo de prefill após a limpeza do histórico permanece pendente.
