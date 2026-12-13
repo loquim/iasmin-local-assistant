@@ -108,7 +108,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("parceira, não como atendente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases curtas e completas", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
         self.assertIn("considere fato apenas o que o usuário informou ou observou", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Resistência a fogo não revela outra fraqueza", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", LIGHT_CONTEXT_PROMPT)
