@@ -130,10 +130,19 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Vamos analisar o código.")
         assistant.provider = provider
+        assistant.memory.add_message(
+            assistant.conversation_id, "user", "Estamos trabalhando em um pequeno projeto."
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "assistant", "Certo, vou manter o contexto do projeto."
+        )
         assistant.respond("Ajude a programar uma função em Python.")
 
         self.assertTrue(provider.enable_thinking)
         self.assertGreater(len(provider.messages), 2)
+        self.assertIn("Estamos trabalhando em um pequeno projeto.", "\n".join(
+            item["content"] for item in provider.messages
+        ))
         self.assertIn("HISTÓRICO", provider.messages[0]["content"])
 
     def test_new_conversation_does_not_reuse_old_messages(self):
