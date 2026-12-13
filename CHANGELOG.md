@@ -3,7 +3,7 @@
 - Corrigida a asserção de `test_casual_greeting_uses_compact_prompt_without_history_or_memory`: agora verifica “natural, calorosa e espontânea”, redação atual do micro prompt.
 - Execução do usuário em 13/12/2026 da versão 0.2.25: 43/44 testes aprovados; a única falha era a comparação com o texto antigo “natural, breve e espontânea”.
 - Nenhuma lógica, prompt, roteamento, histórico ou limite de geração foi alterado nesta correção.
-- A suíte completa deve ser reexecutada no Windows para confirmar 44/44.
+- Validação final confirmada pelo usuário em 13/12/2026 no Windows: 44/44 testes aprovados em 0,886 s.
 
 ## [0.2.25] — Conversa mais natural e estratégia de jogo baseada em evidências
 
