@@ -38,7 +38,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Executar --help e confirmar as opções --usevulkan, --gpulayers e --contextsize.
 - [x] Abrir o launcher sem modelo, selecionar Vulkan e confirmar que a RX 580 foi detectada.
 - [x] Encerrar o launcher sem carregar modelo.
-- [ ] Baixar unsloth/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf (5,68 GB; revisão fixada 9f870da1e1c96da710c13926d36c6946bb7ebb38; SHA-256 publicado: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8) em models/llm e configurar como primeira opção.
+- [x] Baixar `unsloth/Qwen3.5-9B-GGUF` / `Qwen3.5-9B-Q4_K_M.gguf` (5,68 GB; revisão fixada `9f870da1e1c96da710c13926d36c6946bb7ebb38`) em `models/llm` e validar o SHA-256 local: `03B74727A860A56338E042C4420BB3F04B2FEC5734175F4CB9FA853DAF52B7E8`.
+- [ ] Carregar o modelo no KoboldCpp com Vulkan e parâmetros conservadores; confirmar se a geração de texto funciona sem erros.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
