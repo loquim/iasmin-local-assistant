@@ -120,7 +120,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Medir com o Qwen3.5 o novo convite casual: prompt de 153 tokens, prefill de 1,85 s, geração de 78 tokens em 6,00 s e total de 7,88 s; Thinking desligado (13/12/2026).
 - [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
 - [x] Implementar um caminho mínimo para conversas comuns: prompt curto, Thinking desligado, sem injetar memórias permanentes e com apenas as 8 mensagens mais recentes (até quatro trocas) para preservar o assunto atual.
-- [x] Limitar a geração das conversas comuns a 64 tokens; tarefas explicitamente complexas continuam no caminho completo.
+- [x] Limitar a geração das conversas comuns a 80 tokens; tarefas explicitamente complexas continuam no caminho completo. Teto ajustado de 64 para 80 na 0.2.27 para dar margem a respostas completas.
 - [x] Corrigir roteamento: perguntas explícitas como “Sobre o que estamos trabalhando?” e “O que você lembra sobre o projeto?” ficam fora do modo leve para consultar memórias confirmadas.
 - [x] Alinhar o teste da janela de 12 mensagens ao caminho de contexto completo; o modo leve usa deliberadamente no máximo 8 mensagens recentes.
 - [x] Alinhar teste de personalidade à redação atual do prompt contextual compacto.
