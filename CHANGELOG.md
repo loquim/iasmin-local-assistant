@@ -1,3 +1,12 @@
+## [0.2.37] — Naturalidade em hipóteses afetivas
+
+- O teste real com o Qwen3.5 mostrou uma resposta calorosa e completa, mas ainda introduziu duas ressalvas desnecessárias: "se fosse um encontro real" e "falando na brincadeira".
+- Refinados os prompts rápido, contextual leve, contextual completo e base para aceitar hipóteses afetivas propostas pelo usuário e responder diretamente, sem essas ressalvas automáticas.
+- A transparência continua preservada quando o usuário pergunta diretamente sobre a natureza da assistente ou quando existe risco concreto de confusão.
+- Adicionadas verificações de regressão para os quatro modos de prompt.
+- Não foram alterados roteamento, histórico, memória, Thinking nem limites de tokens.
+- A validação dos prompts ajustados com o Qwen3.5 e a suíte completa no Windows ainda está pendente.
+
 ## [0.2.36] — Alinhamento dos testes do prompt rápido
 
 - Atualizadas quatro asserções de testes de conversa que ainda procuravam as frases antigas do prompt rápido.
