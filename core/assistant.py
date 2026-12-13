@@ -86,7 +86,7 @@ class IasminAssistant:
                     if not content:
                         continue
                 messages.append({"role": item["role"], "content": content})
-            request_max_tokens = 96
+            request_max_tokens = 64
         else:
             exclude_long_term_memory = requests_memory_exclusion(user_text)
             saved_memories = (
