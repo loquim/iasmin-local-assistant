@@ -205,7 +205,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Pode usar convenções conhecidas do gênero", prompt)
+        self.assertIn("pode sugerir palpites comuns do gênero", prompt)
         self.assertIn("água ou gelo contra fogo", prompt)
         self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", prompt)
         self.assertIn("ideias arriscadas, como usar um personagem frágil", prompt)
@@ -222,7 +222,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         prompt = provider.messages[0]["content"]
         self.assertIn("Em saúde, segurança, direito e finanças pessoais", prompt)
-        self.assertIn("não chute nem transforme possibilidades em fatos", prompt)
+        self.assertIn("não chute; reconheça limites", prompt)
         self.assertNotIn("Em jogos, separe fatos de hipóteses", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertIsNone(provider.max_tokens)
