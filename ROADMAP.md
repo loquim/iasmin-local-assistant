@@ -130,9 +130,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Corrigir a causa provável das saídas contextuais truncadas: três respostas atingiram o teto anterior de 96 tokens e terminaram no meio da frase; a geração foi reduzida para 64 tokens e o prompt passou a exigir até duas frases completas.
 - [x] Corrigir duas verificações automatizadas desatualizadas: os testes agora conferem a formulação atual sobre escudos e fraquezas elementais no prompt mínimo.
 - [x] Corrigir as verificações de texto desatualizadas e confirmar no Windows a suíte completa: 44/44 testes aprovados em 0,798 s após a correção final da versão 0.2.24 (13/12/2026).
-- [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
-- [ ] Validar com o Qwen3.5 o prompt contextual 0.2.25: não inferir fraquezas de gelo/água, dano físico, vulnerabilidade por distração ou itens anti-escudo sem evidência; sugerir apenas testes observáveis.
+- [ ] Validar no Windows se o teto de 80 tokens produz respostas completas e ágeis, sem perder o fio da conversa.
+- [ ] Validar com o Qwen3.5 a calibração 0.2.27: permitir palpites baseados em convenções comuns de jogos (ex.: água/gelo contra fogo), identificados como hipóteses; considerar custo/risco e evitar transformar suposições em mecânicas confirmadas.
 - [ ] Confirmar que saudações e papo leve soam como conversa espontânea, sem frases automáticas de atendimento.
+- [ ] Confirmar com perguntas reais que saúde, segurança, direito, finanças e perguntas explicitamente sérias usam o contexto mais cuidadoso, sem Thinking automático.
 - [x] Corrigir a asserção textual do teste de saudação: a execução da versão 0.2.25 passou em 43/44 testes; a falha restante esperava a formulação antiga “natural, breve e espontânea”, enquanto o micro prompt atual usa “natural, calorosa e espontânea”. Correção publicada na 0.2.26.
 - [x] Confirmar no Windows a suíte completa da versão 0.2.26: 44/44 testes aprovados em 0,886 s (13/12/2026).
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
