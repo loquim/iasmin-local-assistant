@@ -205,7 +205,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
+        self.assertIn("Não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
         self.assertIn("Não invente fatos, mecânicas, intenções ou fraquezas", prompt)
         self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", prompt)
         self.assertIn("testes observáveis como hipóteses, não conclusões", prompt)
