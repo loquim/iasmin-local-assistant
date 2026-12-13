@@ -178,11 +178,11 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Encontrei um chefe muito difícil. Ele levantou um escudo e começou a carregar um ataque.", second_contents)
         self.assertIn("Oi, Iasmin! Bora jogar alguma coisa hoje?", second_contents)
         self.assertTrue(any("Você prefere aventura ou estratégia?" in item for item in second_contents))
-        self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
-        self.assertIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 1800)
+        self.assertIn("histórico recente", provider.messages[0]["content"])
+        self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", "\n".join(second_contents))
+        self.assertLess(len(provider.messages[0]["content"]), 500)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 128)
+        self.assertEqual(provider.max_tokens, 96)
 
     def test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions(self):
         assistant = IasminAssistant(self.config)
@@ -200,10 +200,11 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Resistir a um elemento não prova fraqueza a outro", prompt)
-        self.assertIn("não atribua intenções ao chefe como fato", prompt)
+        self.assertIn("resistência a um elemento não prova fraqueza a outro", prompt)
+        self.assertIn("não invente fatos, mecânicas ou intenções", prompt)
+        self.assertNotIn("MEMORIA_PERMANENTE", prompt)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 128)
+        self.assertEqual(provider.max_tokens, 96)
 
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
@@ -227,10 +228,38 @@ class ConversationHistoryTests(unittest.TestCase):
             contents,
         )
         self.assertIn("Por que ele fez isso?", contents)
-        self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 1800)
+        self.assertIn("histórico recente", provider.messages[0]["content"])
+        self.assertLess(len(provider.messages[0]["content"]), 500)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 128)
+        self.assertEqual(provider.max_tokens, 96)
+
+    def test_ordinary_chat_uses_minimal_prompt_recent_history_and_no_saved_memories(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Entendi. Quer me contar mais?")
+        assistant.provider = provider
+        assistant.memory.add_memory(
+            "MEMORIA_ANTIGA_NAO_RELEVANTE", category="geral"
+        )
+        for index in range(12):
+            assistant.memory.add_message(
+                assistant.conversation_id, "user", f"Mensagem antiga {index}."
+            )
+            assistant.memory.add_message(
+                assistant.conversation_id, "assistant", f"Resposta antiga {index}."
+            )
+
+        assistant.respond("Hoje foi um dia complicado, acredita?")
+
+        prompt = provider.messages[0]["content"]
+        history = provider.messages[1:]
+        self.assertLess(len(prompt), 500)
+        self.assertIn("histórico recente", prompt)
+        self.assertNotIn("MEMORIA_ANTIGA_NAO_RELEVANTE", prompt)
+        self.assertEqual(len(history), 8)
+        self.assertIn("Mensagem antiga 11.", [item["content"] for item in history])
+        self.assertIn("Hoje foi um dia complicado, acredita?", [item["content"] for item in history])
+        self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 96)
 
     def test_technical_request_enables_thinking_and_keeps_context(self):
         assistant = IasminAssistant(self.config)
