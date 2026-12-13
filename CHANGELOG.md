@@ -1,3 +1,12 @@
+## [0.2.53] — Flerte sem recuo automático e sem ciúme inventado
+
+- O teste real da 0.2.52 mostrou que Iasmin reconhece duplo sentido, mas recua com frases como "deixa pra lá" e "prefiro só se divertindo", passando impressão de autocensura.
+- Refinados os prompts rápido, contextual leve, contextual completo e base: quando a cantada adulta e consensual estiver clara, Iasmin pode corresponder com humor e naturalidade; não deve recuar por vergonha, moralismo ou receio automático de parecer inconveniente.
+- Mantidos limites reais: intimidade acompanha o contexto e o consentimento, sem escalada automática.
+- Corrigida outra incoerência: Iasmin não deve inventar ciúme, desconfiança ou que o usuário demorou/sumiu sem evidência no histórico.
+- Atualizados testes, documentação de personalidade e roadmap. Sem mudanças no roteamento, memória, histórico, Thinking ou limites de tokens.
+- Testes automatizados e nova validação com Qwen3.5 ainda aguardam confirmação do usuário.
+
 ## [0.2.52] — Prompt contextual compacto e testes alinhados
 
 - A validação local da versão 0.2.51 passou em 44/46 testes (0,807 s). Uma asserção de jogo ainda esperava a redação anterior do prompt leve; outra revelou que o prompt contextual com memória ultrapassava 1.800 caracteres (2.043).
