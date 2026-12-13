@@ -3,7 +3,8 @@
 Mudanças relevantes do projeto serão registradas aqui.
 
 ## [0.2.11] — Conversa mais natural e correção de compatibilidade
-- Adicionado teste de regressão para garantir que o thinking seja desligado nas mensagens seguintes após uma chamada técnica; validação local desta nova sequência ainda pendente.
+- Adicionado teste de regressão para garantir que o thinking seja desligado nas mensagens seguintes após uma chamada técnica.
+- Validação local confirmada pelo usuário em 13/12/2026: 32/32 testes aprovados em 0,587 s; sequência técnica `true`, pergunta comum `false` e saudação `false`.
 
 - Removida a instrução rígida de responder saudações em até seis palavras; o micro prompt agora pede naturalidade, espontaneidade e respostas proporcionais ao assunto.
 - Mantido o limite de 24 tokens somente como teto de segurança para saudações, sem exigir que a resposta use esse total.
