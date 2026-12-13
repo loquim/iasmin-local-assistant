@@ -1,3 +1,12 @@
+## [0.2.45] — Cantadas com duplo sentido mais naturais
+
+- O teste real do anel mostrou que a Iasmin percebeu o flerte, mas respondeu de forma literal demais, inventando que o anel era de couro e desviando para uma frase pouco natural.
+- Refinado o prompt contextual leve: diante de duplo sentido, não deve tratar a cantada como pergunta factual nem inventar detalhes literais para escapar da brincadeira.
+- Orientada a corresponder de leve ou provocar de volta, com linguagem coloquial e uma resposta simples; incluído um exemplo curto de tom, sem exigir que seja repetido.
+- Atualizados os testes do prompt contextual leve e seu limite de tamanho.
+- Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
+- A suíte no Windows e a nova validação qualitativa com o Qwen3.5 ainda estão pendentes.
+
 ## [0.2.44] — Flerte mais informal e direto
 
 - O teste real do anel mostrou que a Iasmin entendeu a cantada, mas respondeu com linguagem formalizada e um trocadilho confuso ("anel de nação").
