@@ -3,6 +3,62 @@
 import unicodedata
 
 
+QUICK_CONVERSATION_PROMPT = """Você é Iasmin, uma assistente pessoal local que conversa em português brasileiro.
+Responda com naturalidade, calor e concisão. Priorize somente a mensagem atual.
+Em cumprimentos e bate-papo breve, responda diretamente, sem puxar assuntos antigos.
+Não invente experiências ou sentimentos humanos. Não revele raciocínio interno; apresente somente a resposta final.
+"""
+
+
+def _normalize_intent(text: str) -> str:
+    normalized = unicodedata.normalize("NFKD", text)
+    normalized = normalized.encode("ascii", "ignore").decode("ascii").lower()
+    normalized = "".join(
+        char if char.isalnum() or char in "+#" else " "
+        for char in normalized
+    )
+    return " ".join(normalized.split())
+
+
+def is_lightweight_casual_message(text: str) -> bool:
+    """Reconhece apenas mensagens curtas e autossuficientes de conversa casual."""
+    normalized = _normalize_intent(text)
+    if len(normalized) > 90:
+        return False
+    patterns = {
+        "oi", "ola", "e ai", "oi iasmin", "ola iasmin",
+        "bom dia", "boa tarde", "boa noite",
+        "bom dia iasmin", "boa tarde iasmin", "boa noite iasmin",
+        "oi iasmin como voce esta", "oi iasmin como voce ta",
+        "ola iasmin como voce esta", "ola iasmin como voce ta",
+        "como voce esta", "como voce ta", "como vc esta", "como vc ta",
+        "como esta seu dia", "como ta seu dia", "como ta seu dia hoje",
+        "como foi seu dia", "como vai", "tudo bem", "ta tudo bem",
+        "tudo bem com voce", "tudo bem com vc",
+        "me conte uma curiosidade", "me conte uma curiosidade interessante",
+        "me conta uma curiosidade", "me conta uma curiosidade interessante",
+        "me conte uma piada", "me conta uma piada",
+        "obrigado", "obrigada", "valeu", "valeu pela ajuda",
+    }
+    return normalized in patterns
+
+
+def requests_deep_reasoning(text: str) -> bool:
+    """Ativa thinking somente quando a mensagem pede trabalho técnico ou de projeto."""
+    normalized = _normalize_intent(text)
+    work_terms = (
+        "programar", "programacao", "codigo", "codar", "script",
+        "debug", "depurar", "depuracao", "bug", "refatorar", "refatoracao",
+        "implementar", "implementacao", "algoritmo", "arquitetura de software",
+        "resolver erro", "corrigir erro", "corrigir bug", "analisar codigo",
+        "revisar codigo", "escrever codigo", "criar funcao", "teste automatizado",
+        "testes automatizados", "otimizar codigo", "sistema de inventario",
+        "balanceamento", "balancear", "mecanica de jogo", "mecanicas de jogo",
+        "sistema de habilidades", "sistema de inimigos", "godot", "python",
+        "javascript", "typescript", "c++", "sql",
+    )
+    return any(term in normalized for term in work_terms)
+
 def requests_memory_exclusion(text: str) -> bool:
     """Detecta pedidos explícitos para não usar memórias permanentes neste turno."""
     normalized = unicodedata.normalize("NFKD", text)

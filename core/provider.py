@@ -100,7 +100,7 @@ class KoboldCppClient:
             )
         return ""
 
-    def _payload(self, messages: list[dict], streaming: bool) -> dict:
+    def _payload(self, messages: list[dict], streaming: bool, enable_thinking: bool = False) -> dict:
         return {
             "model": self.model_name,
             "messages": messages,
@@ -108,6 +108,7 @@ class KoboldCppClient:
             "top_p": 0.9,
             "max_tokens": self.max_tokens,
             "stream": streaming,
+            "chat_template_kwargs": {"enable_thinking": enable_thinking},
         }
 
     def _request(self, payload: dict, accept: str):
@@ -134,8 +135,8 @@ class KoboldCppClient:
         except TimeoutError as exc:
             raise ProviderError("O KoboldCpp demorou além do tempo limite para responder.") from exc
 
-    def _chat_complete(self, messages: list[dict]) -> str:
-        payload = self._payload(messages, streaming=False)
+    def _chat_complete(self, messages: list[dict], enable_thinking: bool = False) -> str:
+        payload = self._payload(messages, streaming=False, enable_thinking=enable_thinking)
         with self._request(payload, "application/json") as response:
             raw = response.read()
 
@@ -154,6 +155,7 @@ class KoboldCppClient:
         self,
         messages: list[dict],
         on_token: Callable[[str], None] | None = None,
+        enable_thinking: bool = False,
     ) -> str:
         """Gera resposta e envia somente texto final ao callback.
 
@@ -162,9 +164,9 @@ class KoboldCppClient:
         evitando processar o mesmo prompt duas vezes.
         """
         if on_token is None:
-            return self._chat_complete(messages)
+            return self._chat_complete(messages, enable_thinking=enable_thinking)
 
-        payload = self._payload(messages, streaming=True)
+        payload = self._payload(messages, streaming=True, enable_thinking=enable_thinking)
         with self._request(payload, "text/event-stream") as response:
             answer = self._read_stream(response, on_token)
 

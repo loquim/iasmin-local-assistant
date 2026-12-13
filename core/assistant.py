@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 from .config import AppConfig
 from .memory import MemoryStore
-from .personality import build_system_prompt, requests_memory_exclusion
+from .personality import (QUICK_CONVERSATION_PROMPT, build_system_prompt, is_lightweight_casual_message, requests_deep_reasoning, requests_memory_exclusion)
 from .provider import KoboldCppClient, strip_reasoning_tags
 
 
@@ -35,33 +35,45 @@ class IasminAssistant:
             raise ValueError("Escreva uma mensagem antes de enviar.")
 
         self.memory.add_message(self.conversation_id, "user", user_text)
-        exclude_long_term_memory = requests_memory_exclusion(user_text)
-        saved_memories = (
-            []
-            if exclude_long_term_memory
-            else self.memory.list_memories(limit=100)
-        )
-        system_prompt = build_system_prompt(
-            saved_memories,
-            max_chars=self.config.memory_context_chars,
-            exclude_long_term_memory=exclude_long_term_memory,
-        )
-        # Mantém o contexto curto para reduzir o tempo de processamento do prompt.
-        history = self.memory.recent_messages(
-            self.conversation_id,
-            limit=self.config.history_messages,
-        )
-        messages = [{"role": "system", "content": system_prompt}]
-        for item in history:
-            content = item["content"]
-            if item["role"] == "assistant":
-                # Limpa mensagens antigas gravadas antes do filtro de <think>.
-                # Blocos sem resposta final são omitidos do contexto, mas permanecem no SQLite.
-                content = strip_reasoning_tags(content)
-                if not content:
-                    continue
-            messages.append({"role": item["role"], "content": content})
+        quick_mode = is_lightweight_casual_message(user_text)
+        enable_thinking = requests_deep_reasoning(user_text)
 
-        answer = self.provider.chat(messages, on_token=on_token)
+        if quick_mode:
+            # Papo breve não precisa carregar memórias nem histórico antigo.
+            messages = [
+                {"role": "system", "content": QUICK_CONVERSATION_PROMPT},
+                {"role": "user", "content": user_text},
+            ]
+            enable_thinking = False
+        else:
+            exclude_long_term_memory = requests_memory_exclusion(user_text)
+            saved_memories = (
+                []
+                if exclude_long_term_memory
+                else self.memory.list_memories(limit=100)
+            )
+            system_prompt = build_system_prompt(
+                saved_memories,
+                max_chars=self.config.memory_context_chars,
+                exclude_long_term_memory=exclude_long_term_memory,
+            )
+            history = self.memory.recent_messages(
+                self.conversation_id,
+                limit=self.config.history_messages,
+            )
+            messages = [{"role": "system", "content": system_prompt}]
+            for item in history:
+                content = item["content"]
+                if item["role"] == "assistant":
+                    content = strip_reasoning_tags(content)
+                    if not content:
+                        continue
+                messages.append({"role": item["role"], "content": content})
+
+        answer = self.provider.chat(
+            messages,
+            on_token=on_token,
+            enable_thinking=enable_thinking,
+        )
         self.memory.add_message(self.conversation_id, "assistant", answer)
         return answer
