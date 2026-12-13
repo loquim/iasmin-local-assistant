@@ -1,3 +1,11 @@
+## [0.2.36] — Alinhamento dos testes do prompt rápido
+
+- Atualizadas quatro asserções de testes de conversa que ainda procuravam as frases antigas do prompt rápido.
+- Os testes agora verificam a redação compacta introduzida na versão 0.2.35: prioridade à mensagem atual e tratamento direto de pedidos autossuficientes.
+- Nenhuma regra de personalidade, roteamento, orçamento de tokens ou comportamento em runtime foi alterada nesta correção.
+- A execução do usuário da versão 0.2.35 apresentou 41/45 testes aprovados; as quatro falhas eram somente comparações literais com textos anteriores.
+- A suíte completa precisa ser reexecutada no Windows para confirmar a aprovação da versão 0.2.36.
+
 ## [0.2.35] — Personalidade consistente sem ressalvas artificiais
 
 - Ajustados os cinco modos de prompt (micro, rápido, contextual leve e completo) para Iasmin permanecer na personagem durante conversas casuais, afetivas e brincadeiras.
