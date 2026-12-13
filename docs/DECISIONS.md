@@ -107,3 +107,10 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Decisão:** o histórico de conversas pode ser salvo automaticamente no banco local, mas memórias duradouras só são adicionadas quando o usuário pedir explicitamente por meio de um comando da aplicação. Memórias devem poder ser listadas, corrigidas e apagadas.
 
 **Motivo:** evitar transformar inferências, brincadeiras ou informações passageiras em fatos persistentes.
+
+
+## D-021 — Processamento silencioso antes da resposta
+
+**Decisão:** não exibir nem narrar uma mensagem como “Iasmin está processando” a cada interação. Durante o processamento do prompt (prefill), a assistente deve permanecer em silêncio; quando começar a resposta, a saída de voz poderá iniciar normalmente.
+
+**Motivo:** evitar uma experiência repetitiva e artificial quando a comunicação por voz for implementada. O tempo de preparação existe antes da geração dos tokens, mas não precisa ser anunciado ao usuário.

@@ -138,3 +138,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Ajustado o prompt-base para deixar explícito que a mensagem mais recente tem prioridade; histórico serve como contexto e não deve ser retomado espontaneamente.
 - Incluídas orientações para não substituir perguntas atuais por resumos antigos e para respeitar formatos pedidos, como quantidade de frases.
 - Adicionado teste automatizado para a presença dessas regras no prompt. A execução local do conjunto atualizado e a confirmação comportamental com o modelo ainda estão pendentes.
+
+
+## [0.2.5] — Diretriz de interação por voz
+
+- Registrada a decisão de manter a Iasmin em silêncio durante o processamento do prompt, sem anunciar “Iasmin processando”.
+- Na futura interface por voz, a fala deve começar com a resposta propriamente dita, não com avisos repetitivos de processamento.

@@ -83,6 +83,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 
 ## Fase 3 — Voz
 
+**Diretriz de experiência:** não anunciar em voz alta que a Iasmin está processando o prompt. Durante a preparação, manter silêncio; iniciar a fala somente quando a resposta estiver pronta para ser transmitida.
+
 - [ ] Integrar reconhecimento de fala local (candidato: whisper.cpp).
 - [ ] Integrar síntese de fala local (candidato: Piper).
 - [ ] Selecionar e testar uma voz em português brasileiro com licença adequada.
