@@ -143,7 +143,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Me conte uma curiosidade interessante.")
 
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("priorize a mensagem atual", provider.messages[0]["content"])
+        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
         self.assertEqual(provider.max_tokens, 96)
         self.assertFalse(provider.enable_thinking)
@@ -167,7 +167,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Oi, Iasmin! Bora jogar alguma coisa hoje?")
         first_messages = list(provider.messages)
         self.assertEqual(len(first_messages), 2)
-        self.assertIn("priorize a mensagem atual", first_messages[0]["content"])
+        self.assertIn("priorize o pedido atual", first_messages[0]["content"])
         self.assertNotIn("HISTÓRICO", first_messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", first_messages[0]["content"])
         self.assertFalse(provider.enable_thinking)
@@ -205,10 +205,10 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("pode sugerir palpites comuns do gênero", prompt)
-        self.assertIn("água ou gelo contra fogo", prompt)
-        self.assertIn("trate-os como hipóteses, não fraquezas confirmadas", prompt)
-        self.assertIn("Uma ideia arriscada, como usar um personagem frágil", prompt)
+        self.assertIn("Em jogos, trate convenções do gênero", prompt)
+        self.assertIn("como hipóteses", prompt)
+        self.assertIn("considere custo e risco", prompt)
+        self.assertIn("Ideias arriscadas devem ser condicionais", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 128)
@@ -337,7 +337,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("priorize a mensagem atual", provider.messages[0]["content"])
+        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
         self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
