@@ -1,3 +1,12 @@
+## [0.2.39] — Entrar na brincadeira sem explicações físicas
+
+- O teste real da hipótese da folha de papel mostrou que o modelo ainda negava a premissa e explicava limitações físicas, apesar da orientação anterior.
+- Tornada explícita a regra para provocações, duplo sentido e cenários absurdos: entrar na cena, devolver a brincadeira e não corrigir a premissa nem explicar limites físicos.
+- Enxugado o prompt leve para preservar o teto de tamanho; a hipótese da folha de papel também foi adicionada a um teste de roteamento.
+- Atualizados os testes dos prompts rápido, contextual leve e contextual completo.
+- Mantida a transparência quando o usuário pergunta diretamente sobre a natureza da assistente ou existe risco concreto de confusão.
+- A suíte no Windows e a nova validação com o Qwen3.5 ainda estão pendentes.
+
 ## [0.2.38] — Prompt contextual compacto com afeto natural
 
 - Corrigida a regressão detectada na suíte: o prompt contextual com uma memória confirmada tinha 1.824 caracteres, acima do limite de 1.800.
