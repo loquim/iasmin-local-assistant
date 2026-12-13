@@ -1,3 +1,12 @@
+## [0.2.35] — Personalidade consistente sem ressalvas artificiais
+
+- Ajustados os prompts micro, rápido, contextual e completo para Iasmin permanecer na personagem durante conversas casuais, afetivas e brincadeiras.
+- Removidos avisos espontâneos e repetitivos como "sou uma IA", "não tenho sentimentos" e "no mundo fictício" quando não são necessários para responder.
+- Mantida a transparência quando o usuário pergunta diretamente sobre a natureza, identidade ou consciência da assistente; também permanecem os limites contra alegar corpo ou ações físicas reais.
+- A personalidade pode expressar preferências, humor, carinho e reações próprias da personagem sem afirmar consciência ou experiências autobiográficas verificáveis.
+- Atualizados os testes de personalidade para proteger esse comportamento em todos os modos de prompt.
+- A validação qualitativa com o Qwen3.5 após atualizar para esta versão ainda precisa ser feita no Windows.
+
 ## [0.2.34] — Conversas contextuais com mais espaço para concluir
 
 - Aumentado de 80 para 128 tokens o teto das conversas leves que preservam o histórico recente, incluindo continuações pessoais e bate-papo.
