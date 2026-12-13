@@ -127,7 +127,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Reexecutar a suíte completa no Windows após as correções da versão 0.2.21: o usuário confirmou 44/44 testes aprovados em 0,797 s, sem falhas (13/12/2026).
 - [x] Testar no Qwen3.5 uma conversa normal em nova sessão (13/12/2026): saudação 57 tokens de prompt / 2,34 s; descrição do chefe 174 tokens / 9,68 s; pergunta contextual 144 tokens / 9,21 s com cache KV; pergunta estratégica 271 tokens / 10,28 s com cache KV. Thinking permaneceu desligado.
 - [x] Confirmar que o modo leve manteve o assunto do chefe e discordou respeitosamente da estratégia de usar somente fogo.
-- [ ] Corrigir saídas contextuais truncadas: três respostas atingiram o teto anterior de 96 tokens e terminaram no meio da frase; a geração foi reduzida para 64 tokens e o prompt passou a exigir até duas frases completas.
+- [x] Corrigir a causa provável das saídas contextuais truncadas: três respostas atingiram o teto anterior de 96 tokens e terminaram no meio da frase; a geração foi reduzida para 64 tokens e o prompt passou a exigir até duas frases completas.
+- [x] Corrigir duas verificações automatizadas desatualizadas: os testes agora conferem a formulação atual sobre escudos e fraquezas elementais no prompt mínimo.
+- [ ] Reexecutar a suíte no Windows depois da correção das duas verificações; na tentativa inicial da 0.2.22, 42/44 testes passaram e as duas falhas eram expectativas de texto antigo, não erros de execução do modo leve.
 - [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
