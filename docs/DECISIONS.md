@@ -250,3 +250,19 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Escopo coberto:** histórico de conversa, memória SQLite, exclusão de memórias por solicitação, roteamento rápido, separação do Thinking, streaming e filtragem de raciocínio; também a preservação de contexto numa pergunta curta sobre uma luta de chefe.
 
 **Limite:** testes automatizados validam o roteamento e a construção dos prompts. Ainda é necessário observar o comportamento do Qwen3.5 real para confirmar se a personalidade aparece naturalmente no diálogo.
+
+
+## D-035 — Prompt contextual compacto e convites casuais no caminho rápido
+
+**Motivação observada nos logs reais de 13/12/2026:** as três respostas do diálogo sobre jogar e enfrentar um chefe usaram `enable_thinking=false`, mas cada chamada processou aproximadamente 1.644–1.749 tokens em 18,59–19,55 s de prefill. A frase “Oi, Iasmin! Bora jogar alguma coisa hoje?” não estava coberta pelo classificador de conversa casual e, por isso, recebeu o prompt completo e o histórico antigo. As mensagens seguintes precisavam do histórico, mas não de todo o texto de instruções do prompt-base.
+
+**Decisão:**
+- Convites curtos e autossuficientes para iniciar uma atividade podem usar o prompt rápido, sem histórico antigo naquele turno; as mensagens continuam persistidas no SQLite.
+- Mensagens que dependem da conversa (incluindo referências como “ele”, “isso” e “e agora?”) continuam recebendo o histórico recente e as memórias relevantes.
+- Em turnos com histórico e sem Thinking, usar um prompt contextual compacto que preserva personalidade, continuidade, memória e honestidade. Reservar o prompt completo para solicitações classificadas como raciocínio profundo.
+- A personalidade deve permanecer consistente entre os caminhos; a compactação reduz instruções repetidas, não remove opiniões próprias ou discordância respeitosa.
+- Em conversa casual, orientar respostas de uma a três frases e evitar listas desnecessárias.
+
+**Implementação registrada:** ampliação conservadora do classificador para convites como “bora jogar”; adição de `CONTEXTUAL_CONVERSATION_PROMPT`; seleção desse prompt em turnos que mantêm histórico e não ativam Thinking; testes de regressão para verificar o caminho rápido seguido de continuidade contextual.
+
+**Validação pendente:** os testes foram adicionados ao repositório, mas ainda não foram executados no computador do usuário. A redução real de prefill/latência e a naturalidade do Qwen3.5 precisam ser medidas localmente; nenhum ganho de tempo é presumido.
