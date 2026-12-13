@@ -1,3 +1,12 @@
+## [0.2.29] — Correção das expectativas textuais dos testes
+
+- Corrigido o teste do prompt de jogo para verificar a formulação atual “pode sugerir palpites comuns do gênero”.
+- Corrigido o teste de perguntas sérias para verificar “não chute; reconheça limites”, redação atual do prompt contextual completo.
+- Corrigido o teste do prompt leve para verificar “evite frases prontas de atendimento”.
+- Na execução do usuário da versão 0.2.28, 42/45 testes passaram; as três falhas eram divergências literais entre as asserções e os prompts atuais, não falhas do roteamento nem do comportamento.
+- Nenhum prompt, limite de tokens, roteamento ou comportamento de execução foi alterado nesta correção.
+- A suíte completa da versão 0.2.29 aguarda nova confirmação no Windows.
+
 ## [0.2.28] — Sugestões diretas e prompts mais enxutos
 
 - Atendida a preferência do usuário: quando pedirem uma sugestão, Iasmin deve oferecer uma opção direta e breve; só deve explicar o motivo quando isso for solicitado.
