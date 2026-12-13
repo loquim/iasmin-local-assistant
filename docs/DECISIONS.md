@@ -201,3 +201,14 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Validação automatizada:** em 13/12/2026, o usuário executou a suíte atualizada no Windows e confirmou 35/35 testes aprovados em 0,757 s. Os testes verificam o roteamento para prompt compacto de funções simples independentes, perguntas gerais curtas e saudações. A expectativa incorreta que exigia histórico inexistente foi corrigida.
 
 **Validação pendente:** repetir esses pedidos com o Qwen3.5 real para medir o tempo de prefill e geração, além de confirmar a qualidade da resposta de código.
+
+
+## D-031 — Validação real dos fluxos compactos no Qwen3.5
+
+**Resultado confirmado em 13/12/2026:** os três fluxos previstos foram executados com o modelo local real, todos com `enable_thinking=false` e sem histórico antigo no prompt. O CLI recebeu e exibiu as respostas finais normalmente.
+
+- Função Python simples: 161 tokens de prompt; prefill de 2,22 s; 104 tokens gerados em 7,99 s; total de 10,22 s.
+- Pergunta geral curta: 126 tokens de prompt; prefill de 1,80 s; 86 tokens gerados em 6,57 s; total de 8,40 s.
+- Saudação micro: 59 tokens de prompt; prefill de 0,85 s; 12 tokens gerados em 0,87 s; total de 1,75 s.
+
+**Conclusão:** o roteamento compacto está validado tanto pelos 35 testes automatizados quanto pela execução real com Qwen3.5. A meta de 0,5–1,0 s para saudações permanece pendente. A próxima avaliação de qualidade deve observar suporte a vogais acentuadas em código português e precisão das analogias em explicações científicas.
