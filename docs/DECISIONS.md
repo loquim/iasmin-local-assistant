@@ -71,3 +71,14 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Decisão:** usar este repositório como fonte de verdade para o código, documentação, roadmap e decisões da Iasmin.
 
 **Observação:** não armazenar modelos grandes, arquivos pessoais, senhas, tokens ou banco de memória pessoal no Git.
+
+
+## D-015 — Instalação concentrada em uma pasta
+
+**Decisão:** manter o máximo possível dos componentes da Iasmin dentro de uma única pasta-raiz no Windows, sugerida como `%USERPROFILE%\AI\Iasmin\`.
+
+**Inclui:** código, ambiente Python, runtime do modelo, modelos LLM/STT/TTS, configurações, memória, conversas, logs, cache, backups e inicializadores.
+
+**Exceções:** drivers AMD/Vulkan e dependências do Windows permanecem no sistema. O ComfyUI Vulkan existente não será movido nem duplicado; a integração será feita pela API local.
+
+**Motivo:** reduzir a desorganização, facilitar backups, reinstalação, migração para outro disco e manutenção.
