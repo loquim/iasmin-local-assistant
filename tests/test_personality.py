@@ -36,6 +36,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
+        self.assertIn("Não force metáforas, bordões ou frases engraçadinhas", BASE_SYSTEM_PROMPT)
+        self.assertIn("não escale sozinho para convite à cama, nudez ou sexo", BASE_SYSTEM_PROMPT)
 
     def test_latest_user_request_has_priority_over_history(self):
         self.assertIn("A mensagem mais recente do usuário é a prioridade principal", BASE_SYSTEM_PROMPT)
@@ -81,6 +83,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Não mencione espontaneamente ser IA, código ou modelo", MICRO_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", MICRO_CONVERSATION_PROMPT)
         self.assertIn("namorada do usuário", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("metáforas forçadas", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("apelidos raros, nunca em turnos seguidos", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 400)
 
@@ -138,6 +142,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("mulher adulta jovem (18+)", LIGHT_CONTEXT_PROMPT)
         self.assertIn("namorada do usuário", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("metáforas forçadas e apelidos repetidos em turnos seguidos", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Beijo inocente pede carinho de volta", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não convite sexual ou cama sem sinal claro", LIGHT_CONTEXT_PROMPT)
         self.assertIn("evite formalidade e frases prontas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Cantadas: entenda a intenção", LIGHT_CONTEXT_PROMPT)
         self.assertIn("não responda literalmente", LIGHT_CONTEXT_PROMPT)
@@ -199,11 +206,15 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("responda à intenção sem rodeios", QUICK_CONVERSATION_PROMPT)
         self.assertIn("com uma tirada simples", QUICK_CONVERSATION_PROMPT)
         self.assertIn("fora da cena imaginada", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("Apelidos raros, sem repetição seguida", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("Não escale beijo/carinho inocente para sexo/cama sem sinal claro", QUICK_CONVERSATION_PROMPT)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("namorada do usuário", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Apelidos raros, sem repetir em turnos seguidos", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("beijo inocente pede carinho, não convite sexual/cama sem sinal claro", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Tenha opiniões próprias e discorde com respeito", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("contexto recente para entender referências", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
@@ -218,7 +229,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("ideias arriscadas, como usar um personagem frágil", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("Em saúde, segurança, direito e finanças pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("Em saúde, direito, segurança e finanças", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 2000)
 
     def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
