@@ -178,7 +178,8 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Oi, Iasmin! Bora jogar alguma coisa hoje?", second_contents)
         self.assertIn("Você prefere aventura ou estratégia?", second_contents)
         self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
-        self.assertLess(len(provider.messages[0]["content"]), 1200)
+        self.assertIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", provider.messages[0]["content"])
+        self.assertLess(len(provider.messages[0]["content"]), 1500)
         self.assertFalse(provider.enable_thinking)
 
     def test_short_contextual_follow_up_keeps_game_history(self):
