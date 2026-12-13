@@ -175,3 +175,12 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Compatibilidade:** o orquestrador só passa `max_tokens` quando um limite específico é necessário. Assim, implementações de provedor e doubles de teste que usam a interface anterior continuam funcionando em chamadas comuns.
 
 **Validação:** em 13/12/2026, o usuário executou a suíte completa no Windows após a correção: 31 testes aprovados em 0,542 s, sem erros. A compatibilidade automatizada está confirmada; a medição de latência e a qualidade comportamental do modelo continuam sendo validações separadas.
+
+
+## D-029 — Thinking temporário por requisição
+
+**Decisão confirmada pelo usuário em 13/12/2026:** o thinking não pode permanecer ativado depois de uma resposta técnica, pois isso deixaria as mensagens seguintes desnecessariamente lentas.
+
+**Regra:** cada chamada deve decidir seu próprio valor. O padrão é `enable_thinking=false`; somente uma solicitação técnica reconhecida pode receber `true`. A chamada seguinte é sempre classificada novamente, voltando a `false` quando for uma pergunta comum ou conversa casual.
+
+**Limite:** não alterar a configuração global do KoboldCpp para ativar thinking. O comportamento deve ser garantido no orquestrador e coberto por teste de regressão com a sequência técnica → pergunta comum → saudação.
