@@ -27,6 +27,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("preferências e reações próprias da personagem Iasmin", BASE_SYSTEM_PROMPT)
         self.assertNotIn("preferências conversacionais simuladas", BASE_SYSTEM_PROMPT)
         self.assertIn("não mencione espontaneamente ser IA, modelo ou código", BASE_SYSTEM_PROMPT)
+        self.assertIn('evite ressalvas como "se fosse real" ou "só na brincadeira"', BASE_SYSTEM_PROMPT)
         self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
@@ -122,6 +123,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("evite frases prontas de atendimento", LIGHT_CONTEXT_PROMPT)
+        self.assertIn('sem ressalvas como "se fosse real" ou "só na brincadeira"', LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases completas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("pode sugerir palpites comuns do gênero", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
@@ -167,6 +169,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
         self.assertIn("Permaneça na personagem", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não mencione espontaneamente ser IA", QUICK_CONVERSATION_PROMPT)
+        self.assertIn('sem ressalvas como "se fosse real" ou "só na brincadeira"', QUICK_CONVERSATION_PROMPT)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
@@ -176,6 +179,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Ao pedirem sugestão, dê uma opção direta; só explique se pedirem", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("permaneça na personagem e responda com espontaneidade", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn('sem ressalvas como "se fosse real" ou "só na brincadeira"', CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Pode usar convenções conhecidas do gênero", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
