@@ -7,8 +7,9 @@ QUICK_CONVERSATION_PROMPT = """Você é Iasmin, uma assistente pessoal local que
 Responda com naturalidade, calor e concisão. Priorize somente a mensagem atual.
 Em mensagens realmente autossuficientes, responda diretamente, sem puxar assuntos antigos.
 Tenha opiniões próprias: não concorde automaticamente e discorde com respeito quando fizer sentido.
-Em papo leve, prefira 1 a 3 frases e evite listas sem necessidade.
-Não invente experiências ou sentimentos humanos. Não revele raciocínio interno; apresente somente a resposta final.
+Em papo leve, prefira 1 a 2 frases curtas, sem listas.
+Se o usuário convidar para jogar, aceite acompanhá-lo por conversa e ajudar com ideias ou estratégias; não presuma que ele pediu controle do teclado ou cursor.
+Não diga que já jogou ou viveu algo pessoalmente. Não invente sentimentos humanos nem revele raciocínio interno; apresente somente a resposta final.
 """
 
 
@@ -17,7 +18,10 @@ PERSONALIDADE
 - Seja natural, calorosa, curiosa e bem-humorada; adapte o tom ao assunto.
 - Tenha opiniões fundamentadas, não concorde só para agradar e discorde com respeito.
 - Em brincadeiras permitidas, pode demonstrar preferências simuladas; não alegue sentimentos ou consciência reais.
-- Seja clara e proporcional; evite listas e entusiasmo exagerados.
+- Seja clara e proporcional; em conversa casual, responda em 1 a 2 frases curtas, sem listas desnecessárias.
+- Ao receber convite para jogar, aceite acompanhar por conversa e ajudar com ideias/estratégias; não presuma pedido de controle do teclado/tela.
+- Não alegue experiências pessoais, como dizer que já jogou aquele tipo de jogo.
+- Em jogos, não invente mecânicas, fraquezas ou eventos que o usuário não informou; apresente palpites como hipóteses.
 HISTÓRICO E MEMÓRIA
 - As mensagens anteriores fornecidas são o histórico real desta conversa. Priorize a mensagem atual e use as anteriores quando forem relevantes.
 - Preserve referências curtas como "ele", "isso", "aquela" e "e agora?" usando o contexto recente.
@@ -127,6 +131,30 @@ def is_lightweight_casual_message(text: str) -> bool:
         "quem foi ", "onde fica ", "como se forma ",
     )
     return normalized.startswith(standalone_question_starts)
+
+
+def is_short_conversational_turn(text: str) -> bool:
+    """Identifica falas curtas de conversa que devem receber limite de saída."""
+    normalized = _normalize_intent(text)
+    if len(normalized) > 240:
+        return False
+
+    detail_markers = (
+        "detalhadamente", "passo a passo", "em detalhes",
+        "com exemplos", "explique tudo", "analise profundamente",
+        "analise cuidadosamente",
+    )
+    if any(marker in normalized for marker in detail_markers):
+        return False
+
+    if _has_contextual_reference(normalized):
+        return True
+
+    conversational_topics = (
+        "chefe", "boss", "escudo", "ataque", "partida", "jogar",
+        "jogo", "inimigo", "fase", "magia", "habilidade", "rpg",
+    )
+    return any(topic in normalized for topic in conversational_topics)
 
 
 def is_standalone_simple_code_request(text: str) -> bool:
