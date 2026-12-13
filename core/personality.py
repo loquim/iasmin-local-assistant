@@ -149,6 +149,19 @@ def is_short_conversational_turn(text: str) -> bool:
     if any(marker in normalized for marker in detail_markers):
         return False
 
+    # Pedidos técnicos não são falas casuais: nunca recebem o teto curto
+    # reservado a continuações leves, mesmo que contenham palavras como
+    # "também" ou "agora", que podem aparecer em frases independentes.
+    technical_markers = (
+        "python", "javascript", "powershell", "codigo", "funcao",
+        "script", "programacao", "programar", "bug", "bugs",
+        "erro", "erros", "depurar", "debug", "refatorar",
+        "arquitetura", "api", "implemente", "implementar",
+        "corrija", "corrigir", "corrigida", "teste", "testes",
+    )
+    if any(marker in normalized for marker in technical_markers):
+        return False
+
     if _has_contextual_reference(normalized):
         return True
 
