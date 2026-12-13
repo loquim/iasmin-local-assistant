@@ -154,3 +154,14 @@ Mudanças relevantes do projeto serão registradas aqui.
 - O limite real continua sendo a janela de contexto configurada no KoboldCpp; quando ela enche, o servidor gerencia a remoção dos tokens mais antigos.
 - Adicionado teste automatizado garantindo que mensagens além da janela de exibição continuem incluídas no contexto enviado.
 - A melhoria está implementada no código, mas o ganho real de tempo precisa ser confirmado no computador do usuário pelos logs de tokens processados por turno.
+
+
+## [0.2.7] — Reversão da otimização de histórico e proteção de saída
+
+- Revertido o envio do histórico completo. A aplicação voltou a enviar somente as mensagens recentes definidas em `history_messages`, mantendo todo o histórico salvo no SQLite.
+- Removida a tentativa especulativa de depender de ContextShift/fast-forward como cache de prompt.
+- O adaptador agora filtra blocos `<think>...</think>` de respostas em streaming e não-streaming, inclusive quando as tags chegam divididas entre chunks.
+- O campo `reasoning_content` continua sendo ignorado.
+- Removido o fallback que repetia a chamada completa ao modelo quando o streaming terminava sem resposta final; agora é apresentado um erro explícito em vez de iniciar outra geração e dobrar o processamento.
+- Adicionados testes para janela recente, filtragem de raciocínio dividido em chunks e ausência de segunda geração automática.
+- A execução local dos testes e a confirmação de latência restaurada ainda dependem da validação no computador do usuário.

@@ -116,10 +116,17 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Motivo:** evitar uma experiência repetitiva e artificial quando a comunicação por voz for implementada. O tempo de preparação existe antes da geração dos tokens, mas não precisa ser anunciado ao usuário.
 
 
-## D-022 — Histórico estável para reaproveitamento do contexto
+## D-022 — Histórico estável para reaproveitamento do contexto (experimento revertido)
 
-**Decisão:** enviar o histórico completo da conversa ativa em ordem cronológica, sem cortar mensagens antigas na camada da aplicação a cada 12 mensagens. O KoboldCpp administra a janela ativa com ContextShift/fast-forward.
+**Proposta original:** enviar o histórico completo para tentar manter o prefixo do prompt estável e permitir reaproveitamento de contexto.
 
-**Motivo:** manter o prefixo do prompt estável entre turnos e permitir que o runtime reutilize o contexto já processado, reduzindo o trabalho de prefill repetido. O comando /history pode continuar exibindo somente as últimas mensagens por conveniência.
+**Resultado:** o usuário observou latência muito maior, geração repetida e saída inadequada. A estratégia foi revertida. Ver D-023.
 
-**Limite:** a janela real continua limitada pelo contexto configurado no KoboldCpp. A aplicação mantém o histórico completo no SQLite; o modelo só consegue atender ao que permanecer dentro da janela ativa. O ganho de velocidade deve ser medido nos logs reais.
+
+## D-023 — Janela curta de histórico até existir cache comprovado
+
+**Decisão:** manter o envio das últimas mensagens conforme a configuração `history_messages` (padrão 12). Não enviar histórico completo como tentativa especulativa de acelerar o prefill.
+
+**Motivo:** o teste prático do histórico completo provocou forte regressão de latência e piora das respostas no computador do usuário.
+
+**Diretriz:** qualquer futura otimização de cache deve ser suportada explicitamente pelo runtime e demonstrar ganho em medições comparáveis antes de substituir esta configuração.

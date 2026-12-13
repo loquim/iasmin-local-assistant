@@ -75,9 +75,12 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Manter o histórico recente disponível no mesmo turno, mesmo quando a memória permanente é excluída.
 - [ ] Testar localmente a exclusão de memórias e a compreensão do histórico após esta atualização.
 - [ ] Validar que Iasmin prioriza a mensagem mais recente e não resume o histórico sem solicitação.
-- [x] Alterar o envio para preservar o histórico completo e o prefixo estável do prompt, permitindo fast-forward/ContextShift do KoboldCpp.
-- [ ] Confirmar no computador do usuário que o log do KoboldCpp mostra reaproveitamento do contexto e menor quantidade de tokens processados por turno.
-- [ ] Medir o tempo de processamento do prompt antes e depois da mudança com a mesma conversa e configurações.
+- [x] Testar o envio do histórico completo; experimento revertido após o usuário confirmar latência muito maior e piora na resposta.
+- [x] Restaurar o limite configurado de mensagens recentes para manter o prompt curto.
+- [x] Filtrar blocos <think> na saída SSE e na resposta não-streaming, inclusive quando as tags chegam divididas entre blocos.
+- [x] Remover o fallback que disparava uma segunda geração completa após um fluxo sem texto final, evitando repetir o processamento do mesmo prompt.
+- [ ] Validar no computador do usuário que a latência voltou ao nível anterior e que somente a resposta final é exibida.
+- [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.

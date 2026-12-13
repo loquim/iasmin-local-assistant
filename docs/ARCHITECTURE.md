@@ -28,9 +28,9 @@ O primeiro protótipo é uma interface de terminal em core/cli.py. A interface d
 
 ## 2. Orquestrador
 
-core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, recupera todas as mensagens da conversa ativa em ordem cronológica, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
+core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, seleciona as últimas mensagens conforme a configuração `history_messages`, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
 
-O histórico completo mantém o prefixo do prompt estável entre turnos para permitir que o fast-forward e o ContextShift do KoboldCpp reaproveitem o contexto já processado. O KoboldCpp continua limitando o que cabe na janela ativa; quando ela enche, o ContextShift remove os tokens mais antigos sem exigir que a aplicação descarte mensagens do SQLite. O comando /history continua exibindo apenas as últimas mensagens para facilitar a inspeção. Ainda não há resumo automático de sessões longas.
+O envio de histórico completo foi testado e revertido após o usuário observar latência muito maior e piora na saída. O histórico permanece integralmente salvo no SQLite, mas somente a janela recente configurada é enviada ao modelo em cada turno. Ainda não há resumo automático de sessões longas.
 
 ## 3. Adaptador de modelo
 
@@ -57,6 +57,7 @@ Primeira implementação em core/memory.py usa SQLite em data/memory/iasmin.sqli
 - Quando o usuário pede explicitamente para não usar memórias permanentes, o orquestrador omite as notas SQLite do prompt daquele turno e mantém o histórico da conversa.
 - O comando /history permite inspecionar as mensagens recentes que são enviadas ao modelo.
 - A API do KoboldCpp é chamada em modo SSE quando o CLI fornece callback, para exibir os blocos de texto enquanto são gerados.
+- O adaptador remove blocos de raciocínio delimitados por `<think>` e ignora `reasoning_content`; se o fluxo não trouxer resposta final, não dispara automaticamente uma segunda geração completa.
 - Os dados em data/ são ignorados pelo Git.
 - A próxima etapa poderá acrescentar edição pela interface e exportação JSON.
 - Busca semântica/vectorial é opcional e posterior; iniciar com SQL e busca textual simples.
