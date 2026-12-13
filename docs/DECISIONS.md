@@ -1,0 +1,73 @@
+# Registro de decisões
+
+Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras devem acrescentar uma nova entrada, em vez de apagar silenciosamente o histórico.
+
+## D-001 — Nome e propósito
+
+**Decisão:** o nome inicial da assistente é Iasmin.
+
+**Motivo:** criar uma assistente local com personalidade, memória, voz, ferramentas e capacidade de colaborar em projetos e jogos.
+
+## D-002 — Personalidade equilibrada
+
+**Decisão:** personalidade natural e equilibrada. Iasmin pode ser casual, engraçada, séria, estratégica, meiga ou afetuosa conforme o contexto. Não deve manter um tom romântico constante.
+
+## D-003 — Autonomia proativa
+
+**Decisão:** Iasmin pode tomar iniciativas dentro de permissões previamente configuradas.
+
+**Limite:** ações destrutivas, instalações, mudanças importantes no sistema, comandos privilegiados e ações externas exigem confirmação explícita. O usuário pode pausar ou revogar permissões.
+
+## D-004 — Texto e voz
+
+**Decisão:** oferecer comunicação por texto e por voz, com possibilidade de alternar entre elas.
+
+**Direção:** priorizar reconhecimento e síntese de fala locais.
+
+## D-005 — Execução local e custo
+
+**Decisão:** priorizar soluções gratuitas, locais e sem mensalidade, evitando dependência obrigatória de APIs pagas.
+
+## D-006 — Modelo inicial de 9B
+
+**Decisão:** começar os testes diretamente com um modelo de aproximadamente 9 bilhões de parâmetros, alvo inicial Qwen3.5 9B GGUF Q4_K_M.
+
+**Observação:** compatibilidade, consumo e velocidade devem ser medidos no hardware real. A escolha poderá mudar se o modelo não funcionar de maneira estável.
+
+## D-007 — Hardware de referência
+
+**Decisão:** planejar para Windows 11, AMD Ryzen 5 3600XT, 16 GB de RAM e Radeon RX 580 com Vulkan.
+
+**Observação:** confirmar a quantidade exata de VRAM e driver instalado durante a fase de validação.
+
+## D-008 — Memória persistente
+
+**Decisão:** a assistente deve preservar contexto de conversas, projetos, roadmaps e decisões, com mecanismo para revisar, corrigir, exportar e excluir memórias.
+
+## D-009 — Ajuda com desenvolvimento de jogos
+
+**Decisão:** Iasmin deve ajudar a planejar, criar, editar, testar e depurar sistemas de jogos, incluindo inventário, equipamentos, atributos, elementos, resistências, habilidades, inimigos, NPCs, missões e balanceamento.
+
+## D-010 — Participação em jogos
+
+**Decisão:** objetivo de permitir que Iasmin jogue junto com o usuário, especialmente como companheira em jogos próprios ou instrumentados.
+
+**Direção:** o jogo fornece estado e ações válidas; o jogo valida e executa as decisões. Automação de jogos de terceiros é experimental e deve respeitar regras e anticheat.
+
+## D-011 — Integração com ComfyUI
+
+**Decisão:** permitir integração opcional com a instalação ComfyUI Vulkan já existente, sem modificar ou substituir seu ambiente.
+
+## D-012 — Romance/companhia ficcional opcional
+
+**Decisão:** incluir no planejamento um recurso opcional de afeto, flerte e roleplay romântico ficcional, configurável e desativável, com limites definidos. Personagens do roleplay romântico devem ser adultas.
+
+## D-013 — Repositório independente
+
+**Decisão:** manter a Iasmin em um repositório próprio, independente do Midgard Pixel Studio, Midgard Game Engine e ComfyUI.
+
+## D-014 — Estado do repositório
+
+**Decisão:** usar este repositório como fonte de verdade para o código, documentação, roadmap e decisões da Iasmin.
+
+**Observação:** não armazenar modelos grandes, arquivos pessoais, senhas, tokens ou banco de memória pessoal no Git.
