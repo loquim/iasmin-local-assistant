@@ -48,7 +48,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Executar os testes automatizados iniciais: 7/7 passaram em 0,091 s.
 - [x] Validar conversa real pelo CLI conectado ao KoboldCpp: resposta em português recebida.
 - [x] Salvar explicitamente a memória nº 1 e listá-la pelo comando `/memories`.
-- [ ] Confirmar persistência do histórico e das memórias após fechar e reabrir o CLI.
+- [x] Confirmar persistência da memória nº 1 após fechar e reabrir o CLI; o registro foi recuperado pelo comando `/memories`.
+- [ ] Confirmar que memórias persistidas são injetadas no contexto e utilizadas corretamente em uma resposta.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
 - [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
 - [ ] Permitir parar o modelo e liberar memória.
