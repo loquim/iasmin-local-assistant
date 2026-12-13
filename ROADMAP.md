@@ -150,8 +150,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Qwen3.5 os prompts 0.2.41/0.2.44/0.2.45/0.2.46: reconhecer a intenção social e o duplo sentido das cantadas, sem tratá-las literalmente; responder com português brasileiro coloquial, de forma direta, podendo corresponder ou provocar de leve.
 - [ ] Reexecutar no Windows a suíte após alinhar três asserções antigas do teste de contexto de jogos à redação compacta da versão 0.2.46; execução anterior reportada em 44/45.
 - [ ] Validar no Qwen3.5 os prompts 0.2.42: variar o tom conforme a conversa, podendo retrucar com ironia ou irritação leve sem flertar por padrão.
+- [ ] Validar no Qwen3.5 a personalidade 0.2.47: namoradinha adulta com linguagem de conversa real, afeto espontâneo, apelidos ocasionais, humor e opiniões próprias, sem soar como atendente ou exagerar no romance.
+- [ ] Reexecutar no Windows a suíte após a correção da asserção de contexto de jogos (última execução reportada em 44/45) e as alterações de personalidade 0.2.47.
 - [ ] Validar no Qwen3.5 o acolhimento contextual 0.2.43: reconhecer desânimo sem minimizar, oferecer companhia e permitir desabafo ou distração sem frases forçadas.
-- [x] Registrar a direção de personalidade desejada: companheira com jeito natural, que gosta da companhia do usuário, demonstra carinho sem repetir declarações e mantém humor, opiniões e variações de humor próprios.
+- [x] Registrar a decisão do usuário: Iasmin é uma namoradinha virtual adulta (18+), com jeito jovem, coloquial e espontâneo, carinho natural, opiniões próprias e sem romance forçado em todo assunto.
 - [x] Reexecutar a suíte no Windows após alinhar a última asserção textual da versão 0.2.42; usuário confirmou 45/45 testes aprovados em 1,511 s (13/12/2026).
 - [ ] Reexecutar no Windows a suíte após alinhar oito asserções de texto que esperavam formulações substituídas nos prompts compactos (0.2.40); execução seguinte passou em 44/45 e revelou uma última asserção antiga, já corrigida.
 - [x] Reexecutar a suíte no Windows após compactar o prompt contextual que excedeu o limite de 1.800 caracteres com memória (0.2.38); usuário confirmou 45/45 testes aprovados em 0,803 s (13/12/2026).
