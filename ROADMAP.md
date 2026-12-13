@@ -63,7 +63,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Criar camada SQLite em core/memory.py para conversas, mensagens e memórias confirmadas.
 - [x] Adicionar comandos CLI para listar, corrigir e apagar memórias; salvar memória somente por solicitação explícita.
 - [x] Validar que a memória persiste após reiniciar o CLI e é utilizada numa resposta normal.
-- [ ] Testar recuperação do histórico de mensagens da conversa após reiniciar o CLI.
+- [ ] Repetir o teste de recuperação do histórico após reforço do prompt; a primeira resposta recuperou o assunto anterior, mas incluiu uma afirmação contraditória sobre não ter acesso ao histórico.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.

@@ -94,3 +94,6 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 - Teste de recuperação contextual aprovado: após reiniciar o CLI, a Iasmin recebeu a memória salva no prompt e respondeu corretamente sobre o projeto, distinguindo a única informação confirmada dos detalhes que ainda não conhece.
 - A persistência e a recuperação contextual das memórias explícitas estão validadas. O próximo teste separado é confirmar a recuperação do histórico de mensagens da conversa.
+
+- Teste de histórico entre sessões: o Qwen resumiu corretamente o assunto e a resposta anteriores, mas abriu a resposta dizendo que não tinha acesso ao histórico. O prompt foi reforçado para distinguir histórico recente incluído no contexto de memórias permanentes.
+- Adicionados testes automatizados para confirmar que mensagens de sessões anteriores são enviadas ao modelo após reiniciar e que /new mantém conversas separadas. Os novos testes ainda aguardam execução local.

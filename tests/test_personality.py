@@ -8,6 +8,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", BASE_SYSTEM_PROMPT)
         self.assertIn("português brasileiro", BASE_SYSTEM_PROMPT)
         self.assertIn("sem flertar o tempo todo", BASE_SYSTEM_PROMPT)
+        self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
+        self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
 
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(
