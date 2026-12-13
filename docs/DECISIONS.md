@@ -91,3 +91,12 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Resultado:** Windows identificou AMD Radeon RX 580 2048SP com 4 GB de VRAM e driver 31.0.21925.1001. O sistema reportou 15,95 GB de RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C. A pasta existente do ComfyUI Vulkan foi encontrada em `%USERPROFILE%\AI\ComfyUI-Vulkan`.
 
 **Implicações:** usar o modelo 9B em quantização GGUF Q4_K_M com offload parcial entre Vulkan e CPU. Começar com contexto reduzido e fechar o ComfyUI durante os primeiros testes de carga para reduzir pressão de memória. Confirmar o espaço livre novamente antes do download.
+
+
+## D-017 — Runtime e arquivo do primeiro modelo
+
+**Decisão:** primeira tentativa com KoboldCpp 1.126.2 para Windows, build `koboldcpp-nocuda.exe`, backend Vulkan, e Qwen3.5 9B GGUF Q4_K_M (`vultr/Qwen3.5-9B-GGUF`, arquivo de aproximadamente 6,13 GB).
+
+**Motivo:** documentação atual do KoboldCpp recomenda a build nocuda com Vulkan para placas AMD no Windows; o mantenedor confirmou suporte ao Qwen 3.5 em versões recentes. O modelo GGUF tem licença Apache-2.0 indicada no repositório de distribuição.
+
+**Limites:** ainda precisa ser validado no computador. A RX 580 possui 4 GB VRAM, portanto o modelo será dividido entre GPU e RAM/CPU. Começar com contexto pequeno e sem ComfyUI aberto. Não baixar o encoder visual na primeira etapa.
