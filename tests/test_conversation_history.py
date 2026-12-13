@@ -11,9 +11,10 @@ class FakeProvider:
         self.answer = answer
         self.messages = None
 
-    def chat(self, messages, on_token=None, enable_thinking=False):
+    def chat(self, messages, on_token=None, enable_thinking=False, max_tokens=None):
         self.messages = messages
         self.enable_thinking = enable_thinking
+        self.max_tokens = max_tokens
         return self.answer
 
 
@@ -122,8 +123,23 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertEqual(len(provider.messages), 2)
         self.assertEqual(provider.messages[0]["role"], "system")
         self.assertIn("Você é Iasmin", provider.messages[0]["content"])
+        self.assertIn("seis palavras", provider.messages[0]["content"])
         self.assertNotIn("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", provider.messages[0]["content"])
         self.assertEqual(provider.messages[1], {"role": "user", "content": "Oi, Iasmin! Como você está?"})
+        self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 24)
+
+    def test_open_ended_casual_request_keeps_regular_quick_prompt(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Uma curiosidade breve.")
+        assistant.provider = provider
+
+        assistant.respond("Me conte uma curiosidade interessante.")
+
+        self.assertEqual(len(provider.messages), 2)
+        self.assertIn("Priorize somente a mensagem atual", provider.messages[0]["content"])
+        self.assertNotIn("seis palavras", provider.messages[0]["content"])
+        self.assertIsNone(provider.max_tokens)
         self.assertFalse(provider.enable_thinking)
 
     def test_technical_request_enables_thinking_and_keeps_context(self):
