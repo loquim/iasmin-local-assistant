@@ -10,8 +10,9 @@ class CaptureProvider:
     def __init__(self):
         self.messages = None
 
-    def chat(self, messages, on_token=None):
+    def chat(self, messages, on_token=None, enable_thinking=False):
         self.messages = messages
+        self.enable_thinking = enable_thinking
         return "Vou responder somente com base no histórico."
 
 

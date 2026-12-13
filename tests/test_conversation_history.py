@@ -11,8 +11,9 @@ class FakeProvider:
         self.answer = answer
         self.messages = None
 
-    def chat(self, messages, on_token=None):
+    def chat(self, messages, on_token=None, enable_thinking=False):
         self.messages = messages
+        self.enable_thinking = enable_thinking
         return self.answer
 
 
@@ -103,6 +104,37 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertNotIn("raciocínio privado antigo", combined)
         self.assertNotIn("bloco interno antigo sem fechamento", combined)
         self.assertIn("Esta é a pergunta atual.", contents)
+
+    def test_casual_greeting_uses_compact_prompt_without_history_or_memory(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Oi! Estou bem e pronta para ajudar.")
+        assistant.provider = provider
+        assistant.memory.add_memory("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", category="projeto")
+        assistant.memory.add_message(
+            assistant.conversation_id, "user", "Na conversa anterior falamos de um projeto longo."
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "assistant", "Resposta antiga sobre o projeto."
+        )
+
+        assistant.respond("Oi, Iasmin! Como você está?")
+
+        self.assertEqual(len(provider.messages), 2)
+        self.assertEqual(provider.messages[0]["role"], "system")
+        self.assertIn("Você é Iasmin", provider.messages[0]["content"])
+        self.assertNotIn("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", provider.messages[0]["content"])
+        self.assertEqual(provider.messages[1], {"role": "user", "content": "Oi, Iasmin! Como você está?"})
+        self.assertFalse(provider.enable_thinking)
+
+    def test_technical_request_enables_thinking_and_keeps_context(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Vamos analisar o código.")
+        assistant.provider = provider
+        assistant.respond("Ajude a programar uma função em Python.")
+
+        self.assertTrue(provider.enable_thinking)
+        self.assertGreater(len(provider.messages), 2)
+        self.assertIn("HISTÓRICO", provider.messages[0]["content"])
 
     def test_new_conversation_does_not_reuse_old_messages(self):
         assistant = IasminAssistant(self.config)

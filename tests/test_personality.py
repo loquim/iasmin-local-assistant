@@ -4,6 +4,9 @@ from core.personality import (
     BASE_SYSTEM_PROMPT,
     build_system_prompt,
     requests_memory_exclusion,
+    is_lightweight_casual_message,
+    requests_deep_reasoning,
+    QUICK_CONVERSATION_PROMPT,
 )
 
 
@@ -20,6 +23,24 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não como uma pauta que precisa ser retomada", BASE_SYSTEM_PROMPT)
         self.assertIn("Não faça resumo de conversas", BASE_SYSTEM_PROMPT)
         self.assertIn("quantidade de frases", BASE_SYSTEM_PROMPT)
+
+    def test_lightweight_casual_messages_are_detected_conservatively(self):
+        self.assertTrue(is_lightweight_casual_message("Oi, Iasmin! Como você está?"))
+        self.assertTrue(is_lightweight_casual_message("Como tá seu dia hoje?"))
+        self.assertTrue(is_lightweight_casual_message("Me conte uma curiosidade interessante."))
+        self.assertFalse(is_lightweight_casual_message("Oi, vamos continuar o projeto do jogo?"))
+        self.assertFalse(is_lightweight_casual_message("Qual foi a ferramenta que mencionei antes?"))
+
+    def test_deep_reasoning_is_reserved_for_technical_work(self):
+        self.assertTrue(requests_deep_reasoning("Ajude a programar uma função em Python."))
+        self.assertTrue(requests_deep_reasoning("Vamos corrigir esse bug e revisar o código."))
+        self.assertFalse(requests_deep_reasoning("Oi, Iasmin! Como você está?"))
+        self.assertFalse(requests_deep_reasoning("Me conte uma curiosidade interessante."))
+
+    def test_quick_prompt_is_compact_and_keeps_identity(self):
+        self.assertIn("Você é Iasmin", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
+        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 500)
 
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(

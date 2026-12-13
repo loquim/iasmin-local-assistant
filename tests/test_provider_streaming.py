@@ -55,8 +55,27 @@ class StreamingProviderTests(unittest.TestCase):
         request = mock_urlopen.call_args.args[0]
         payload = json.loads(request.data.decode("utf-8"))
         self.assertTrue(payload["stream"])
+        self.assertFalse(payload["chat_template_kwargs"]["enable_thinking"])
         self.assertEqual(request.get_header("Accept"), "text/event-stream")
         self.assertEqual(mock_urlopen.call_count, 1)
+
+    @patch("core.provider.urlopen")
+    def test_request_can_enable_thinking_for_technical_work(self, mock_urlopen):
+        mock_urlopen.return_value = FakeStreamingResponse([
+            sse_line({"choices": [{"delta": {"content": "Vamos por partes."}}]}),
+            b"data: [DONE]\n",
+        ])
+
+        answer = self.client.chat(
+            [{"role": "user", "content": "Implemente uma função."}],
+            on_token=lambda chunk: None,
+            enable_thinking=True,
+        )
+
+        request = mock_urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(answer, "Vamos por partes.")
+        self.assertTrue(payload["chat_template_kwargs"]["enable_thinking"])
 
     @patch("core.provider.urlopen")
     def test_reasoning_only_stream_fails_without_second_generation(self, mock_urlopen):
