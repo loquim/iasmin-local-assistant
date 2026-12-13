@@ -129,7 +129,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar que o modo leve manteve o assunto do chefe e discordou respeitosamente da estratégia de usar somente fogo.
 - [x] Corrigir a causa provável das saídas contextuais truncadas: três respostas atingiram o teto anterior de 96 tokens e terminaram no meio da frase; a geração foi reduzida para 64 tokens e o prompt passou a exigir até duas frases completas.
 - [x] Corrigir duas verificações automatizadas desatualizadas: os testes agora conferem a formulação atual sobre escudos e fraquezas elementais no prompt mínimo.
-- [x] Corrigir as duas verificações de texto desatualizadas; na execução seguinte, 43/44 testes passaram e a falha restante era outra divergência literal entre a asserção e a redação atual do prompt (13/12/2026). A última asserção foi alinhada e aguarda nova execução no Windows.
+- [x] Corrigir as verificações de texto desatualizadas e confirmar no Windows a suíte completa: 44/44 testes aprovados em 0,798 s após a correção final da versão 0.2.24 (13/12/2026).
 - [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
