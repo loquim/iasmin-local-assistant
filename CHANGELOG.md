@@ -5,7 +5,8 @@
 - Mantida a transparência quando o usuário pergunta diretamente sobre a natureza da assistente.
 - Atualizadas as asserções para a nova formulação; o teste de limite com memória permanece ativo.
 - Nenhuma mudança em roteamento, histórico, memória, Thinking ou orçamento de tokens.
-- A suíte completa no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser confirmadas.
+- Suíte completa executada no Windows pelo usuário: 45/45 testes aprovados em 0,803 s (13/12/2026).
+- A validação qualitativa com o Qwen3.5 para a ausência de ressalvas afetivas automáticas ainda está pendente.
 
 ## [0.2.37] — Naturalidade em hipóteses afetivas
 
