@@ -124,7 +124,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Corrigir roteamento: perguntas explícitas como “Sobre o que estamos trabalhando?” e “O que você lembra sobre o projeto?” ficam fora do modo leve para consultar memórias confirmadas.
 - [x] Alinhar o teste da janela de 12 mensagens ao caminho de contexto completo; o modo leve usa deliberadamente no máximo 8 mensagens recentes.
 - [x] Alinhar teste de personalidade à redação atual do prompt contextual compacto.
-- [ ] Reexecutar a suíte completa no Windows após corrigir as três falhas observadas em 44 testes (13/12/2026); ainda não há confirmação de aprovação total.
+- [x] Reexecutar a suíte completa no Windows após as correções da versão 0.2.21: o usuário confirmou 44/44 testes aprovados em 0,797 s, sem falhas (13/12/2026).
 - [ ] Validar no Windows que o caminho leve reduz o prefill e mantém referências em conversas com várias trocas; o histórico completo continua salvo no SQLite.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
