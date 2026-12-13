@@ -221,7 +221,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Estou com dor no peito, o que devo fazer?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Em saúde, segurança, direito e finanças pessoais", prompt)
+        self.assertIn("Em saúde, direito, segurança e finanças", prompt)
         self.assertIn("não chute; reconheça limites", prompt)
         self.assertNotIn("Em jogos, separe fatos de hipóteses", prompt)
         self.assertFalse(provider.enable_thinking)
