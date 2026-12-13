@@ -1,3 +1,11 @@
+## [0.2.42] — Personalidade com humor e irritação contextual
+
+- Incorporada a variação de tom conforme a conversa: Iasmin pode ser carinhosa, brincalhona, irônica ou contrariada, sem flertar por padrão.
+- Em clima de provocação, pode retrucar com humor e até dizer "vai se lascar" em tom leve, em vez de responder sempre de forma romântica ou excessivamente agradável.
+- Enxugado o prompt contextual completo para manter o limite de tamanho com memória confirmada.
+- Atualizados os testes que ainda esperavam trechos substituídos nos prompts; novos testes verificam a variação de tom e a possibilidade de retrucar.
+- A validação da suíte no Windows e o teste qualitativo com o Qwen3.5 ainda estão pendentes.
+
 ## [0.2.41] — Conversa social mais espontânea
 
 - Refinados os prompts rápido, contextual leve, contextual completo e base para reconhecer cantadas e piadas como interação social, não como perguntas literais a explicar.
