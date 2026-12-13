@@ -72,6 +72,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_standalone_simple_code_request(
             "Analise a arquitetura do projeto e corrija o bug."
         ))
+        self.assertFalse(is_standalone_simple_code_request(
+            "Crie uma função que faça isso."
+        ))
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertFalse(requests_deep_reasoning(
