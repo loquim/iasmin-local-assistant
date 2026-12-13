@@ -110,6 +110,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_lightweight_contextual_turn(
             "Devo investir minhas economias nessa oportunidade?"
         ))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "Isso é uma pergunta séria sobre biologia."
+        ))
         self.assertFalse(is_lightweight_contextual_turn("a" * 401))
 
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
@@ -121,7 +124,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
         self.assertIn("possibilidades, não fraquezas confirmadas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Considere custo e risco", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não recomende sacrificar personagens", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Uma ideia arriscada, como usar um personagem frágil", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
@@ -167,7 +170,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Pode usar convenções conhecidas do gênero", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("não recomende sacrificar personagens", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("ideias arriscadas, como usar um personagem frágil", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Em saúde, segurança, direito e finanças pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 2000)
 
