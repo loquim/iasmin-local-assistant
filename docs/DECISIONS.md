@@ -130,3 +130,12 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Motivo:** o teste prático do histórico completo provocou forte regressão de latência e piora das respostas no computador do usuário.
 
 **Diretriz:** qualquer futura otimização de cache deve ser suportada explicitamente pelo runtime e demonstrar ganho em medições comparáveis antes de substituir esta configuração.
+
+
+## D-024 — Raciocínio interno antigo não deve voltar como histórico
+
+**Decisão:** mensagens antigas do assistente são filtradas antes de serem incluídas no prompt. Trechos `<think>...</think>` são removidos; mensagens contendo somente raciocínio sem resposta final são omitidas do contexto.
+
+**Preservação:** registros históricos originais permanecem no SQLite. A limpeza afeta somente o conteúdo enviado ao modelo e mostrado pelo comando `/history`.
+
+**Motivo:** os logs locais mostraram que blocos de raciocínio gravados antes da desativação do thinking continuavam sendo reenviados e elevavam o processamento do prompt.
