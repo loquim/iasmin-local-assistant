@@ -11,7 +11,7 @@ class FakeProvider:
         self.answer = answer
         self.messages = None
 
-    def chat(self, messages):
+    def chat(self, messages, on_token=None):
         self.messages = messages
         return self.answer
 

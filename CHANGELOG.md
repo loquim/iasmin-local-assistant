@@ -97,3 +97,13 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 - Teste de histórico entre sessões: o Qwen resumiu corretamente o assunto e a resposta anteriores, mas abriu a resposta dizendo que não tinha acesso ao histórico. O prompt foi reforçado para distinguir histórico recente incluído no contexto de memórias permanentes.
 - Adicionados testes automatizados para confirmar que mensagens de sessões anteriores são enviadas ao modelo após reiniciar e que /new mantém conversas separadas. Os novos testes ainda aguardam execução local.
+
+## [0.2.1] — Respostas em fluxo e inspeção do histórico
+
+- Alterada a chamada OpenAI-compatível para usar `stream: true` quando o CLI solicita respostas incrementais.
+- Implementado leitor SSE que acumula o texto completo para persistência SQLite e envia cada bloco ao terminal assim que chega.
+- Mantido modo não-streaming no adaptador quando chamado sem callback, para compatibilidade.
+- Adicionado comando `/history`, que mostra as últimas mensagens da conversa ativa exatamente como persistidas e usadas para montar o contexto enviado ao modelo.
+- Adicionados testes automatizados para leitura de blocos SSE, retorno consolidado e fluxo vazio.
+- O histórico enviado ao modelo deve ser inspecionado pelo usuário com `/history`; a resposta anterior do Qwen não é prova de que o histórico estava ausente.
+- Ainda é necessária validação local da atualização e teste de streaming na instalação KoboldCpp 1.126.2.

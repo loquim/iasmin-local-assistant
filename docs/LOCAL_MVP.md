@@ -2,7 +2,8 @@
 
 ## O que esta primeira entrega faz
 
-- Conversa com o KoboldCpp pela API OpenAI-compatível em localhost.
+- Conversa com o KoboldCpp pela API OpenAI-compatível em localhost, exibindo a resposta em fluxo conforme os blocos chegam.
+- Comando `/history` para inspecionar as mensagens recentes que também são enviadas ao modelo.
 - Usa um prompt de sistema estável para a identidade e o tom da Iasmin.
 - Mantém as últimas mensagens da conversa para dar continuidade ao diálogo.
 - Armazena conversas e memórias confirmadas pelo usuário em SQLite.
@@ -52,6 +53,7 @@ A memória de longo prazo é explícita: Iasmin não salva automaticamente tudo 
 - /remember projeto: descrição
 - /remember preferencia: descrição
 - /memories
+- /history
 - /edit ID | texto corrigido
 - /forget ID
 
@@ -68,6 +70,7 @@ Ajustes disponíveis: URL local, nome de modelo informado ao endpoint, tempo lim
 ## Limitações conhecidas
 
 - Não há resumo automático de conversas longas.
+- O streaming mostra texto incrementalmente; o tempo até o primeiro bloco ainda depende do processamento do prompt pelo modelo.
 - A memória não faz busca semântica; as notas são inseridas como contexto textual limitado.
 - Não há sincronização em nuvem.
 - A interface KoboldAI Lite e o CLI são duas interfaces separadas, mas podem usar o mesmo KoboldCpp.

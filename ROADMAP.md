@@ -52,6 +52,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar recuperação da memória persistida e uso no contexto do Qwen: respondeu com o único fato salvo e não inventou detalhes do projeto.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
 - [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
+- [x] Streaming incremental no terminal para não esperar a resposta inteira antes de mostrá-la.
 - [ ] Permitir parar o modelo e liberar memória.
 - [ ] Criar configurações sem gravar caminhos pessoais absolutos no Git.
 
@@ -64,6 +65,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Adicionar comandos CLI para listar, corrigir e apagar memórias; salvar memória somente por solicitação explícita.
 - [x] Validar que a memória persiste após reiniciar o CLI e é utilizada numa resposta normal.
 - [ ] Repetir o teste de recuperação do histórico após reforço do prompt; a primeira resposta recuperou o assunto anterior, mas incluiu uma afirmação contraditória sobre não ter acesso ao histórico.
+- [x] Adicionar comando `/history` para inspecionar exatamente as mensagens recentes disponibilizadas ao modelo.
+- [x] Implementar streaming SSE na API do KoboldCpp para exibir respostas progressivamente no terminal.
+- [ ] Testar streaming e comando `/history` no computador do usuário.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.

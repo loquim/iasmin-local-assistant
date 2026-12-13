@@ -10,12 +10,13 @@ HELP_TEXT = """
 Comandos:
   /help                 mostra esta ajuda
   /new                  começa uma conversa nova
-  /memories              lista as memórias salvas
-  /remember texto        salva uma memória confirmada por você
+  /history              mostra as últimas mensagens da conversa atual
+  /memories             lista as memórias salvas
+  /remember texto       salva uma memória confirmada por você
   /remember projeto: ... salva uma memória com categoria
-  /edit ID | texto       corrige uma memória
-  /forget ID             apaga uma memória
-  /exit                  encerra a Iasmin
+  /edit ID | texto      corrige uma memória
+  /forget ID            apaga uma memória
+  /exit                 encerra a Iasmin
 
 Categorias: geral, preferencia, perfil, projeto, decisao
 A Iasmin não salva automaticamente fatos duradouros. Use /remember quando quiser guardar algo.
@@ -33,6 +34,22 @@ def show_memories(assistant: IasminAssistant) -> None:
     print()
 
 
+def show_history(assistant: IasminAssistant) -> None:
+    history = assistant.memory.recent_messages(
+        assistant.conversation_id,
+        limit=assistant.config.history_messages,
+    )
+    if not history:
+        print("Ainda não há mensagens nesta conversa.")
+        return
+
+    print("\nHistórico recente desta conversa (também usado como contexto do modelo):")
+    for item in history:
+        speaker = "Você" if item["role"] == "user" else "Iasmin"
+        print(f"\n{speaker}: {item['content']}")
+    print()
+
+
 def handle_command(command: str, assistant: IasminAssistant) -> bool:
     name, _, argument = command.partition(" ")
     argument = argument.strip()
@@ -46,6 +63,8 @@ def handle_command(command: str, assistant: IasminAssistant) -> bool:
     elif name == "/new":
         conversation_id = assistant.new_conversation()
         print(f"Nova conversa iniciada (#{conversation_id}).")
+    elif name == "/history":
+        show_history(assistant)
     elif name in {"/memories", "/memory"}:
         show_memories(assistant)
     elif name == "/remember":
@@ -112,10 +131,14 @@ def main() -> int:
                     break
                 continue
             try:
-                answer = assistant.respond(user_text)
-                print(f"\nIasmin: {answer}\n")
+                print("\nIasmin: ", end="", flush=True)
+                answer = assistant.respond(
+                    user_text,
+                    on_token=lambda chunk: print(chunk, end="", flush=True),
+                )
+                print("\n")
             except (ProviderError, ValueError) as exc:
-                print(f"\n[Não foi possível responder] {exc}\n")
+                print(f"\n\n[Não foi possível responder] {exc}\n")
     except KeyboardInterrupt:
         print("\nEncerrando. A memória local foi mantida.")
     return 0

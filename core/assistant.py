@@ -1,5 +1,7 @@
 """Orquestra conversa, personalidade, memória e modelo local."""
 
+from collections.abc import Callable
+
 from .config import AppConfig
 from .memory import MemoryStore
 from .personality import build_system_prompt
@@ -23,7 +25,11 @@ class IasminAssistant:
         self.conversation_id = self.memory.create_conversation()
         return self.conversation_id
 
-    def respond(self, user_text: str) -> str:
+    def respond(
+        self,
+        user_text: str,
+        on_token: Callable[[str], None] | None = None,
+    ) -> str:
         user_text = user_text.strip()
         if not user_text:
             raise ValueError("Escreva uma mensagem antes de enviar.")
@@ -44,6 +50,6 @@ class IasminAssistant:
             for item in history
         )
 
-        answer = self.provider.chat(messages)
+        answer = self.provider.chat(messages, on_token=on_token)
         self.memory.add_message(self.conversation_id, "assistant", answer)
         return answer
