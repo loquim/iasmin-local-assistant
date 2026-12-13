@@ -1,6 +1,6 @@
 ## [0.2.35] — Personalidade consistente sem ressalvas artificiais
 
-- Ajustados os prompts micro, rápido, contextual e completo para Iasmin permanecer na personagem durante conversas casuais, afetivas e brincadeiras.
+- Ajustados os cinco modos de prompt (micro, rápido, contextual leve e completo) para Iasmin permanecer na personagem durante conversas casuais, afetivas e brincadeiras.
 - Removidos avisos espontâneos e repetitivos como "sou uma IA", "não tenho sentimentos" e "no mundo fictício" quando não são necessários para responder.
 - Mantida a transparência quando o usuário pergunta diretamente sobre a natureza, identidade ou consciência da assistente; também permanecem os limites contra alegar corpo ou ações físicas reais.
 - A personalidade pode expressar preferências, humor, carinho e reações próprias da personagem sem afirmar consciência ou experiências autobiográficas verificáveis.
