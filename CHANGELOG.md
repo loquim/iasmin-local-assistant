@@ -1,3 +1,12 @@
+## [0.2.20] — Conversa normal no modo mínimo
+
+- Criado um caminho leve para mensagens comuns: prompt de sistema curto (menos de 500 caracteres), Thinking desligado, respostas limitadas a 96 tokens e sem injeção de memórias permanentes.
+- Para manter a continuidade, são enviadas somente as 8 mensagens mais recentes da conversa ativa (até quatro trocas). O histórico completo continua salvo no SQLite; mensagens antigas não são apagadas.
+- Perguntas que pedem análise profunda, tarefas técnicas e exclusão explícita de memória continuam fora desse caminho.
+- Adicionados testes para classificação de mensagens comuns, preservação do diálogo recente, omissão de memórias salvas e manutenção do limite de saída.
+- A suíte automatizada e a latência real deste caminho ainda precisam ser validadas no Windows com o Qwen3.5.
+- Próximo refinamento: observar conversas com mais de quatro trocas e decidir se um resumo compacto de sessão é necessário, evitando uma segunda chamada ao modelo a cada mensagem.
+
 ## [0.2.19] — Cautela factual nas conversas sobre jogos
 
 - O prompt contextual agora proíbe atribuir intenções ao chefe como fato, inventar nomes técnicos e deduzir uma fraqueza a partir da resistência a outro elemento.
