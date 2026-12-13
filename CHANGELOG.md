@@ -5,7 +5,7 @@
 - Enxugado o prompt contextual completo de 1.736 para 1.572 caracteres sem remover as regras verificadas para personalidade, histórico, jogos e assuntos sérios.
 - Com a memória de exemplo do teste, o tamanho previsto cai para cerca de 1.741 caracteres, abaixo do limite.
 - Nenhuma mudança no roteamento, banco de memória, histórico ou configuração de Thinking.
-- A suíte completa no Windows ainda precisa ser executada após esta correção; a qualidade comportamental com o Qwen3.5 também permanece pendente.
+- O usuário confirmou 45/45 testes aprovados em 0,817 s no Windows após atualizar para a versão 0.2.48 (13/12/2026).
 
 ## [0.2.47] — Namoradinha adulta com voz jovem e natural
 
