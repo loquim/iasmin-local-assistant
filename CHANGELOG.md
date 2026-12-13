@@ -48,3 +48,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Download concluído com 5.417 MiB transferidos.
 - SHA-256 local conferido: `03B74727A860A56338E042C4420BB3F04B2FEC5734175F4CB9FA853DAF52B7E8` (correspondente ao hash esperado).
 - Próxima etapa: primeiro carregamento no KoboldCpp usando Vulkan, auto-fit de camadas e contexto conservador.
+
+## [0.1.5] — Primeira geração local
+
+- O usuário abriu a interface KoboldAI Lite no navegador após iniciar o KoboldCpp.
+- O Qwen3.5 9B respondeu ao primeiro prompt em português rapidamente, sem erro aparente.
+- Próximo passo: observar tokens por segundo e confirmar uso da RX 580 durante a geração, além de testar estabilidade.
