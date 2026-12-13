@@ -205,10 +205,9 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
 
         prompt = provider.messages[0]["content"]
-        self.assertIn("Em jogos, trate fraquezas comuns", prompt)
-        self.assertIn("como hipóteses", prompt)
+        self.assertIn("Em jogos, hipóteses não são regras", prompt)
         self.assertIn("considere custo/risco", prompt)
-        self.assertIn("Ideias arriscadas são condicionais", prompt)
+        self.assertIn("não alegue agir no jogo", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 128)
@@ -359,7 +358,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("Fale em português brasileiro coloquial", provider.messages[0]["content"])
+        self.assertIn("Português brasileiro coloquial", provider.messages[0]["content"])
         self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
