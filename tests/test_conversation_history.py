@@ -359,7 +359,8 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("Em pedidos autossuficientes", provider.messages[0]["content"])
+        self.assertIn("priorize o pedido atual", provider.messages[0]["content"])
+        self.assertIn("não retome temas antigos sem ligação", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
             "Por que o céu parece azul durante o dia? Explique de forma simples.",
