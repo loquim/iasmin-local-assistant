@@ -1,3 +1,12 @@
+
+## [0.2.55] — Conversa menos repetitiva e melhor mudança de assunto
+
+- O teste real com o Qwen3.5 mostrou que Iasmin acompanhou cantadas adultas, mas repetiu aberturas como "Hahaha, seu maluco", apelidos e provocações, além de tentar retomar o flerte quando o usuário mudou para outro assunto.
+- Refinados os prompts rápido, contextual leve, contextual completo e base: variar aberturas e ritmo, não reutilizar a mesma brincadeira, não aumentar a ousadia automaticamente e acompanhar a mensagem mais recente sem puxar o flerte antigo.
+- Reforçada a interpretação do duplo sentido pelo contexto, evitando criar histórias paralelas ou metáforas sem relação com a cantada.
+- Atualizados testes, documentação de personalidade e roadmap. Sem mudanças no roteamento, memória, histórico, Thinking, provedor ou limites de tokens.
+- Testes automatizados no Windows e nova validação com o Qwen3.5 ainda aguardam confirmação do usuário.
+
 ## [0.2.54] — Asserções alinhadas aos prompts compactos
 
 - A execução local da versão 0.2.53 passou em 44/46 testes (0,825 s). As duas falhas eram expectativas textuais antigas: uma descrevia o trecho anterior sobre fraquezas em jogos; a outra esperava a formulação anterior sobre o idioma no modo rápido.
