@@ -131,6 +131,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Corrigir duas verificações automatizadas desatualizadas: os testes agora conferem a formulação atual sobre escudos e fraquezas elementais no prompt mínimo.
 - [x] Corrigir as verificações de texto desatualizadas e confirmar no Windows a suíte completa: 44/44 testes aprovados em 0,798 s após a correção final da versão 0.2.24 (13/12/2026).
 - [ ] Validar no Windows se o teto de 64 tokens produz respostas completas e mais rápidas, sem perder o fio da conversa.
+- [ ] Validar com o Qwen3.5 o prompt contextual 0.2.25: não inferir fraquezas de gelo/água, dano físico, vulnerabilidade por distração ou itens anti-escudo sem evidência; sugerir apenas testes observáveis.
+- [ ] Confirmar que saudações e papo leve soam como conversa espontânea, sem frases automáticas de atendimento.
 - [ ] Avaliar se uma conversa que ultrapassa quatro trocas precisa de um resumo de sessão compacto, sem executar uma segunda chamada ao modelo por mensagem.
 
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
