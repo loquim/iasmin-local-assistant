@@ -20,7 +20,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Registrar o hardware conhecido: Ryzen 5 3600XT, 16 GB RAM e Radeon RX 580 com Vulkan.
 - [x] Registrar o modelo-alvo inicial: Qwen3.5 9B Q4_K_M.
 - [x] Criar README, arquitetura, decisões e este roadmap.
-- [x] Confirmar RX 580 2048SP com 4 GB de VRAM; Windows reportou driver 31.0.21925.1001.
+- [x] Registrar RX 580 2048SP com 8 GB de VRAM conforme informação do usuário; Win32_VideoController reportou 4 GB via AdapterRAM, campo uint32 limitado a aproximadamente 4 GB.
+- [ ] Confirmar os 8 GB usando GPU-Z ou AMD Software: Adrenalin.
 - [x] Registrar diagnóstico: 15,95 GB RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C.
 - [ ] Reconfirmar espaço livre e memória disponível antes do download/carregamento do modelo.
 - [x] Confirmar pela documentação do KoboldCpp que Qwen 3.5 é suportado em versões recentes e que a build nocuda com Vulkan é a recomendada para AMD no Windows.
@@ -171,4 +172,4 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 - Qwen3.5 9B GGUF Q4_K_M, arquivo de aproximadamente 6,13 GB.
 - Primeira sessão apenas texto, sem encoder multimodal.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
-- A máquina tem 4 GB de VRAM e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
+- A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
