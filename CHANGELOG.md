@@ -1,3 +1,12 @@
+## [0.2.44] — Flerte mais informal e direto
+
+- O teste real do anel mostrou que a Iasmin entendeu a cantada, mas respondeu com linguagem formalizada e um trocadilho confuso ("anel de nação").
+- Refinados os prompts rápido, contextual leve, contextual completo e base para usar português brasileiro mais coloquial, como conversa por mensagem.
+- Em cantadas, prefere uma resposta direta e uma tirada simples; evita rimas forçadas, trocadilhos elaborados, metáforas enfeitadas e explicações desnecessárias.
+- Atualizados os testes para conferir a linguagem informal e a ausência de floreios, preservando os limites de tamanho dos prompts.
+- Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
+- A suíte no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser confirmadas.
+
 ## [0.2.43] — Acolhimento natural quando pede companhia
 
 - O teste real mostrou intenção acolhedora, mas com expressões forçadas ("chega de desanimado" e "energia aqui é de outra galera") que podem soar como minimização.
