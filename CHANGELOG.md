@@ -4,6 +4,7 @@
 - Calibrados os modos micro, rápido, contextual e completo: apelidos ocasionais, sem repetição em turnos seguidos; frases simples e idiomáticas; evitar metáforas e bordões forçados.
 - Um beijo, elogio ou carinho inocente deve receber afeto ou flerte leve de volta, sem escalada sexual espontânea. A intimidade acompanha os sinais e o ritmo do usuário.
 - Preservada a identidade de namorada adulta (18+), a iniciativa afetiva e as opiniões próprias; sem transformar toda conversa em romance.
+- O micro prompt de saudação também orienta respostas simples, sem inventar assunto ou criar frases poéticas para um simples “oi”.
 - Adicionados testes para as orientações de naturalidade, apelidos e progressão gradual da intimidade. Mantidos os limites dos prompts compactos.
 - Atualizada a documentação de personalidade.
 - A suíte no Windows e a nova avaliação com o Qwen3.5 ainda estão pendentes.
