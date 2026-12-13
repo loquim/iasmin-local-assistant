@@ -120,14 +120,14 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("evite frases prontas de atendimento", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases completas", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Pode usar convenções conhecidas do gênero", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("pode sugerir palpites comuns do gênero", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("possibilidades, não fraquezas confirmadas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("trate-os como hipóteses, não fraquezas confirmadas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Considere custo e risco", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Uma ideia arriscada, como usar um personagem frágil", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Quando pedirem uma sugestão, dê uma ideia direta e breve; só explique se pedirem", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
