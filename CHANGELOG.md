@@ -1,3 +1,11 @@
+## [0.2.31] — Proteção do orçamento em pedidos técnicos
+
+- Corrigido o classificador de respostas curtas: pedidos técnicos com termos como Python, função, código, erro e testes não recebem mais o teto de 128 tokens destinado a falas conversacionais.
+- A correção evita falsos positivos quando uma solicitação técnica contém palavras contextuais genéricas, como “também”.
+- A decisão de Thinking permanece independente: explicações técnicas simples podem continuar rápidas, enquanto depuração e investigação complexas mantêm os gatilhos de raciocínio profundo.
+- Adicionado teste de regressão com o pedido de média de notas que revelou o problema.
+- A suíte automatizada ainda precisa ser executada no Windows do usuário; não considerar esta versão validada até essa confirmação.
+
 ## [0.2.30] — Recuperação da concisão no contexto leve
 
 - Restaurada no prompt contextual leve a orientação para preferir até duas frases completas em conversas comuns, sem transformar isso em um limite rígido para pedidos detalhados.
