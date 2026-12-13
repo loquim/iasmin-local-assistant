@@ -1,3 +1,12 @@
+## [0.2.38] — Prompt contextual compacto com afeto natural
+
+- Corrigida a regressão detectada na suíte: o prompt contextual com uma memória confirmada tinha 1.824 caracteres, acima do limite de 1.800.
+- Enxugada a instrução de personagem sem remover a orientação para aceitar hipóteses afetivas sem ressalvas automáticas.
+- Mantida a transparência quando o usuário pergunta diretamente sobre a natureza da assistente.
+- Atualizadas as asserções para a nova formulação; o teste de limite com memória permanece ativo.
+- Nenhuma mudança em roteamento, histórico, memória, Thinking ou orçamento de tokens.
+- A suíte completa no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser confirmadas.
+
 ## [0.2.37] — Naturalidade em hipóteses afetivas
 
 - O teste real com o Qwen3.5 mostrou uma resposta calorosa e completa, mas ainda introduziu duas ressalvas desnecessárias: "se fosse um encontro real" e "falando na brincadeira".
