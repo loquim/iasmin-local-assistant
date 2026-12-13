@@ -148,6 +148,30 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIsNone(provider.max_tokens)
         self.assertFalse(provider.enable_thinking)
 
+    def test_short_contextual_follow_up_keeps_game_history(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Ele ficou vulnerável depois de perder o escudo.")
+        assistant.provider = provider
+        assistant.memory.add_message(
+            assistant.conversation_id, "user",
+            "O chefe levantou o escudo e começou a carregar um ataque."
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "assistant",
+            "Parece que ele vai atacar assim que terminar de carregar."
+        )
+
+        assistant.respond("Por que ele fez isso?")
+
+        contents = [item["content"] for item in provider.messages]
+        self.assertGreater(len(provider.messages), 2)
+        self.assertIn(
+            "O chefe levantou o escudo e começou a carregar um ataque.",
+            contents,
+        )
+        self.assertIn("Por que ele fez isso?", contents)
+        self.assertFalse(provider.enable_thinking)
+
     def test_technical_request_enables_thinking_and_keeps_context(self):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Vamos analisar o código.")
