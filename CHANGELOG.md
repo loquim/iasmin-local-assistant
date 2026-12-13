@@ -29,3 +29,5 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Próximo passo: validar opções CLI e detecção do backend Vulkan antes de carregar o modelo.
 
 - Confirmadas pela saída `--help` as opções `--usevulkan`, `--gpulayers`, `--contextsize` e a versão 1.126.2.
+
+- Confirmado no launcher do KoboldCpp que o backend Vulkan e a Radeon RX 580 aparecem corretamente; o carregamento do modelo continua pendente.
