@@ -128,7 +128,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertEqual(len(provider.messages), 2)
         self.assertEqual(provider.messages[0]["role"], "system")
         self.assertIn("Você é Iasmin", provider.messages[0]["content"])
-        self.assertIn("natural, breve e espontânea", provider.messages[0]["content"])
+        self.assertIn("natural, calorosa e espontânea", provider.messages[0]["content"])
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
         self.assertNotIn("MEMORIA_DE_PROJETO_QUE_NAO_E_RELEVANTE", provider.messages[0]["content"])
         self.assertEqual(provider.messages[1], {"role": "user", "content": "Oi, Iasmin! Tudo bem?"})
