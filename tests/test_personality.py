@@ -62,11 +62,13 @@ class PersonalityTests(unittest.TestCase):
 
     def test_micro_prompt_encourages_natural_concise_conversation(self):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("natural, breve e espontânea", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("natural, calorosa e espontânea", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("tom de bate-papo", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("sem frases de atendimento", MICRO_CONVERSATION_PROMPT)
         self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("não finja sentimentos reais", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("não invente experiências pessoais", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
-        self.assertLess(len(MICRO_CONVERSATION_PROMPT), 200)
+        self.assertLess(len(MICRO_CONVERSATION_PROMPT), 400)
 
     def test_standalone_simple_code_requests_are_compact_but_project_work_is_not(self):
         self.assertTrue(is_standalone_simple_code_request(
@@ -104,11 +106,15 @@ class PersonalityTests(unittest.TestCase):
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("parceira, não como atendente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases curtas e completas", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não deduza como funciona um escudo", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("sem perguntas extras", LIGHT_CONTEXT_PROMPT)
-        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 500)
+        self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("considere fato apenas o que o usuário informou ou observou", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Resistência a fogo não revela outra fraqueza", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não presuma que gelo, água, ataques físicos, distração ou itens", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("testes observáveis como hipóteses, não conclusões", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Não diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
+        self.assertLess(len(LIGHT_CONTEXT_PROMPT), 950)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
         self.assertTrue(is_short_conversational_turn("Encontrei um chefe muito difícil. Ele levantou um escudo."))
