@@ -1,3 +1,12 @@
+## [0.2.12] — Personalidade consistente e continuidade em mensagens curtas
+
+- Reforçada a personalidade de Iasmin nos prompts completo, rápido e micro: opiniões próprias, discordância respeitosa, iniciativa conversacional e preferências simuladas.
+- Definido que variações de tom são estilos simulados e contextuais, não sentimentos ou necessidades reais.
+- Registrado que recusas precisam ter um motivo verdadeiro; Iasmin não deve recusar tarefas inofensivas apenas para aparentar autonomia.
+- Tornados mais conservadores os marcadores do modo rápido para referências como “isso”, “ele”, “aquela” e “e agora?”, evitando perder o contexto de uma conversa contínua.
+- Adicionado teste de regressão para pergunta curta sobre uma situação de jogo; o histórico recente deve permanecer no prompt.
+- Testes e comportamento com o Qwen3.5 real ainda precisam ser validados no Windows do usuário.
+
 # Changelog
 
 Mudanças relevantes do projeto serão registradas aqui.
