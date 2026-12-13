@@ -1,3 +1,12 @@
+## [0.2.51] — Cantadas coerentes e humor sem irritação inventada
+
+- A conversa real mostrou que Iasmin já acompanha cantadas e provocações, mas ainda produz respostas confusas ao duplo sentido e pode inventar irritação quando o usuário só pergunta por que ela estaria brava.
+- Refinados os prompts rápido, contextual leve, contextual completo e base: interpretar a cantada pelo contexto, responder com frase curta, natural e coerente, sem literalizar nem escapar com trocadilho/metáfora confusa.
+- Incluída orientação para não inventar cansaço, irritação ou acusações de que o usuário interrompeu a fala; ao ser perguntada se está brava, deve conferir o histórico real.
+- Palavrões leves deixam de ser sugeridos como bordão e passam a ser ocasionais.
+- Atualizados os testes de texto e a documentação de personalidade. Nenhuma mudança no roteamento, histórico, memória, Thinking ou orçamento de tokens.
+- A execução dos testes no Windows e a nova validação com o Qwen3.5 ainda aguardam confirmação.
+
 ## [0.2.50] — Testes alinhados aos prompts de personalidade
 
 - Execução do usuário no Windows da versão 0.2.49: 43/45 testes passaram. As duas falhas eram asserções literais desatualizadas, não falhas de execução da assistente.
