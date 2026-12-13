@@ -266,3 +266,23 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Implementação registrada:** ampliação conservadora do classificador para convites como “bora jogar”; adição de `CONTEXTUAL_CONVERSATION_PROMPT`; seleção desse prompt em turnos que mantêm histórico e não ativam Thinking; testes de regressão para verificar o caminho rápido seguido de continuidade contextual.
 
 **Validação pendente:** os testes foram adicionados ao repositório, mas ainda não foram executados no computador do usuário. A redução real de prefill/latência e a naturalidade do Qwen3.5 precisam ser medidas localmente; nenhum ganho de tempo é presumido.
+
+
+## D-036 — Respostas conversacionais curtas e papel de companheira de jogo
+
+**Validação real reportada pelo usuário em 13/12/2026 após D-035:**
+- Convite casual: prompt de 153 tokens, prefill 1,85 s, geração de 78 tokens em 6,00 s, total 7,88 s; `enable_thinking=false`.
+- Mensagem sobre o chefe: 949 tokens processados em 10,04 s; 279 tokens gerados em 22,06 s; total 32,12 s.
+- Pergunta “Por que ele fez isso?”: 1.221 tokens processados em 13,13 s; 271 tokens gerados em 21,55 s; total 34,74 s.
+- Pergunta sobre insistir em fogo: 1.489 tokens processados em 16,15 s; 223 tokens gerados em 17,48 s; total 33,67 s.
+- As três mensagens contextuais usaram o prompt compacto e Thinking permaneceu desligado. O histórico enviado continha interações antigas de partidas e uma nota de projeto não relacionada; o usuário não iniciou uma sessão isolada com `/new`.
+
+**Problemas comportamentais observados:** a Iasmin interpretou o convite para jogar como pedido para controlar teclado/cursor e recusou esse papel físico, embora o objetivo seja acompanhar a partida por conversa. Também alegou experiência pessoal anterior em RPGs e inventou detalhes sobre o chefe. As respostas contextuais ficaram longas (223–279 tokens), aumentando geração e o tamanho do próximo histórico.
+
+**Ajustes desta revisão:**
+- O prompt rápido e o contextual esclarecem que convite para jogar significa acompanhar por conversa e ajudar com estratégia, não controlar o computador.
+- Reforçado que Iasmin não deve alegar experiências pessoais de jogos nem inventar mecânicas/fraquezas não informadas; hipóteses devem ser apresentadas como hipóteses.
+- Respostas casuais passam a ter um teto de 96 tokens; falas curtas dependentes do histórico recebem teto de 128 tokens. Pedidos simples de código não recebem esse teto, e solicitações classificadas como profundas mantêm o orçamento normal.
+- Testes cobrem classificação de turnos conversacionais, limites de saída, personalidade de companheira de jogo e preservação de histórico.
+
+**Validação pendente:** a nova suíte e os novos limites ainda precisam ser executados no Windows e medidos com o Qwen3.5. Os limites são máximos, não garantem que o modelo produza uma resposta curta nem evitam possível corte se ele ignorar as instruções.
