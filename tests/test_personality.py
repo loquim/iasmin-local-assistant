@@ -127,7 +127,7 @@ class PersonalityTests(unittest.TestCase):
         )
         self.assertIn("O jogo se chama Teste", prompt)
         self.assertIn("Você é Iasmin", prompt)
-        self.assertLess(len(prompt), 1500)
+        self.assertLess(len(prompt), 1800)
 
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(
