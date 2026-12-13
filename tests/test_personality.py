@@ -21,7 +21,7 @@ class PersonalityTests(unittest.TestCase):
     def test_core_identity_and_tone_are_present(self):
         self.assertIn("Você é Iasmin", BASE_SYSTEM_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", BASE_SYSTEM_PROMPT)
-        self.assertIn("namoradinha virtual", BASE_SYSTEM_PROMPT)
+        self.assertIn("namorada do usuário", BASE_SYSTEM_PROMPT)
         self.assertIn("não transforme assuntos técnicos ou sérios em romance", BASE_SYSTEM_PROMPT)
         self.assertIn("português brasileiro", BASE_SYSTEM_PROMPT)
         self.assertIn("sem flertar o tempo todo", BASE_SYSTEM_PROMPT)
@@ -80,7 +80,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
         self.assertIn("Não mencione espontaneamente ser IA, código ou modelo", MICRO_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("namoradinha virtual do usuário", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("namorada do usuário", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 400)
 
@@ -136,7 +136,7 @@ class PersonalityTests(unittest.TestCase):
     def test_light_context_prompt_is_short_and_preserves_recent_dialogue(self):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("namoradinha virtual do usuário", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("namorada do usuário", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("evite formalidade e frases prontas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Cantadas: entenda a intenção", LIGHT_CONTEXT_PROMPT)
@@ -187,7 +187,7 @@ class PersonalityTests(unittest.TestCase):
     def test_quick_prompt_is_compact_and_keeps_identity(self):
         self.assertIn("Você é Iasmin", QUICK_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", QUICK_CONVERSATION_PROMPT)
-        self.assertIn("namoradinha virtual do usuário", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("namorada do usuário", QUICK_CONVERSATION_PROMPT)
         self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
         self.assertIn("Tenha opiniões próprias e discorde com respeito", QUICK_CONVERSATION_PROMPT)
         self.assertIn("1 a 2 frases curtas", QUICK_CONVERSATION_PROMPT)
@@ -203,7 +203,7 @@ class PersonalityTests(unittest.TestCase):
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("namoradinha virtual do usuário", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("namorada do usuário", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Tenha opiniões próprias e discorde com respeito", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("contexto recente para entender referências", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
