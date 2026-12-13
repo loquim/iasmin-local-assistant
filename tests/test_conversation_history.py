@@ -206,7 +206,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         prompt = provider.messages[0]["content"]
         self.assertIn("Pode usar convenções conhecidas do gênero", prompt)
-        self.assertIn("água/gelo contra fogo", prompt)
+        self.assertIn("água ou gelo contra fogo", prompt)
         self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", prompt)
         self.assertIn("ideias arriscadas, como usar um personagem frágil", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
