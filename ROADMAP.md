@@ -148,7 +148,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Reexecutar no Windows a suíte após alinhar quatro asserções textuais do prompt rápido à redação compacta da versão 0.2.35 (versão 0.2.36).
 - [x] Validar no Qwen3.5 os prompts 0.2.37–0.2.39: no teste da folha de papel, o modelo entrou na brincadeira com trocadilho, respondeu em primeira pessoa e não apresentou ressalvas artificiais nem explicações de limites físicos (13/12/2026).
 - [ ] Validar no Qwen3.5 os prompts 0.2.41/0.2.44/0.2.45/0.2.46: reconhecer a intenção social e o duplo sentido das cantadas, sem tratá-las literalmente; responder com português brasileiro coloquial, de forma direta, podendo corresponder ou provocar de leve.
-- [ ] Reexecutar no Windows a suíte após compactar o prompt de duplo sentido na versão 0.2.46; a execução anterior da 0.2.45 passou em 42/45, com três falhas pelo mesmo limite de 1.200 caracteres.
+- [ ] Reexecutar no Windows a suíte após alinhar três asserções antigas do teste de contexto de jogos à redação compacta da versão 0.2.46; execução anterior reportada em 44/45.
 - [ ] Validar no Qwen3.5 os prompts 0.2.42: variar o tom conforme a conversa, podendo retrucar com ironia ou irritação leve sem flertar por padrão.
 - [ ] Validar no Qwen3.5 o acolhimento contextual 0.2.43: reconhecer desânimo sem minimizar, oferecer companhia e permitir desabafo ou distração sem frases forçadas.
 - [x] Registrar a direção de personalidade desejada: companheira com jeito natural, que gosta da companhia do usuário, demonstra carinho sem repetir declarações e mantém humor, opiniões e variações de humor próprios.
