@@ -78,7 +78,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
         self.assertIn("calorosa e espontânea", MICRO_CONVERSATION_PROMPT)
         self.assertIn("tom de bate-papo", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("sem frases de atendimento", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("Sem frases de atendimento", MICRO_CONVERSATION_PROMPT)
         self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
         self.assertIn("Não mencione ser IA espontaneamente", MICRO_CONVERSATION_PROMPT)
         self.assertIn("mulher adulta jovem (18+)", MICRO_CONVERSATION_PROMPT)
