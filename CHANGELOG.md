@@ -1,3 +1,10 @@
+## [0.2.17] — Correção dos testes de contexto e escopo de memória
+
+- Pedidos explícitos para não usar memórias permanentes deixam de receber o limite de saída reservado a conversas curtas, pois podem exigir recuperação textual mais completa.
+- O provedor simulado do teste de escopo de memória agora aceita o argumento opcional `max_tokens`, compatível com a interface real, e verifica que esse pedido não recebe um teto conversacional.
+- Ajustados limites dos testes para incluir o prompt contextual compacto acompanhado de memórias confirmadas.
+- Suíte completa ainda aguarda nova execução no Windows do usuário.
+
 ## [0.2.16] — Conversa de jogo mais natural e enxuta
 
 - Logs reais confirmaram que o convite casual caiu para 153 tokens de prompt e 7,88 s totais, mas as respostas seguintes ainda geraram 223–279 tokens e levaram aproximadamente 32–35 s.
