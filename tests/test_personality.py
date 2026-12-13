@@ -7,6 +7,8 @@ from core.personality import (
     is_lightweight_casual_message,
     requests_deep_reasoning,
     QUICK_CONVERSATION_PROMPT,
+    MICRO_CONVERSATION_PROMPT,
+    is_micro_casual_message,
 )
 
 
@@ -30,6 +32,18 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_casual_message("Me conte uma curiosidade interessante."))
         self.assertFalse(is_lightweight_casual_message("Oi, vamos continuar o projeto do jogo?"))
         self.assertFalse(is_lightweight_casual_message("Qual foi a ferramenta que mencionei antes?"))
+
+    def test_micro_casual_messages_are_a_conservative_subset(self):
+        self.assertTrue(is_micro_casual_message("Oi, Iasmin! Como você está?"))
+        self.assertTrue(is_micro_casual_message("Obrigado!"))
+        self.assertTrue(is_micro_casual_message("Como foi seu dia?"))
+        self.assertFalse(is_micro_casual_message("Me conte uma curiosidade interessante."))
+        self.assertFalse(is_micro_casual_message("Vamos continuar o projeto?"))
+
+    def test_micro_prompt_is_extremely_compact(self):
+        self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("seis palavras", MICRO_CONVERSATION_PROMPT)
+        self.assertLess(len(MICRO_CONVERSATION_PROMPT), 120)
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
         self.assertTrue(requests_deep_reasoning("Ajude a programar uma função em Python."))
