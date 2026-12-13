@@ -208,7 +208,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Pode usar convenções conhecidas do gênero", prompt)
         self.assertIn("água/gelo contra fogo", prompt)
         self.assertIn("identifique-as como palpites e nunca como fraquezas confirmadas", prompt)
-        self.assertIn("não recomende sacrificar personagens", prompt)
+        self.assertIn("ideias arriscadas, como usar um personagem frágil", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
