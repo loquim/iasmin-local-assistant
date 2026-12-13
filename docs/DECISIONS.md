@@ -198,4 +198,6 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 
 **Caminho de código simples:** pedidos independentes e curtos para criar funções podem usar o prompt compacto sem Thinking nem histórico antigo. A regra exige um início explícito de criação de função e rejeita sinais de projeto, sistema, arquivos, bugs, arquitetura ou integração. Pedidos associados a um projeto continuam recebendo histórico e memória relevantes.
 
-**Validação pendente:** a suíte atualizada e os tempos reais ainda precisam ser confirmados no computador do usuário. A primeira execução da suíte 0.2.12-dev encontrou uma expectativa incorreta em um teste: ele exigia mais de duas mensagens mesmo num banco de teste sem histórico prévio. O teste foi reescrito para verificar o caminho compacto e não exigir mensagens que não existem.
+**Validação automatizada:** em 13/12/2026, o usuário executou a suíte atualizada no Windows e confirmou 35/35 testes aprovados em 0,757 s. Os testes verificam o roteamento para prompt compacto de funções simples independentes, perguntas gerais curtas e saudações. A expectativa incorreta que exigia histórico inexistente foi corrigida.
+
+**Validação pendente:** repetir esses pedidos com o Qwen3.5 real para medir o tempo de prefill e geração, além de confirmar a qualidade da resposta de código.
