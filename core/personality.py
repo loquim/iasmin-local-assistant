@@ -63,6 +63,29 @@ def is_lightweight_casual_message(text: str) -> bool:
     return normalized.startswith(standalone_question_starts)
 
 
+def is_standalone_simple_code_request(text: str) -> bool:
+    """Reconhece pedidos curtos para criar código independente, sem contexto de projeto."""
+    normalized = _normalize_intent(text)
+    if len(normalized) > 260:
+        return False
+
+    prefixes = (
+        "crie uma funcao", "escreva uma funcao", "faca uma funcao",
+        "implemente uma funcao", "ajude a programar uma funcao",
+    )
+    if not normalized.startswith(prefixes):
+        return False
+
+    contextual_markers = (
+        "projeto", "meu ", "minha ", "nosso ", "nossa ", "jogo",
+        "arquivo", "sistema", "bug", "bugs", "depurar", "debug",
+        "refatorar", "arquitetura", "integrar", "integracao",
+        "historico", "conversa anterior", "continuar", "retomar",
+        "classe", "banco de dados", "api",
+    )
+    return not any(marker in normalized for marker in contextual_markers)
+
+
 MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Fale naturalmente em português brasileiro. Em assuntos simples, seja breve e espontânea; não explique demais nem finja experiências humanas.
 """
 
