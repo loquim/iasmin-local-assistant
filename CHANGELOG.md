@@ -12,3 +12,11 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Registrado hardware de referência: Ryzen 5 3600XT, 16 GB RAM e Radeon RX 580 Vulkan.
 - Planejadas memória persistente, ferramentas locais, desenvolvimento de jogos, integração com ComfyUI e companheira de jogo.
 - Adicionadas regras iniciais para proteger dados e ações do usuário.
+
+
+## [0.1.1] — Preparação local
+
+- Clonado o repositório em `%USERPROFILE%\\AI\\Iasmin`.
+- Criadas as pastas locais para núcleo, interface, voz, ferramentas, integrações, runtime, modelos, dados, configurações, cache, backups, inicializadores e workspaces.
+- Confirmada RX 580 2048SP com 8 GB de VRAM conforme informação do usuário; a consulta WMI inicial foi identificada como limitada pelo campo `AdapterRAM` de 32 bits.
+- Preparada a próxima etapa: baixar KoboldCpp nocuda/Vulkan para Windows na pasta local da Iasmin.
