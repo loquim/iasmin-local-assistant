@@ -97,6 +97,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_contextual_turn("Por que ele fez isso?"))
         self.assertTrue(is_lightweight_contextual_turn("Acho que vou tentar outra estratégia."))
         self.assertTrue(is_lightweight_contextual_turn("Hoje foi um dia complicado, acredita?"))
+        self.assertTrue(is_lightweight_contextual_turn(
+            "Iasmin, hoje estou meio desanimado. Queria ficar um pouquinho perto de você e conversar."
+        ))
         self.assertTrue(is_lightweight_contextual_turn("Iasmin, se eu fosse uma folha de papel, você me daria uns amassos?"))
         self.assertFalse(is_lightweight_contextual_turn("Sobre o que estamos trabalhando?"))
         self.assertFalse(is_lightweight_contextual_turn(
@@ -135,6 +138,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn('mandar um "vai se lascar" de brincadeira se contrariada', LIGHT_CONTEXT_PROMPT)
         self.assertIn("Não fuja para explicações, elogios genéricos", LIGHT_CONTEXT_PROMPT)
         self.assertIn("uma tirada curta basta", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Se alguém estiver desanimado e pedir companhia", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("acolha sem minimizar nem mandar animar", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("entre desabafar ou se distrair", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em jogos, trate convenções do gênero", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água/gelo contra fogo", LIGHT_CONTEXT_PROMPT)
