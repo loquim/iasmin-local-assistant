@@ -20,7 +20,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Registrar o hardware conhecido: Ryzen 5 3600XT, 16 GB RAM e Radeon RX 580 com Vulkan.
 - [x] Registrar o modelo-alvo inicial: Qwen3.5 9B Q4_K_M.
 - [x] Criar README, arquitetura, decisões e este roadmap.
-- [ ] Confirmar VRAM exata da RX 580, driver AMD e espaço livre em disco.
+- [x] Confirmar RX 580 2048SP com 4 GB de VRAM; Windows reportou driver 31.0.21925.1001.
+- [x] Registrar diagnóstico: 15,95 GB RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C.
+- [ ] Reconfirmar espaço livre e memória disponível antes do download/carregamento do modelo.
 - [ ] Verificar a compatibilidade atual do modelo 9B GGUF com o runtime escolhido.
 - [ ] Medir consumo de RAM/VRAM, velocidade de geração e estabilidade com contexto pequeno.
 - [ ] Manter o ComfyUI Vulkan independente; não substituir nem alterar seu ambiente Python.
