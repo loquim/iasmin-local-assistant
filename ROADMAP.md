@@ -131,7 +131,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Corrigir duas verificações automatizadas desatualizadas: os testes agora conferem a formulação atual sobre escudos e fraquezas elementais no prompt mínimo.
 - [x] Corrigir as verificações de texto desatualizadas e confirmar no Windows a suíte completa: 44/44 testes aprovados em 0,798 s após a correção final da versão 0.2.24 (13/12/2026).
 - [ ] Validar no Windows se o teto de 80 tokens produz respostas completas e ágeis, sem perder o fio da conversa.
-- [ ] Validar com o Qwen3.5 a calibração 0.2.27: permitir palpites baseados em convenções comuns de jogos (ex.: água/gelo contra fogo), identificados como hipóteses; considerar custo/risco e evitar transformar suposições em mecânicas confirmadas.
+- [ ] Validar com o Qwen3.5 a calibração 0.2.28: permitir palpites baseados em convenções comuns de jogos (ex.: água/gelo contra fogo), identificados como hipóteses; considerar custo/risco e evitar transformar suposições em mecânicas confirmadas.
+- [ ] Validar no Qwen3.5 a preferência por sugestões diretas: dar uma ideia objetiva e só explicar quando o usuário pedir.
+- [x] Corrigir as duas expectativas de teste da versão 0.2.27: o teste esperava “água/gelo” em vez de “água ou gelo”; o teste do prompt compacto exigia menos de 1.800 caracteres, e o prompt foi enxugado para caber com a memória. Na execução do usuário, 43/45 testes passaram; nova execução da 0.2.28 aguarda confirmação.
 - [ ] Confirmar que saudações e papo leve soam como conversa espontânea, sem frases automáticas de atendimento.
 - [ ] Confirmar com perguntas reais que saúde, segurança, direito, finanças e perguntas explicitamente sérias usam o contexto mais cuidadoso, sem Thinking automático.
 - [x] Corrigir a asserção textual do teste de saudação: a execução da versão 0.2.25 passou em 43/44 testes; a falha restante esperava a formulação antiga “natural, breve e espontânea”, enquanto o micro prompt atual usa “natural, calorosa e espontânea”. Correção publicada na 0.2.26.
