@@ -286,3 +286,14 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 - Testes cobrem classificação de turnos conversacionais, limites de saída, personalidade de companheira de jogo e preservação de histórico.
 
 **Validação pendente:** a nova suíte e os novos limites ainda precisam ser executados no Windows e medidos com o Qwen3.5. Os limites são máximos, não garantem que o modelo produza uma resposta curta nem evitam possível corte se ele ignorar as instruções.
+
+
+## D-037 — Limites de saída não podem interferir em pedidos de escopo de memória
+
+**Falha observada pelo usuário em 13/12/2026:** na primeira execução da versão 0.2.16, 37/40 testes passaram. O pedido “Sem usar minhas memórias permanentes, o que eu perguntei antes?” foi classificado como continuação contextual curta por conter referências ao histórico, recebeu indevidamente `max_tokens=128` e o provedor simulado do teste não aceitava esse argumento.
+
+**Correção:** pedidos explícitos de exclusão de memória não recebem o teto de tokens conversacional. A recuperação de histórico pode precisar de uma resposta completa. O provedor simulado foi atualizado para espelhar a assinatura real do adaptador (incluindo `max_tokens`) e o teste confirma que a exclusão não ativa esse limite.
+
+**Expectativas de tamanho:** os testes de prompt contextual agora permitem até 1.800 caracteres quando uma memória confirmada precisa ser anexada; o limite verifica compactação sem impor um valor que não corresponda ao prompt mais seção de memória.
+
+**Validação pendente:** a correção foi publicada e precisa ser executada novamente pelo usuário; nenhum resultado de teste é presumido.
