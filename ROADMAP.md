@@ -36,8 +36,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Baixar KoboldCpp 1.126.2 (koboldcpp-nocuda.exe) para runtime/koboldcpp e validar SHA-256 contra o asset oficial.
 - [x] Executar --help e confirmar as opções --usevulkan, --gpulayers e --contextsize.
 - [x] Abrir o launcher sem modelo, selecionar Vulkan e confirmar que a RX 580 foi detectada.
-- [ ] Encerrar o launcher sem carregar modelo.
-- [ ] Baixar vultr/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf em models/llm e configurar como primeira opção.
+- [x] Encerrar o launcher sem carregar modelo.
+- [ ] Baixar unsloth/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf (5,68 GB; SHA-256 publicado: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8) em models/llm e configurar como primeira opção.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
@@ -173,7 +173,8 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 ### Runtime/modelo selecionados para a primeira prova
 
 - KoboldCpp 1.126.2, build Windows nocuda, backend Vulkan.
-- Qwen3.5 9B GGUF Q4_K_M, arquivo de aproximadamente 6,17 GB (6,17 GB decimal conforme o arquivo publicado).
+- Qwen3.5 9B GGUF Q4_K_M da Unsloth, arquivo de 5,68 GB; SHA-256 publicado: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8.
+- O mantenedor do KoboldCpp confirmou que Qwen 3.5 é suportado nas versões atuais; a confirmação final para esta build e esta GPU será o teste local de carregamento e geração.
 - Primeira sessão apenas texto, sem encoder multimodal.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
 - A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
