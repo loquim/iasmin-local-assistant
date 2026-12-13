@@ -118,10 +118,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar que mensagens com histórico usam o prompt contextual compacto e mantêm referências curtas como “Por que ele fez isso?”.
 - [ ] Reduzir respostas de bate-papo e acompanhamento de jogos para 1–2 frases curtas, evitando que respostas longas aumentem o histórico e a latência.
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
-- [ ] Repetir a sequência usando `/new` para isolar o teste; a execução atual reaproveitou histórico antigo da sessão e incluiu uma memória de projeto sem relação com a partida.
-- [ ] Medir novamente prefill e latência das mensagens seguintes após os limites de saída; os logs atuais mostram 949–1.489 tokens de prompt e 223–279 tokens gerados, com 32,12–34,74 s totais.
+- [ ] Repetir a sequência usando `/new` para isolar o teste. Na execução de 13/12/2026, o CLI retomou automaticamente a conversa anterior; o histórico continha afirmações antigas sobre resistência a fogo, contaminando a avaliação do novo chefe. O CLI agora avisa que o histórico é retomado e lembra o comando `/new`.
+- [x] Medir com o Qwen3.5 real após os limites de saída (13/12/2026): convite processou 196 tokens em 2,36 s, gerou 35 tokens em 2,72 s e totalizou 5,10 s; turnos contextuais processaram 1.600–1.640 tokens em 17,35–18,68 s e geraram 117–128 tokens em 9,36–10,12 s, totalizando 27,16–28,09 s. Esses turnos ainda incluíram histórico antigo e não são uma medição limpa.
 - [x] Corrigir as expectativas de tamanho dos prompts compactos com memória e impedir que pedidos explícitos de exclusão de memória recebam o limite de tokens de bate-papo.
-- [ ] Reexecutar a suíte completa após a correção; o resultado anterior foi 37 aprovados, 2 falhas e 1 erro em 40 testes.
+- [x] Reexecutar a suíte completa após a correção; o usuário confirmou 40/40 testes aprovados em 0,770 s no Windows (13/12/2026).
 - [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
 - [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
