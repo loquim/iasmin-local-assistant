@@ -82,3 +82,12 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Exceções:** drivers AMD/Vulkan e dependências do Windows permanecem no sistema. O ComfyUI Vulkan existente não será movido nem duplicado; a integração será feita pela API local.
 
 **Motivo:** reduzir a desorganização, facilitar backups, reinstalação, migração para outro disco e manutenção.
+
+
+## D-016 — Diagnóstico de hardware confirmado
+
+**Data:** 12/12/2026.
+
+**Resultado:** Windows identificou AMD Radeon RX 580 2048SP com 4 GB de VRAM e driver 31.0.21925.1001. O sistema reportou 15,95 GB de RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C. A pasta existente do ComfyUI Vulkan foi encontrada em `%USERPROFILE%\AI\ComfyUI-Vulkan`.
+
+**Implicações:** usar o modelo 9B em quantização GGUF Q4_K_M com offload parcial entre Vulkan e CPU. Começar com contexto reduzido e fechar o ComfyUI durante os primeiros testes de carga para reduzir pressão de memória. Confirmar o espaço livre novamente antes do download.
