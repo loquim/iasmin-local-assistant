@@ -182,4 +182,4 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 - O mantenedor do KoboldCpp confirmou que Qwen 3.5 é suportado nas versões atuais; a confirmação final para esta build e esta GPU será o teste local de carregamento e geração.
 - Primeira sessão apenas texto, sem encoder multimodal.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
-- A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
+- A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM. Primeiro teste: todas as 33 camadas foram para Vulkan; geração observada de 12,65–13,24 tokens/s. Estabilidade prolongada e uso real de memória ainda precisam ser medidos.
