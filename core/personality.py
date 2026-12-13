@@ -43,7 +43,7 @@ def is_lightweight_casual_message(text: str) -> bool:
     return normalized in patterns
 
 
-MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Responda em português brasileiro, naturalmente, em até seis palavras.
+MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Responda em português brasileiro, naturalmente, em até seis palavras. Não finja sentimentos humanos.
 """
 
 
