@@ -193,4 +193,4 @@ O checkout Git pode ocupar essa própria pasta-raiz. Dados pessoais, modelos, am
 - O responsável do KoboldCpp confirmou que Qwen 3.5 é suportado em versões recentes; uma issue antiga de falha foi encerrada após orientar a atualização para uma versão atual. Isso não substitui o teste local com o arquivo escolhido.
 - Modelo-alvo: `vultr/Qwen3.5-9B-GGUF`, arquivo `Qwen3.5-9B-Q4_K_M.gguf`, cerca de 6,13 GB, licença indicada Apache-2.0.
 - O encoder visual `mmproj` não será baixado na primeira etapa; começaremos somente com conversa por texto.
-- A RX 580 tem 4 GB de VRAM; usar offload parcial e contexto inicial pequeno. A quantidade de camadas será medida, não presumida.
+- O usuário informa que a RX 580 2048SP tem 8 GB de VRAM. A leitura WMI anterior indicou 4 GB via AdapterRAM (uint32), que não representa capacidades acima de aproximadamente 4 GB; confirmar com GPU-Z ou AMD Software. Mesmo com 8 GB, iniciar com offload parcial e contexto pequeno, medindo buffers e memória de trabalho. A quantidade de camadas será medida, não presumida.
