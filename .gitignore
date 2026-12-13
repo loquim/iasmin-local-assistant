@@ -54,3 +54,8 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Local runtime binaries and downloaded tools
+runtime/
+cache/
+backups/
