@@ -120,6 +120,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
 - [ ] Repetir a sequência usando `/new` para isolar o teste; a execução atual reaproveitou histórico antigo da sessão e incluiu uma memória de projeto sem relação com a partida.
 - [ ] Medir novamente prefill e latência das mensagens seguintes após os limites de saída; os logs atuais mostram 949–1.489 tokens de prompt e 223–279 tokens gerados, com 32,12–34,74 s totais.
+- [x] Corrigir as expectativas de tamanho dos prompts compactos com memória e impedir que pedidos explícitos de exclusão de memória recebam o limite de tokens de bate-papo.
+- [ ] Reexecutar a suíte completa após a correção; o resultado anterior foi 37 aprovados, 2 falhas e 1 erro em 40 testes.
 - [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
 - [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
