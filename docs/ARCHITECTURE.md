@@ -32,7 +32,7 @@ core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o 
 
 O envio de histórico completo foi testado e revertido após o usuário observar latência muito maior e piora na saída. O histórico permanece integralmente salvo no SQLite, mas somente a janela recente configurada é enviada ao modelo em cada turno. Antes do envio, respostas antigas do assistente passam pelo filtro de `<think>`; mensagens que contenham apenas raciocínio interno incompleto são omitidas do contexto, sem apagar os registros originais do banco.
 
-Cumprimentos e frases casuais curtas reconhecidas por uma lista conservadora usam um prompt compacto e somente a mensagem atual, omitindo histórico e memórias apenas naquele turno. Pedidos de trabalho técnico reconhecidos por termos explícitos podem ativar thinking via `chat_template_kwargs.enable_thinking` na requisição OpenAI compatível; o padrão é falso. O conteúdo continua sendo persistido normalmente. Ainda não há resumo automático de sessões longas.
+Saudações, agradecimentos e interações sociais muito curtas reconhecidas por uma lista conservadora usam um micro prompt e somente a mensagem atual, sem histórico ou memórias naquele turno; a resposta é instruída a ter até seis palavras e a requisição limita a saída a 24 tokens. Outros pedidos casuais curtos (por exemplo, uma curiosidade ou piada) mantêm o prompt compacto normal, sem esse limite rígido. Todas as mensagens continuam sendo persistidas normalmente. Pedidos de trabalho técnico reconhecidos por termos explícitos podem ativar thinking via `chat_template_kwargs.enable_thinking` na requisição OpenAI compatível; o padrão é falso. Ainda não há resumo automático de sessões longas.
 
 ## 3. Adaptador de modelo
 
