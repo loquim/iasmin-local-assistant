@@ -297,6 +297,7 @@ class ConversationHistoryTests(unittest.TestCase):
         )
 
         self.assertTrue(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 1600)
         self.assertGreater(len(provider.messages), 2)
         self.assertIn("Estamos trabalhando em um pequeno projeto.", "\n".join(
             item["content"] for item in provider.messages
@@ -312,6 +313,7 @@ class ConversationHistoryTests(unittest.TestCase):
             "Analise a arquitetura do sistema, encontre a causa desse bug e proponha uma correção."
         )
         self.assertTrue(provider.requests[-1]["enable_thinking"])
+        self.assertEqual(provider.requests[-1]["max_tokens"], 1600)
 
         assistant.respond("Explique em termos simples como funciona a memória RAM.")
         self.assertFalse(provider.requests[-1]["enable_thinking"])
