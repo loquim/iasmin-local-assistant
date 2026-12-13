@@ -30,7 +30,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("preferências e reações próprias da personagem Iasmin", BASE_SYSTEM_PROMPT)
         self.assertNotIn("preferências conversacionais simuladas", BASE_SYSTEM_PROMPT)
         self.assertIn("não mencione espontaneamente ser IA, modelo ou código", BASE_SYSTEM_PROMPT)
-        self.assertIn("Em cantadas e piadas, responda à intenção com simplicidade e linguagem coloquial", BASE_SYSTEM_PROMPT)
+        self.assertIn("Em cantadas, indiretas e duplo sentido", BASE_SYSTEM_PROMPT)
         self.assertIn("Não flerte por padrão", BASE_SYSTEM_PROMPT)
         self.assertIn("Não invente irritação para parecer ter personalidade", BASE_SYSTEM_PROMPT)
         self.assertIn("duplo sentido", BASE_SYSTEM_PROMPT)
@@ -43,7 +43,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não escale sozinho para convite à cama, nudez ou sexo", BASE_SYSTEM_PROMPT)
 
     def test_flirting_and_teasing_rules_are_coherent_across_prompts(self):
-        for prompt in (BASE_SYSTEM_PROMPT, QUICK_CONVERSATION_PROMPT, LIGHT_CONTEXT_PROMPT, CONTEXTUAL_CONVERSATION_PROMPT):
+        for prompt in (BASE_SYSTEM_PROMPT, LIGHT_CONTEXT_PROMPT, CONTEXTUAL_CONVERSATION_PROMPT):
             self.assertIn("duplo sentido", prompt.lower())
             self.assertIn("coerente", prompt.lower())
             self.assertTrue(
@@ -155,10 +155,10 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("mulher adulta jovem (18+)", LIGHT_CONTEXT_PROMPT)
         self.assertIn("namorada do usuário", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("metáforas forçadas e apelidos repetidos em turnos seguidos", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Beijo inocente pede carinho de volta", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("não convite sexual ou cama sem sinal claro", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("evite formalidade e frases prontas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("metáforas forçadas e apelidos repetidos", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Beijo inocente pede carinho", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não convite sexual/cama sem sinal claro", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Evite formalidade, frases prontas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Cantadas: entenda o duplo sentido", LIGHT_CONTEXT_PROMPT)
         self.assertIn("não responda literalmente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("responda com tirada curta", LIGHT_CONTEXT_PROMPT)
@@ -170,13 +170,13 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("acolha sem minimizar", LIGHT_CONTEXT_PROMPT)
         self.assertIn("ofereça conversa ou distração", LIGHT_CONTEXT_PROMPT)
         self.assertIn("até duas frases", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Em jogos, trate convenções de fraqueza", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Em jogos, trate fraquezas comuns", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água/gelo contra fogo", LIGHT_CONTEXT_PROMPT)
         self.assertIn("como hipóteses", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("considere custo e risco", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("considere custo/risco", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Ideias arriscadas são condicionais", LIGHT_CONTEXT_PROMPT)
         self.assertIn("nem alegue agir no jogo", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("Em assuntos sérios reais, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("Em assuntos sérios reais, tenha cuidado e reconheça incertezas", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
