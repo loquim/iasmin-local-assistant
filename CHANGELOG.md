@@ -5,7 +5,8 @@
 - Enxugado o prompt contextual completo para manter o limite de tamanho com memória confirmada.
 - Atualizados os testes que ainda esperavam trechos substituídos nos prompts; novos testes verificam a variação de tom e a possibilidade de retrucar.
 - Execução do usuário: 44/45 testes passaram; a única falha era uma asserção que esperava "sugestões devem ser diretas", enquanto o prompt compacto usa "sugestões diretas".
-- Corrigida a asserção textual; a suíte completa e o teste qualitativo com o Qwen3.5 ainda precisam ser confirmados.
+- Corrigida a última asserção textual; o usuário confirmou 45/45 testes aprovados em 1,511 s no Windows (13/12/2026).
+- A validação qualitativa com o Qwen3.5 da variação de humor e do flerte sem padrão fixo ainda está pendente.
 
 ## [0.2.41] — Conversa social mais espontânea
 
