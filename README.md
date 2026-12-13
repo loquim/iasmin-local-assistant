@@ -38,10 +38,10 @@ Iasmin é uma personagem/assistente de IA simulada. O projeto não pressupõe co
 - Windows 11.
 - AMD Ryzen 5 3600XT.
 - 16 GB de RAM.
-- AMD Radeon RX 580, usando Vulkan.
-- A quantidade exata de VRAM e os detalhes do driver devem ser confirmados durante a instalação.
+- AMD Radeon RX 580 2048SP com 4 GB de VRAM, usando Vulkan.
+- Driver informado pelo Windows: 31.0.21925.1001 (confirmar estabilidade com KoboldCpp).
 
-O hardware é limitado para modelos grandes. O projeto deve permitir descarregar parte do trabalho para a CPU, reduzir o contexto e ajustar camadas na GPU. Não assumir que o modelo inteiro caberá na VRAM.
+O hardware é limitado para modelos grandes. No diagnóstico de 12/12/2026, o Windows informou 15,95 GB de RAM total, cerca de 7,69 GB livres naquele momento e 71,33 GB livres no disco C. Esses valores de memória livre e disco são momentâneos e devem ser conferidos novamente antes de baixar/carregar o modelo. O projeto deve permitir descarregar parte do trabalho para a CPU, reduzir o contexto e ajustar camadas na GPU. O modelo 9B não caberá inteiro nos 4 GB de VRAM.
 
 ## Direção técnica inicial
 
