@@ -76,6 +76,8 @@ def is_micro_casual_message(text: str) -> bool:
         "bom dia iasmin", "boa tarde iasmin", "boa noite iasmin",
         "oi iasmin como voce esta", "oi iasmin como voce ta",
         "ola iasmin como voce esta", "ola iasmin como voce ta",
+        "oi iasmin tudo bem", "ola iasmin tudo bem",
+        "oi tudo bem", "ola tudo bem",
         "como voce esta", "como voce ta", "como vc esta", "como vc ta",
         "como esta seu dia", "como ta seu dia", "como ta seu dia hoje",
         "como foi seu dia", "como vai", "tudo bem", "ta tudo bem",
