@@ -206,7 +206,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         prompt = provider.messages[0]["content"]
         self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
-        self.assertIn("não invente fatos, mecânicas ou intenções", prompt)
+        self.assertIn("Não invente fatos, mecânicas, intenções ou fraquezas", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 64)
