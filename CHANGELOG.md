@@ -1,3 +1,11 @@
+## [0.2.46] — Cantadas naturais sem aumentar o prompt
+
+- A execução no Windows da versão 0.2.45 passou em 42/45 testes; três falhas apontaram para o mesmo limite de tamanho do prompt contextual (1.318 caracteres, com máximo exigido de 1.200).
+- Enxugada a instrução de duplo sentido para manter o essencial: entrar na brincadeira, não responder literalmente e corresponder ou provocar de leve.
+- Mantido um exemplo breve de tom e restaurado o teste de tamanho do prompt para menos de 1.200 caracteres.
+- Nenhuma mudança no roteamento, memória, histórico, Thinking ou orçamento de tokens.
+- A suíte completa no Windows e a validação qualitativa com o Qwen3.5 ainda precisam ser repetidas.
+
 ## [0.2.45] — Cantadas com duplo sentido mais naturais
 
 - O teste real do anel mostrou que a Iasmin percebeu o flerte, mas respondeu de forma literal demais, inventando que o anel era de couro e desviando para uma frase pouco natural.
