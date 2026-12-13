@@ -55,8 +55,7 @@ class PersonalityTests(unittest.TestCase):
 
     def test_micro_prompt_encourages_natural_concise_conversation(self):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("naturalmente", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("seja breve e espontânea", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("natural, breve e espontânea", MICRO_CONVERSATION_PROMPT)
         self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
         self.assertIn("não finja sentimentos reais", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
