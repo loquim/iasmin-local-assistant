@@ -179,3 +179,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 
 
 - Validação local confirmada pelo usuário em 13/12/2026: os 21 testes automatizados da versão 0.2.8 passaram. A medição real do tempo de prefill após a limpeza do histórico permanece pendente.
+
+
+- Teste real de desempenho após limpeza do histórico (13/12/2026): o primeiro prompt processou 1.167 tokens em 12,40 s (94,08 tokens/s); o segundo, 1.119 tokens em 11,58 s (96,67 tokens/s).
+- Comparação com a medição anterior (2.619 tokens em 31,57 s): redução de aproximadamente 55–57% na quantidade de tokens do prompt e de 61–63% no tempo de processamento.
+- Duas respostas reais foram concluídas; nenhuma exibiu `<think>`. O usuário confirmou melhora perceptível de velocidade.
+- Ainda falta comparar a qualidade em programação com níveis de esforço de raciocínio diferentes, sem alterar a configuração global no momento.

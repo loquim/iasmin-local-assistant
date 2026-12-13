@@ -83,7 +83,9 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Identificar registros antigos com blocos <think> persistidos no histórico, que ainda eram reenviados ao modelo.
 - [x] Sanitizar respostas antigas antes de montar o contexto; blocos sem resposta final são omitidos sem apagar o histórico arquivado no SQLite.
 - [x] Executar no computador do usuário o conjunto atualizado de testes automatizados após a limpeza do histórico (21 testes aprovados, confirmado em 13/12/2026).
-- [ ] Validar no computador do usuário a redução do prefill após a limpeza do histórico enviado.
+- [x] Confirmar no computador do usuário a redução do prefill após a limpeza do histórico enviado: prompts de 1.119–1.167 tokens processados em 11,58–12,40 s (13/12/2026).
+- [x] Confirmar que as respostas novas não expõem blocos `<think>` após ativar Jinja com `enable_thinking=false`.
+- [ ] Avaliar a qualidade do modelo em tarefas de programação com Think Effort normal/alto, mantendo esforço baixo/desativado nas conversas casuais.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
