@@ -143,7 +143,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Me conte uma curiosidade interessante.")
 
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("Priorize somente a mensagem atual", provider.messages[0]["content"])
+        self.assertIn("priorize a mensagem atual", provider.messages[0]["content"])
         self.assertNotIn("seis palavras", provider.messages[0]["content"])
         self.assertEqual(provider.max_tokens, 96)
         self.assertFalse(provider.enable_thinking)
@@ -167,7 +167,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Oi, Iasmin! Bora jogar alguma coisa hoje?")
         first_messages = list(provider.messages)
         self.assertEqual(len(first_messages), 2)
-        self.assertIn("Priorize somente a mensagem atual", first_messages[0]["content"])
+        self.assertIn("priorize a mensagem atual", first_messages[0]["content"])
         self.assertNotIn("HISTÓRICO", first_messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", first_messages[0]["content"])
         self.assertFalse(provider.enable_thinking)
@@ -337,7 +337,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("Priorize somente a mensagem atual", provider.messages[0]["content"])
+        self.assertIn("priorize a mensagem atual", provider.messages[0]["content"])
         self.assertNotIn("HISTÓRICO", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
@@ -359,7 +359,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(len(provider.messages), 2)
-        self.assertIn("mensagens realmente autossuficientes", provider.messages[0]["content"])
+        self.assertIn("Em pedidos autossuficientes", provider.messages[0]["content"])
         self.assertEqual(
             provider.messages[1]["content"],
             "Por que o céu parece azul durante o dia? Explique de forma simples.",
