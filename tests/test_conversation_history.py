@@ -174,7 +174,9 @@ class ConversationHistoryTests(unittest.TestCase):
         provider = FakeProvider("Resposta de teste.")
         assistant.provider = provider
 
-        assistant.respond("Ajude a programar uma função em Python.")
+        assistant.respond(
+            "Analise a arquitetura do sistema, encontre a causa desse bug e proponha uma correção."
+        )
         self.assertTrue(provider.requests[-1]["enable_thinking"])
 
         assistant.respond("Explique em termos simples como funciona a memória RAM.")
