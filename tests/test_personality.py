@@ -86,6 +86,10 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_contextual_turn("Por que ele fez isso?"))
         self.assertTrue(is_lightweight_contextual_turn("Acho que vou tentar outra estratégia."))
         self.assertTrue(is_lightweight_contextual_turn("Hoje foi um dia complicado, acredita?"))
+        self.assertFalse(is_lightweight_contextual_turn("Sobre o que estamos trabalhando?"))
+        self.assertFalse(is_lightweight_contextual_turn(
+            "O que você lembra sobre o projeto que estamos desenvolvendo?"
+        ))
         self.assertFalse(is_lightweight_contextual_turn(
             "Explique detalhadamente passo a passo como funciona."
         ))
@@ -136,7 +140,7 @@ class PersonalityTests(unittest.TestCase):
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("opiniões fundamentadas", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("referências curtas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("contexto recente para entender referências", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
