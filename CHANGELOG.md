@@ -1,3 +1,12 @@
+## [0.2.33] — Thinking mais focado e resposta final com espaço
+
+- Elevado o orçamento mínimo de saída das tarefas com Thinking de 1.600 para 2.048 tokens; o valor configurado pelo usuário continua preservado quando for maior.
+- Reforçado o prompt técnico para evitar saudações, elogios desconectados e narração de planos internos; priorizar diagnóstico, correção e testes pedidos.
+- Conversas simples e tarefas técnicas sem Thinking mantêm seus orçamentos atuais.
+- Atualizados os testes para exigir o novo orçamento no modo profundo e confirmar que o Thinking continua desligado nas mensagens comuns seguintes.
+- Na execução 0.2.32 com o Qwen3.5 9B, os 1.600 tokens foram consumidos após 143,66 s; houve resposta final parcial, ainda incompleta.
+- A validação com o modelo real da versão 0.2.33 permanece pendente. 2.048 tokens podem levar aproximadamente 2,5 a 3 minutos nesta máquina, dependendo do quanto o modelo usar para raciocinar.
+
 ## [0.2.32] — Orçamento maior somente para raciocínio profundo
 
 - Tarefas classificadas para Thinking recebem um orçamento mínimo de 1.600 tokens, para permitir que o modelo conclua o raciocínio e ainda produza a resposta final.
