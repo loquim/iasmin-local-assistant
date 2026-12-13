@@ -1,3 +1,12 @@
+## [0.2.52] — Prompt contextual compacto e testes alinhados
+
+- A validação local da versão 0.2.51 passou em 44/46 testes (0,807 s). Uma asserção de jogo ainda esperava a redação anterior do prompt leve; outra revelou que o prompt contextual com memória ultrapassava 1.800 caracteres (2.043).
+- Atualizada a expectativa do teste de jogo para a regra atual, sem mudança na lógica de hipóteses sobre fraquezas.
+- Compactado o prompt contextual de 1.874 para 1.612 caracteres, preservando identidade, carinho, coerência nas cantadas, humor sem irritação inventada, histórico, memória e cautela em assuntos sérios.
+- Atualizados os testes para verificar o novo conteúdo e garantir margem no limite de 1.800 caracteres com memória de exemplo.
+- Nenhuma mudança no roteamento, banco de memória, histórico, Thinking ou orçamento de tokens.
+- A suíte completa no Windows precisa ser repetida para confirmar 46/46.
+
 ## [0.2.51] — Cantadas coerentes e humor sem irritação inventada
 
 - A conversa real mostrou que Iasmin já acompanha cantadas e provocações, mas ainda produz respostas confusas ao duplo sentido e pode inventar irritação quando o usuário só pergunta por que ela estaria brava.
