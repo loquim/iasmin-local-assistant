@@ -165,3 +165,14 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Removido o fallback que repetia a chamada completa ao modelo quando o streaming terminava sem resposta final; agora é apresentado um erro explícito em vez de iniciar outra geração e dobrar o processamento.
 - Adicionados testes para janela recente, filtragem de raciocínio dividido em chunks e ausência de segunda geração automática.
 - A execução local dos testes e a confirmação de latência restaurada ainda dependem da validação no computador do usuário.
+
+
+## [0.2.8] — Limpeza de raciocínio antigo no histórico enviado
+
+- Diagnóstico confirmado pelo log: Jinja está ativo com `enable_thinking=false`, e as novas respostas já não exibem `<think>`.
+- O prefill ainda recebeu 2.619–2.715 tokens e levou 31,57–33,23 segundos; a geração final levou aproximadamente 2,28–3,36 segundos.
+- Mensagens antigas do assistente, gravadas antes do filtro, ainda continham grandes blocos `<think>` e eram reenviadas nas últimas 12 mensagens.
+- O orquestrador agora remove blocos de raciocínio das mensagens históricas antes de enviá-las. Mensagens contendo somente raciocínio sem resposta final são omitidas do contexto, mas permanecem intactas no SQLite.
+- O comando `/history` também oculta blocos antigos de raciocínio.
+- Adicionados testes para respostas antigas, blocos sem fechamento e proteção contra vazamento.
+- A redução real do tempo de prefill ainda precisa ser confirmada no computador do usuário.

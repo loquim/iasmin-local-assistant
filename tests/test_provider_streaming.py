@@ -98,6 +98,23 @@ class StreamingProviderTests(unittest.TestCase):
         self.assertEqual(mock_urlopen.call_count, 1)
 
     @patch("core.provider.urlopen")
+    def test_stream_with_unclosed_think_block_does_not_leak_reasoning(self, mock_urlopen):
+        mock_urlopen.return_value = FakeStreamingResponse([
+            sse_line({"choices": [{"delta": {"content": "<think>segredo interno sem fechamento"}}]}),
+            b"data: [DONE]\n",
+        ])
+        received = []
+
+        with self.assertRaises(ProviderError):
+            self.client.chat(
+                [{"role": "user", "content": "Diga oi"}],
+                on_token=received.append,
+            )
+
+        self.assertEqual(received, [])
+        self.assertEqual(mock_urlopen.call_count, 1)
+
+    @patch("core.provider.urlopen")
     def test_non_stream_response_also_removes_think_block(self, mock_urlopen):
         payload = {
             "choices": [{

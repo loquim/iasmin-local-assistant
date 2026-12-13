@@ -3,7 +3,7 @@
 from .assistant import IasminAssistant
 from .config import ConfigError, load_config
 from .memory import MEMORY_CATEGORIES
-from .provider import ProviderError
+from .provider import ProviderError, strip_reasoning_tags
 
 
 HELP_TEXT = """
@@ -45,8 +45,13 @@ def show_history(assistant: IasminAssistant) -> None:
 
     print("\nHistórico recente enviado como contexto ao modelo:")
     for item in history:
+        content = item["content"]
+        if item["role"] == "assistant":
+            content = strip_reasoning_tags(content)
+            if not content:
+                continue
         speaker = "Você" if item["role"] == "user" else "Iasmin"
-        print(f"\n{speaker}: {item['content']}")
+        print(f"\n{speaker}: {content}")
     print()
 
 

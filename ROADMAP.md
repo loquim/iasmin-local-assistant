@@ -79,7 +79,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Restaurar o limite configurado de mensagens recentes para manter o prompt curto.
 - [x] Filtrar blocos <think> na saída SSE e na resposta não-streaming, inclusive quando as tags chegam divididas entre blocos.
 - [x] Remover o fallback que disparava uma segunda geração completa após um fluxo sem texto final, evitando repetir o processamento do mesmo prompt.
-- [ ] Validar no computador do usuário que a latência voltou ao nível anterior e que somente a resposta final é exibida.
+- [x] Confirmar no log real que Jinja está ativo e `enable_thinking=false`; as novas respostas deixaram de incluir <think>.
+- [x] Identificar registros antigos com blocos <think> persistidos no histórico, que ainda eram reenviados ao modelo.
+- [x] Sanitizar respostas antigas antes de montar o contexto; blocos sem resposta final são omitidos sem apagar o histórico arquivado no SQLite.
+- [ ] Validar no computador do usuário a redução do prefill após a limpeza do histórico enviado.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.

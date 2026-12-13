@@ -78,6 +78,32 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertNotIn("Mensagem antiga do usuário 0.", contents)
         self.assertIn("Esta é a mensagem mais recente.", contents)
 
+    def test_legacy_think_blocks_are_removed_from_model_history(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Resposta nova.")
+        assistant.provider = provider
+
+        assistant.memory.add_message(assistant.conversation_id, "user", "Pergunta antiga.")
+        assistant.memory.add_message(
+            assistant.conversation_id,
+            "assistant",
+            "<think>raciocínio privado antigo</think>Resposta final antiga.",
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id,
+            "assistant",
+            "<think>bloco interno antigo sem fechamento",
+        )
+
+        assistant.respond("Esta é a pergunta atual.")
+        contents = [item["content"] for item in provider.messages]
+        combined = "\n".join(contents)
+
+        self.assertIn("Resposta final antiga.", contents)
+        self.assertNotIn("raciocínio privado antigo", combined)
+        self.assertNotIn("bloco interno antigo sem fechamento", combined)
+        self.assertIn("Esta é a pergunta atual.", contents)
+
     def test_new_conversation_does_not_reuse_old_messages(self):
         assistant = IasminAssistant(self.config)
         first_provider = FakeProvider("Resposta antiga.")

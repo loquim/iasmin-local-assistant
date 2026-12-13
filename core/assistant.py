@@ -5,7 +5,7 @@ from collections.abc import Callable
 from .config import AppConfig
 from .memory import MemoryStore
 from .personality import build_system_prompt, requests_memory_exclusion
-from .provider import KoboldCppClient
+from .provider import KoboldCppClient, strip_reasoning_tags
 
 
 class IasminAssistant:
@@ -52,10 +52,15 @@ class IasminAssistant:
             limit=self.config.history_messages,
         )
         messages = [{"role": "system", "content": system_prompt}]
-        messages.extend(
-            {"role": item["role"], "content": item["content"]}
-            for item in history
-        )
+        for item in history:
+            content = item["content"]
+            if item["role"] == "assistant":
+                # Limpa mensagens antigas gravadas antes do filtro de <think>.
+                # Blocos sem resposta final são omitidos do contexto, mas permanecem no SQLite.
+                content = strip_reasoning_tags(content)
+                if not content:
+                    continue
+            messages.append({"role": item["role"], "content": content})
 
         answer = self.provider.chat(messages, on_token=on_token)
         self.memory.add_message(self.conversation_id, "assistant", answer)

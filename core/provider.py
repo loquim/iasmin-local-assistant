@@ -68,7 +68,7 @@ class _ReasoningTagFilter:
         return remaining
 
 
-def _strip_reasoning_tags(text: str) -> str:
+def strip_reasoning_tags(text: str) -> str:
     filter_ = _ReasoningTagFilter()
     return (filter_.feed(text) + filter_.finish()).strip()
 
@@ -142,7 +142,7 @@ class KoboldCppClient:
         try:
             data = json.loads(raw.decode("utf-8"))
             message = data["choices"][0]["message"]
-            content = _strip_reasoning_tags(self._extract_text(message.get("content", "")))
+            content = strip_reasoning_tags(self._extract_text(message.get("content", "")))
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
             raise ProviderError("A resposta da API local veio em um formato inesperado.") from exc
 
