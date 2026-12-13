@@ -43,6 +43,7 @@ class PersonalityTests(unittest.TestCase):
     def test_micro_prompt_is_extremely_compact(self):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
         self.assertIn("seis palavras", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("Não finja sentimentos humanos", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 120)
 
     def test_deep_reasoning_is_reserved_for_technical_work(self):
