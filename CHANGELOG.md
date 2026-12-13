@@ -9,7 +9,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Perguntas gerais curtas e autossuficientes podem usar o prompt compacto, desde que não mencionem projeto, histórico ou contexto pessoal.
 - Criados testes para a classificação de tarefas simples, perguntas gerais e saudações.
 - Motivação observada em 13/12/2026: uma função simples ativou Thinking, consumiu o limite de 700 tokens em 75,77 s e não entregou resposta final ao CLI. A pergunta geral levou 33,50 s e a saudação 22,70 s porque ambas enviaram cerca de 1,7–1,8 mil tokens de prompt.
-- Alterações publicadas; nova execução dos testes e validação com o Qwen3.5 local ainda pendentes.
+- Adicionado caminho compacto específico para pedidos independentes de criação de funções simples: desliga Thinking e omite histórico/memórias antigas, mas preserva o contexto em tarefas ligadas a projetos.
+- Corrigida a expectativa de um teste que exigia histórico em um caso isolado sem mensagens anteriores; o teste agora verifica o comportamento compacto pretendido.
+- Atualizações publicadas; a nova suíte local e a medição com Qwen3.5 continuam pendentes.
 
 
 ## [0.2.11] — Conversa mais natural e correção de compatibilidade
