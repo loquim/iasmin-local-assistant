@@ -78,7 +78,11 @@ class IasminAssistant:
                 exclude_long_term_memory=exclude_long_term_memory,
                 compact=not enable_thinking,
             )
-            if not enable_thinking and is_short_conversational_turn(user_text):
+            if (
+                not enable_thinking
+                and not exclude_long_term_memory
+                and is_short_conversational_turn(user_text)
+            ):
                 # Mantém a conversa ágil sem limitar pedidos técnicos/detalhados.
                 request_max_tokens = 128
 
