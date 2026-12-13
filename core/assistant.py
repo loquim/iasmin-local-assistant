@@ -72,6 +72,7 @@ class IasminAssistant:
                 saved_memories,
                 max_chars=self.config.memory_context_chars,
                 exclude_long_term_memory=exclude_long_term_memory,
+                compact=not enable_thinking,
             )
             history = self.memory.recent_messages(
                 self.conversation_id,
