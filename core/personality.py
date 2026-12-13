@@ -43,6 +43,29 @@ def is_lightweight_casual_message(text: str) -> bool:
     return normalized in patterns
 
 
+MICRO_CONVERSATION_PROMPT = """Você é Iasmin. Responda em português brasileiro, naturalmente, em até seis palavras.
+"""
+
+
+def is_micro_casual_message(text: str) -> bool:
+    """Reconhece saudações e respostas sociais que podem ser muito curtas."""
+    normalized = _normalize_intent(text)
+    patterns = {
+        "oi", "ola", "e ai", "oi iasmin", "ola iasmin",
+        "bom dia", "boa tarde", "boa noite",
+        "bom dia iasmin", "boa tarde iasmin", "boa noite iasmin",
+        "oi iasmin como voce esta", "oi iasmin como voce ta",
+        "ola iasmin como voce esta", "ola iasmin como voce ta",
+        "como voce esta", "como voce ta", "como vc esta", "como vc ta",
+        "como esta seu dia", "como ta seu dia", "como ta seu dia hoje",
+        "como foi seu dia", "como vai", "tudo bem", "ta tudo bem",
+        "tudo bem com voce", "tudo bem com vc",
+        "obrigado", "obrigada", "valeu", "valeu pela ajuda",
+    }
+    return normalized in patterns
+
+
+
 def requests_deep_reasoning(text: str) -> bool:
     """Ativa thinking somente quando a mensagem pede trabalho técnico ou de projeto."""
     normalized = _normalize_intent(text)
