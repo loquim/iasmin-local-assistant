@@ -6,191 +6,82 @@ A aplicação da Iasmin deve ser independente do fornecedor/runtime do modelo. O
 
 ## Componentes
 
-```text
-Desktop UI (texto, voz, avatar, permissões)
-             |
-      Conversation Orchestrator
-       /        |          \
-    Memory   Model API   Tool Registry
-                |             |
-        KoboldCpp/Vulkan   Permission Gate
-                              |
-                  +-----------+-----------+
-                  |           |           |
-               Files/Git   Dev/Test   Integrations
-                                       |       |
-                                    ComfyUI  Game Bridge
+    Desktop UI (texto, voz, avatar, permissões)
+                 |
+          Conversation Orchestrator
+           /        |          \
+        Memory   Model API   Tool Registry
+                    |             |
+            KoboldCpp/Vulkan   Permission Gate
+                                  |
+                      +-----------+-----------+
+                      |           |           |
+                   Files/Git   Dev/Test   Integrations
+                                           |       |
+                                        ComfyUI  Game Bridge
 
-Speech-to-Text ---> Orchestrator ---> Text-to-Speech
-```
+    Speech-to-Text ---> Orchestrator ---> Text-to-Speech
 
-## 1. Interface desktop
+## 1. Interface
 
-Responsabilidades:
-- Chat de texto e controles de voz.
-- Estado da conexão com o modelo.
-- Indicador visível de microfone ativo, ferramenta em execução e pedido de aprovação.
-- Visualização de diffs antes de gravar alterações.
-- Configurações de personalidade, memória e permissões.
+O primeiro protótipo é uma interface de terminal em core/cli.py. A interface desktop será escolhida após validar o núcleo. A interface futura deve exibir estado da conexão, histórico, controles de voz, permissões e diffs antes de gravar alterações.
 
-A tecnologia da interface ainda será escolhida após um protótipo. PySide6 é um candidato; evitar assumir a escolha antes de validar empacotamento e desempenho.
+## 2. Orquestrador
 
-## 2. Orquestrador de conversa
+core/assistant.py mantém o fluxo entre memória e adaptador de modelo. Monta o prompt de sistema, seleciona histórico recente, envia o pedido e registra a resposta somente quando a API retorna conteúdo válido.
 
-- Mantém o fluxo entre UI, memória, modelo e ferramentas.
-- Monta contexto com limites de tokens.
-- Diferencia fatos confirmados, hipóteses e conteúdo recuperado.
-- Registra resultados reais de ferramentas; não permite que o modelo declare sucesso sem retorno da ferramenta.
-- Trata falhas e permite cancelamento.
+O limite de mensagens recentes é configurável. Ainda não há resumo automático de sessões longas.
 
 ## 3. Adaptador de modelo
 
-Primeiro runtime candidato: KoboldCpp servindo um modelo GGUF por API local.
+Runtime testado: KoboldCpp 1.126.2, build Windows nocuda, backend Vulkan, API OpenAI-compatível em localhost:5001/v1.
 
-Modelo-alvo inicial: Qwen3.5 9B Q4_K_M. É uma meta a validar, não uma garantia de desempenho na RX 580. O adaptador deve permitir substituir o runtime/modelo sem reescrever a UI ou as ferramentas.
+Modelo testado: Qwen3.5 9B GGUF Q4_K_M da Unsloth.
 
-Configuração inicial de teste:
-- Backend Vulkan.
-- Contexto inicial modesto, por exemplo 4k tokens.
-- Ajustar GPU layers e threads por benchmark.
-- Não assumir offload total para GPU.
-- Monitorar memória e estabilidade; evitar rodar simultaneamente com cargas pesadas do ComfyUI durante os primeiros testes.
+Primeiro diagnóstico local:
+- Radeon RX 580 2048SP identificada como dispositivo Vulkan.
+- 33/33 camadas descarregadas para GPU.
+- 12,65 tokens/s em uma resposta de 576 tokens; 13,24 tokens/s em uma resposta de 42 tokens.
+- Processamento do prompt de 135 tokens: 64,41 tokens/s.
+- AutoFit definiu contexto de aproximadamente 16K tokens. O uso prolongado de RAM/VRAM ainda precisa ser medido.
 
-A URL da API, portas e caminhos de modelos ficam em configuração local ignorada pelo Git.
+A aplicação deve manter o runtime configurável e aceitar outro endpoint compatível sem reescrever a memória ou a interface.
 
 ## 4. Memória
 
-SQLite local, dividido conceitualmente em:
-- Conversas e resumos.
-- Perfil e preferências definidos pelo usuário.
-- Projetos, tarefas, roadmaps e decisões.
-- Memórias candidatas, aguardando confirmação quando necessário.
+Primeira implementação em core/memory.py usa SQLite em data/memory/iasmin.sqlite3.
 
-Requisitos:
-- Mostrar origem/data de memórias importantes.
-- Corrigir, exportar e apagar memória.
-- Não guardar senhas, tokens, números de documentos ou dados sensíveis sem necessidade.
-- Não inferir fatos pessoais a partir de uma conversa isolada.
-- Fornecer mecanismo de esquecimento controlado pelo usuário.
+- Conversas e mensagens recentes são persistidas automaticamente no computador.
+- Memórias de longo prazo são explícitas: o usuário usa /remember.
+- O CLI oferece /memories, /edit e /forget.
+- Os dados em data/ são ignorados pelo Git.
+- A próxima etapa poderá acrescentar edição pela interface e exportação JSON.
+- Busca semântica/vectorial é opcional e posterior; iniciar com SQL e busca textual simples.
 
-Busca semântica/vectorial é opcional e posterior; iniciar com SQL e busca textual simples.
+## 5. Adaptador KoboldCpp
 
-## 5. Registro e execução de ferramentas
+core/provider.py usa somente urllib da biblioteca padrão para enviar mensagens à rota /v1/chat/completions de localhost.
 
-Cada ferramenta deve ter:
-- Nome e descrição explícitos.
-- Schema de entrada validado.
-- Diretórios/recursos permitidos.
-- Nível de risco.
-- Resultado estruturado e registro da execução.
+A configuração opcional fica em config/iasmin.local.json, ignorada pelo Git. A URL é validada para aceitar somente localhost nesta versão inicial.
 
-Níveis iniciais:
-- Leitura em workspace permitido: pode ser automática após configuração.
-- Escrita/edição: criar diff e backup; aprovação configurável.
-- Terminal, instalação, exclusão, privilégios e ações externas: confirmação obrigatória.
-- Nenhuma ferramenta deve executar shell arbitrário produzido livremente pelo modelo.
+## 6. Ferramentas e permissões
 
-## 6. Ferramentas de desenvolvimento
-
-- Workspace configurado pelo usuário.
-- Leitura de estrutura, arquivos e documentação.
-- Git: status, diff, branch e commit.
-- Edição com backup e diff.
-- Executores de teste/build com comandos permitidos por projeto.
-- Relatório de erros e resultados.
-
-Começar com projetos de demonstração e cópias de trabalho. Não editar automaticamente pastas fora do workspace autorizado.
+O primeiro CLI não executa comandos e não tem acesso aos arquivos do usuário. As ferramentas locais serão adicionadas depois com schemas validados, pastas autorizadas, diffs, backups e confirmações para operações arriscadas. Nunca executar shell arbitrário produzido pelo modelo.
 
 ## 7. Voz
 
-Pipeline candidato:
+Pipeline futuro: microfone -> STT local -> orquestrador -> modelo -> TTS local -> áudio.
 
-```text
-Microfone -> STT local -> Orquestrador -> Modelo
-                                      -> Resposta -> TTS local -> Áudio
-```
-
-- STT candidato: whisper.cpp.
-- TTS candidato: Piper.
-- Microfone desligado por padrão.
-- Push-to-talk primeiro; palavra de ativação somente se desejada e após teste.
-- Áudio local, indicador visível e botão para interromper reprodução.
+Candidatos: whisper.cpp e Piper. Microfone desligado por padrão; push-to-talk primeiro.
 
 ## 8. Integração com ComfyUI
 
-Adaptador opcional via API local e workflow JSON.
-- Não modificar a instalação do ComfyUI Vulkan.
-- Validar workflow antes de enviar.
-- Consultar fila e resultado.
-- Exigir confirmação para operações que alterem configuração ou arquivos.
-- Modelos e imagens não são versionados neste repositório.
+Adaptador futuro via API local. Não modificar a instalação ComfyUI Vulkan existente, não duplicar seus modelos e não reutilizar seu ambiente Python.
 
 ## 9. Ponte para jogos
 
-### Jogos próprios/instrumentados
-O jogo envia estado estruturado e conjunto de ações válidas. A Iasmin seleciona uma ação de uma lista permitida. O jogo valida cooldown, alcance, recursos, estado e regras antes de executar.
-
-A IA não escreve diretamente na memória do jogo nem altera o estado autoritativo.
-
-Protocolo candidato: WebSocket local com mensagens JSON versionadas.
-
-### Jogos de terceiros
-Captura de tela e automação de entrada são experimentais. Podem ser imprecisas, sofrer latência ou ser proibidas por regras/anticheat. Não contornar controles de segurança.
+Para jogos próprios/instrumentados, o jogo fornece estado estruturado e ações válidas; o jogo valida cooldown, alcance, recursos e regras antes de executar. Automação de jogos de terceiros permanece experimental e deve respeitar regras e anticheat.
 
 ## 10. Persistência e privacidade
 
-- Código e documentação neste repositório.
-- Modelos GGUF, vozes, banco local, logs e dados pessoais fora do Git.
-- Nunca incluir segredos, tokens ou caminhos pessoais no histórico Git.
-- O usuário deve conseguir desativar rede, microfone, ferramentas e autonomia separadamente.
-
-
-## 11. Estrutura de instalação centralizada
-
-A Iasmin deve manter aplicação, runtime, modelos, memória e configurações em uma única pasta-raiz no Windows. Caminho sugerido:
-
-```text
-%USERPROFILE%\AI\Iasmin\  # clone Git + instalação local
-├── core/                   # Núcleo, orquestração e memória
-├── interface/              # Interface desktop e avatar
-├── voice/                  # Reconhecimento e síntese de voz
-├── tools/                  # Ferramentas locais com permissões
-├── integrations/           # ComfyUI, editores e jogos
-├── .venv/                  # Ambiente Python exclusivo da Iasmin
-├── runtime/
-│   └── koboldcpp/          # Executável/runtime local
-├── models/
-│   ├── llm/                # Modelos GGUF
-│   ├── stt/                # Modelos de reconhecimento de fala
-│   └── tts/                # Vozes e modelos de síntese
-├── data/
-│   ├── memory/             # Memória persistente
-│   ├── conversations/      # Histórico local
-│   └── logs/               # Registros
-├── config/                 # Configuração local
-├── cache/                  # Cache descartável
-├── backups/                # Cópias de segurança
-├── launchers/              # Inicializadores .bat/.ps1
-└── workspaces/             # Projetos que o usuário autorizar
-```
-
-O checkout Git pode ocupar essa própria pasta-raiz. Dados pessoais, modelos, ambientes virtuais, cache e logs devem ser ignorados pelo Git e nunca enviados ao repositório.
-
-### Limites da centralização
-
-- O ComfyUI Vulkan que já funciona permanece em seu diretório atual. A Iasmin usa a API local configurada pelo usuário, sem duplicar modelos nem modificar seu ambiente Python.
-- Drivers AMD/Vulkan e dependências compartilhadas do Windows podem continuar instalados no sistema.
-- Não instalar ferramentas ou runtimes em diretórios globais sem necessidade.
-- Todos os caminhos devem ser relativos à raiz ou definidos em configuração local, nunca codificados com o nome de usuário.
-- A aplicação deve detectar quando um runtime ou modelo está ausente e explicar como restaurá-lo.
-- O clone Git do projeto fica diretamente na pasta-raiz; os binários e modelos locais são ignorados pelo Git.
-- Deve ser possível mover a pasta-raiz para outro disco atualizando somente a configuração, desde que caminhos externos como o ComfyUI sejam novamente apontados.
-
-
-## 12. Compatibilidade inicial confirmada por documentação
-
-- Runtime escolhido para o primeiro teste: KoboldCpp **1.126.2**, arquivo Windows `koboldcpp-nocuda.exe`, com backend Vulkan. O projeto recomenda a build nocuda + Vulkan para GPUs AMD no Windows.
-- O responsável do KoboldCpp confirmou que Qwen 3.5 é suportado em versões recentes; uma issue antiga de falha foi encerrada após orientar a atualização para uma versão atual. Isso não substitui o teste local com o arquivo escolhido.
-- Modelo-alvo: `vultr/Qwen3.5-9B-GGUF`, arquivo `Qwen3.5-9B-Q4_K_M.gguf`, cerca de 6,17 GB, licença indicada Apache-2.0.
-- O encoder visual `mmproj` não será baixado na primeira etapa; começaremos somente com conversa por texto.
-- O usuário informa que a RX 580 2048SP tem 8 GB de VRAM. A leitura WMI anterior indicou 4 GB via AdapterRAM (uint32), que não representa capacidades acima de aproximadamente 4 GB; confirmar com GPU-Z ou AMD Software. Mesmo com 8 GB, iniciar com offload parcial e contexto pequeno, medindo buffers e memória de trabalho. A quantidade de camadas será medida, não presumida.
+Código e documentação ficam no repositório. Modelos, banco local, logs e dados pessoais permanecem fora do Git. O usuário precisa conseguir listar, editar e apagar memórias.

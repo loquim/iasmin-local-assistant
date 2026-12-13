@@ -1,10 +1,10 @@
 # Iasmin Local Assistant
 
-**Iasmin** é um projeto de assistente virtual local para Windows, pensado para conversar naturalmente com o usuário, lembrar o contexto dos projetos e executar tarefas autorizadas no computador.
+**Iasmin** é uma assistente virtual local para Windows, planejada para conversar naturalmente, lembrar o contexto autorizado pelo usuário e futuramente executar tarefas permitidas no computador.
 
 A meta é construir uma companheira digital útil — por texto e voz — que também ajude a programar, organizar projetos, trabalhar com o ComfyUI e participar de jogos por integrações explícitas.
 
-> **Estado atual:** planejamento e documentação inicial. Nenhuma funcionalidade descrita como futura deve ser considerada implementada até existir código e testes no repositório.
+> **Estado atual:** KoboldCpp 1.126.2 com Qwen3.5 9B já foi validado no computador do usuário. O repositório agora contém o primeiro protótipo de conversa por terminal e memória SQLite; essa nova aplicação ainda precisa ser testada localmente.
 
 ## Objetivos
 
@@ -33,39 +33,41 @@ A meta é construir uma companheira digital útil — por texto e voz — que ta
 
 Iasmin é uma personagem/assistente de IA simulada. O projeto não pressupõe consciência, sentimentos reais ou experiência subjetiva.
 
-## Hardware de desenvolvimento conhecido
+## Hardware e primeiro resultado
 
 - Windows 11.
 - AMD Ryzen 5 3600XT.
 - 16 GB de RAM.
-- AMD Radeon RX 580 2048SP com 8 GB de VRAM, usando Vulkan (capacidade informada pelo usuário; confirmar com GPU-Z/AMD Software).
-- Driver informado pelo Windows: 31.0.21925.1001 (confirmar estabilidade com KoboldCpp).
+- AMD Radeon RX 580 2048SP com 8 GB de VRAM informados pelo usuário.
+- KoboldCpp 1.126.2 com backend Vulkan.
+- Modelo: Qwen3.5 9B GGUF Q4_K_M da Unsloth.
 
-O hardware é limitado para modelos grandes. No diagnóstico de 12/12/2026, o Windows informou 15,95 GB de RAM total, cerca de 7,69 GB livres naquele momento e 71,33 GB livres no disco C. Esses valores de memória livre e disco são momentâneos e devem ser conferidos novamente antes de baixar/carregar o modelo. O projeto deve permitir descarregar parte do trabalho para a CPU, reduzir o contexto e ajustar camadas na GPU. O modelo 9B não caberá inteiramente na VRAM de 8 GB depois de considerar buffers, contexto e memória de trabalho; planejar offload parcial e medir o uso real.
+Diagnóstico do primeiro carregamento:
+- RX 580 detectada pelo Vulkan com 7.936 MB de memória gráfica reportada.
+- 33/33 camadas descarregadas para GPU.
+- Geração medida entre 12,65 e 13,24 tokens/s nos dois testes iniciais.
+- Ainda faltam testes de estabilidade prolongada e medição de uso de memória durante conversas longas.
 
-## Direção técnica inicial
+## Primeiro protótipo local
 
-A arquitetura deve separar a aplicação da inferência do modelo. A primeira configuração a testar é:
+O núcleo conversacional está em Python e usa somente a biblioteca padrão nesta etapa — nenhuma dependência externa é necessária.
 
-- **Modelo-alvo:** Qwen3.5 9B em GGUF, quantização Q4_K_M, sujeito a testes reais de compatibilidade, memória e desempenho.
-- **Runtime candidato:** KoboldCpp com backend Vulkan e API local compatível.
-- **Aplicação e ferramentas:** Python, com interface desktop escolhida após um protótipo funcional.
-- **Memória:** SQLite e arquivos legíveis pelo usuário; busca semântica poderá ser adicionada depois.
-- **Voz:** reconhecimento local de fala e síntese local de voz como módulos opcionais.
-- **Integrações:** APIs locais e adaptadores isolados para ComfyUI, editor de código e jogos.
+- API do KoboldCpp em localhost.
+- Prompt de sistema para a personalidade da Iasmin.
+- Histórico recente salvo em SQLite.
+- Memórias duradouras somente quando o usuário pede para guardar.
+- Comandos para listar, corrigir e apagar memórias.
 
-As tecnologias são escolhas iniciais, não compromissos irreversíveis. Devem ser validadas no computador real antes de ampliar o projeto.
+Consulte [docs/LOCAL_MVP.md](docs/LOCAL_MVP.md) para configurar o ambiente e iniciar o protótipo. O banco e os demais dados pessoais permanecem no computador e são ignorados pelo Git.
 
-## Princípios de segurança e autonomia
+## Segurança e autonomia
 
-1. Acesso limitado a pastas de trabalho autorizadas pelo usuário.
-2. Leitura pode ser automática dentro dos diretórios permitidos.
-3. Alterações de código devem apresentar resumo/diff e manter possibilidade de desfazer.
-4. Exclusões, instalações, alterações de sistema, comandos privilegiados e ações externas exigem confirmação explícita.
-5. Comandos de terminal devem usar uma lista de operações permitidas; não executar texto arbitrário recebido do modelo.
-6. Segredos, tokens, senhas e dados pessoais não devem ser gravados no repositório nem enviados ao modelo sem necessidade.
-7. A autonomia pode ser pausada, limitada ou revogada pelo usuário a qualquer momento.
-8. A Iasmin deve explicar quando não souber algo e não afirmar que executou uma ação sem confirmação do programa.
+1. Acesso futuro limitado a pastas de trabalho autorizadas pelo usuário.
+2. Alterações de código devem apresentar resumo/diff e manter possibilidade de desfazer.
+3. Exclusões, instalações, alterações de sistema, comandos privilegiados e ações externas exigem confirmação explícita.
+4. O primeiro protótipo não executa comandos nem tem acesso aos arquivos do usuário.
+5. Segredos, tokens, senhas e dados pessoais não devem ser gravados no repositório.
+6. A autonomia pode ser pausada, limitada ou revogada a qualquer momento.
 
 ## Documentação
 
@@ -73,26 +75,8 @@ As tecnologias são escolhas iniciais, não compromissos irreversíveis. Devem s
 - [Arquitetura](docs/ARCHITECTURE.md) — componentes e comunicação.
 - [Personalidade](docs/PERSONALITY.md) — identidade conversacional da Iasmin.
 - [Registro de decisões](docs/DECISIONS.md) — decisões técnicas e de produto.
+- [Protótipo local](docs/LOCAL_MVP.md) — instalação, comandos e memória.
 
-## Desenvolvimento
+## Privacidade do repositório
 
-O projeto ainda está em fase de planejamento. Cada etapa deverá produzir uma entrega pequena, testável e documentada. Não instalar todos os componentes de uma vez nem comprometer a instalação funcional do ComfyUI Vulkan.
-
-## Licença
-
-A licença ainda não foi escolhida. Não presumir permissões de redistribuição para modelos, vozes, imagens ou dependências de terceiros.
-
-
-## Instalação centralizada no Windows
-
-A instalação da Iasmin deve ficar concentrada em uma única pasta-raiz, para evitar espalhar runtimes, modelos, voz, memória e configurações pelo computador.
-
-Caminho sugerido:
-
-```text
-%USERPROFILE%\AI\Iasmin\
-```
-
-A estrutura prevista está documentada em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). O repositório Git pode ficar nessa própria pasta; arquivos grandes e dados locais serão ignorados pelo Git.
-
-**Exceção planejada:** o ComfyUI Vulkan já instalado continuará na localização atual. A Iasmin fará integração por API local, sem duplicar modelos nem mover a instalação existente. Drivers AMD/Vulkan e componentes do próprio Windows continuam sendo dependências do sistema; portanto, a proposta é uma instalação concentrada/portável, não uma promessa de que absolutamente nenhum componente ficará fora da pasta.
+Modelos GGUF, banco SQLite, conversas, arquivos locais, configurações privadas e segredos não devem ser enviados ao GitHub. O repositório contém somente código e documentação. O ComfyUI Vulkan existente permanece independente e não tem seu Python ou modelos copiados para a Iasmin.

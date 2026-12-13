@@ -1,0 +1,49 @@
+"""Orquestra conversa, personalidade, memória e modelo local."""
+
+from .config import AppConfig
+from .memory import MemoryStore
+from .personality import build_system_prompt
+from .provider import KoboldCppClient
+
+
+class IasminAssistant:
+    def __init__(self, config: AppConfig):
+        self.config = config
+        self.memory = MemoryStore(config.database_path)
+        self.provider = KoboldCppClient(
+            api_base_url=config.api_base_url,
+            model_name=config.model_name,
+            timeout_seconds=config.timeout_seconds,
+            temperature=config.temperature,
+            max_tokens=config.max_tokens,
+        )
+        self.conversation_id = self.memory.get_or_create_conversation()
+
+    def new_conversation(self) -> int:
+        self.conversation_id = self.memory.create_conversation()
+        return self.conversation_id
+
+    def respond(self, user_text: str) -> str:
+        user_text = user_text.strip()
+        if not user_text:
+            raise ValueError("Escreva uma mensagem antes de enviar.")
+
+        self.memory.add_message(self.conversation_id, "user", user_text)
+        saved_memories = self.memory.list_memories(limit=100)
+        system_prompt = build_system_prompt(
+            saved_memories,
+            max_chars=self.config.memory_context_chars,
+        )
+        history = self.memory.recent_messages(
+            self.conversation_id,
+            limit=self.config.history_messages,
+        )
+        messages = [{"role": "system", "content": system_prompt}]
+        messages.extend(
+            {"role": item["role"], "content": item["content"]}
+            for item in history
+        )
+
+        answer = self.provider.chat(messages)
+        self.memory.add_message(self.conversation_id, "assistant", answer)
+        return answer
