@@ -5,10 +5,12 @@ from collections.abc import Callable
 from .config import AppConfig
 from .memory import MemoryStore
 from .personality import (
+    LIGHT_CONTEXT_PROMPT,
     MICRO_CONVERSATION_PROMPT,
     QUICK_CONVERSATION_PROMPT,
     build_system_prompt,
     is_lightweight_casual_message,
+    is_lightweight_contextual_turn,
     is_micro_casual_message,
     is_short_conversational_turn,
     is_standalone_simple_code_request,
@@ -65,6 +67,26 @@ class IasminAssistant:
             elif not simple_code_mode:
                 # Conversa casual não precisa de uma resposta de vários parágrafos.
                 request_max_tokens = 96
+        elif (
+            not enable_thinking
+            and not requests_memory_exclusion(user_text)
+            and is_lightweight_contextual_turn(user_text)
+        ):
+            # Conversa comum: instrução mínima, sem memórias permanentes e com
+            # apenas quatro trocas recentes para preservar o assunto em andamento.
+            history = self.memory.recent_messages(
+                self.conversation_id,
+                limit=min(self.config.history_messages, 8),
+            )
+            messages = [{"role": "system", "content": LIGHT_CONTEXT_PROMPT}]
+            for item in history:
+                content = item["content"]
+                if item["role"] == "assistant":
+                    content = strip_reasoning_tags(content)
+                    if not content:
+                        continue
+                messages.append({"role": item["role"], "content": content})
+            request_max_tokens = 96
         else:
             exclude_long_term_memory = requests_memory_exclusion(user_text)
             saved_memories = (
