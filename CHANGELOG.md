@@ -1,3 +1,10 @@
+## [0.2.14] — Suíte de regressão aprovada no Windows
+
+- O usuário atualizou a branch main após a correção do classificador e executou a suíte completa em 13/12/2026.
+- Resultado confirmado: 36/36 testes aprovados em 0,736 s, sem falhas.
+- A validação automatizada cobre memória, histórico, modo rápido, Thinking por requisição, prompts de personalidade, streaming e continuidade em perguntas curtas contextuais.
+- Próxima validação: conversar com o Qwen3.5 real e avaliar naturalidade, discordância respeitosa, preferências simuladas e continuidade durante uma partida.
+
 ## [0.2.13] — Correção do classificador e alinhamento dos testes
 
 - Corrigido o classificador de pedidos simples de código: a palavra “código” não deve, por si só, fazer o sistema interpretar uma função independente como continuação de outro assunto.
