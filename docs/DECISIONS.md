@@ -174,4 +174,4 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 
 **Compatibilidade:** o orquestrador só passa `max_tokens` quando um limite específico é necessário. Assim, implementações de provedor e doubles de teste que usam a interface anterior continuam funcionando em chamadas comuns.
 
-**Validação:** a execução do usuário encontrou 29 testes aprovados e dois erros com `TypeError` porque `CaptureProvider.chat()` não aceitava `max_tokens`. A correção foi publicada; a suíte completa ainda precisa ser executada novamente no Windows do usuário.
+**Validação:** em 13/12/2026, o usuário executou a suíte completa no Windows após a correção: 31 testes aprovados em 0,542 s, sem erros. A compatibilidade automatizada está confirmada; a medição de latência e a qualidade comportamental do modelo continuam sendo validações separadas.
