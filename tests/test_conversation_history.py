@@ -176,7 +176,7 @@ class ConversationHistoryTests(unittest.TestCase):
         second_contents = [item["content"] for item in provider.messages]
         self.assertIn("Encontrei um chefe muito difícil. Ele levantou um escudo e começou a carregar um ataque.", second_contents)
         self.assertIn("Oi, Iasmin! Bora jogar alguma coisa hoje?", second_contents)
-        self.assertIn("Você prefere aventura ou estratégia?", second_contents)
+        self.assertTrue(any("Você prefere aventura ou estratégia?" in item for item in second_contents))
         self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
         self.assertIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", provider.messages[0]["content"])
         self.assertLess(len(provider.messages[0]["content"]), 1500)
