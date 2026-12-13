@@ -39,3 +39,5 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Definido como candidato inicial o `unsloth/Qwen3.5-9B-GGUF` — `Qwen3.5-9B-Q4_K_M.gguf`, 5,68 GB.
 - Registrado o SHA-256 publicado para validar o arquivo após o download.
 - O carregamento e a geração de texto ainda precisam ser testados localmente.
+
+- Pré-download do Qwen: 71,24 GB livres no disco C e 8,26 GB de RAM disponíveis; modelo fixado na revisão `9f870da1e1c96da710c13926d36c6946bb7ebb38` para tornar a verificação SHA-256 reproduzível.
