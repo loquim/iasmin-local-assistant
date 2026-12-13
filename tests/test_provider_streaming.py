@@ -78,6 +78,24 @@ class StreamingProviderTests(unittest.TestCase):
         self.assertTrue(payload["chat_template_kwargs"]["enable_thinking"])
 
     @patch("core.provider.urlopen")
+    def test_request_can_override_max_tokens_for_short_replies(self, mock_urlopen):
+        mock_urlopen.return_value = FakeStreamingResponse([
+            sse_line({"choices": [{"delta": {"content": "Oi!"}}]}),
+            b"data: [DONE]\n",
+        ])
+
+        answer = self.client.chat(
+            [{"role": "user", "content": "Oi"}],
+            on_token=lambda chunk: None,
+            max_tokens=24,
+        )
+
+        request = mock_urlopen.call_args.args[0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(answer, "Oi!")
+        self.assertEqual(payload["max_tokens"], 24)
+
+    @patch("core.provider.urlopen")
     def test_reasoning_only_stream_fails_without_second_generation(self, mock_urlopen):
         mock_urlopen.return_value = FakeStreamingResponse([
             sse_line({"choices": [{"delta": {"reasoning_content": "pensamento oculto"}}]}),
