@@ -155,12 +155,14 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.memory.add_memory(
             "NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", category="projeto"
         )
+        # Existe uma conversa arquivada, mas a nova atividade começa sem herdá-la.
         assistant.memory.add_message(
             assistant.conversation_id, "user", "Antes conversamos sobre programação."
         )
         assistant.memory.add_message(
             assistant.conversation_id, "assistant", "A conversa anterior era sobre código."
         )
+        assistant.new_conversation()
 
         assistant.respond("Oi, Iasmin! Bora jogar alguma coisa hoje?")
         first_messages = list(provider.messages)
@@ -188,6 +190,9 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Não dá para concluir uma fraqueza só pela resistência.")
         assistant.provider = provider
+        assistant.memory.add_memory(
+            "MEMORIA_PERMANENTE_NAO_ENVIAR", category="geral"
+        )
         assistant.memory.add_message(
             assistant.conversation_id, "user",
             "O chefe levanta um escudo e prepara um ataque."
@@ -202,7 +207,7 @@ class ConversationHistoryTests(unittest.TestCase):
         prompt = provider.messages[0]["content"]
         self.assertIn("resistência a um elemento não prova fraqueza a outro", prompt)
         self.assertIn("não invente fatos, mecânicas ou intenções", prompt)
-        self.assertNotIn("MEMORIA_PERMANENTE", prompt)
+        self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 96)
 
