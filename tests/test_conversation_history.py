@@ -148,6 +148,39 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIsNone(provider.max_tokens)
         self.assertFalse(provider.enable_thinking)
 
+    def test_game_invitation_uses_quick_prompt_then_next_turn_keeps_history(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Bora! Você prefere aventura ou estratégia?")
+        assistant.provider = provider
+        assistant.memory.add_memory(
+            "NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", category="projeto"
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "user", "Antes conversamos sobre programação."
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "assistant", "A conversa anterior era sobre código."
+        )
+
+        assistant.respond("Oi, Iasmin! Bora jogar alguma coisa hoje?")
+        first_messages = list(provider.messages)
+        self.assertEqual(len(first_messages), 2)
+        self.assertIn("Priorize somente a mensagem atual", first_messages[0]["content"])
+        self.assertNotIn("HISTÓRICO", first_messages[0]["content"])
+        self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", first_messages[0]["content"])
+        self.assertFalse(provider.enable_thinking)
+
+        assistant.respond(
+            "Encontrei um chefe muito difícil. Ele levantou um escudo e começou a carregar um ataque."
+        )
+        second_contents = [item["content"] for item in provider.messages]
+        self.assertIn("Encontrei um chefe muito difícil. Ele levantou um escudo e começou a carregar um ataque.", second_contents)
+        self.assertIn("Oi, Iasmin! Bora jogar alguma coisa hoje?", second_contents)
+        self.assertIn("Você prefere aventura ou estratégia?", second_contents)
+        self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
+        self.assertLess(len(provider.messages[0]["content"]), 1200)
+        self.assertFalse(provider.enable_thinking)
+
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Ele ficou vulnerável depois de perder o escudo.")
@@ -170,6 +203,8 @@ class ConversationHistoryTests(unittest.TestCase):
             contents,
         )
         self.assertIn("Por que ele fez isso?", contents)
+        self.assertIn("HISTÓRICO E MEMÓRIA", provider.messages[0]["content"])
+        self.assertLess(len(provider.messages[0]["content"]), 1200)
         self.assertFalse(provider.enable_thinking)
 
     def test_technical_request_enables_thinking_and_keeps_context(self):
