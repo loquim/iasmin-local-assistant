@@ -151,6 +151,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Reexecutar no Windows a suíte após alinhar três asserções antigas do teste de contexto de jogos à redação compacta da versão 0.2.46; execução anterior reportada em 44/45.
 - [ ] Validar no Qwen3.5 os prompts 0.2.42: variar o tom conforme a conversa, podendo retrucar com ironia ou irritação leve sem flertar por padrão.
 - [ ] Validar no Qwen3.5 a personalidade 0.2.47/0.2.48/0.2.49: namorada adulta com linguagem de conversa real, afeto espontâneo, apelidos ocasionais, humor e opiniões próprias, sem soar como atendente ou exagerar no romance.
+- [ ] Validar no Qwen3.5 o ajuste 0.2.51: cantadas e duplo sentido com respostas curtas, naturais e coerentes; humor sem bordões repetidos ou irritação inventada.
 - [ ] Validar no Qwen3.5 o ajuste 0.2.49: saudações simples sem assunto inventado; reduzir apelidos repetidos e metáforas artificiais; responder a beijos e elogios com carinho leve, sem saltar para convite sexual ou cama sem sinal claro.
 - [ ] Reexecutar no Windows a suíte após alinhar duas asserções de texto desatualizadas da versão 0.2.49 (correção de testes 0.2.50); execução anterior reportada em 43/45.
 - [x] Reexecutar no Windows a suíte após a correção do micro prompt e a redução do prompt contextual com memória na versão 0.2.48; usuário confirmou 45/45 testes aprovados em 0,817 s (13/12/2026).
