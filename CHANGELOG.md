@@ -1,3 +1,10 @@
+## [0.2.30] — Recuperação da concisão no contexto leve
+
+- Restaurada no prompt contextual leve a orientação para preferir até duas frases completas em conversas comuns, sem transformar isso em um limite rígido para pedidos detalhados.
+- Alinhados os testes de personalidade e contexto de jogo à redação atual sobre palpites como hipóteses, custo/risco e ausência de ações dentro do jogo.
+- Mantidos sem alteração o roteamento, o histórico recente de até oito mensagens, o Thinking e os limites de geração.
+- A suíte completa ainda precisa ser executada no Windows do usuário; a versão não deve ser considerada validada até essa confirmação.
+
 ## [0.2.29] — Correção das expectativas textuais dos testes
 
 - Corrigido o teste do prompt de jogo para verificar a formulação atual “pode sugerir palpites comuns do gênero”.
