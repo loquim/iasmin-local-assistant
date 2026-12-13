@@ -1,4 +1,5 @@
 ## [0.2.21] — Correções de roteamento e regressões dos testes
+- Validação confirmada pelo usuário em 13/12/2026 no Windows: 44/44 testes aprovados em 0,797 s, sem falhas.
 
 - Corrigido o classificador do modo leve: perguntas explícitas sobre o que estamos fazendo ou sobre o que a Iasmin lembra do projeto consultam as memórias permanentes relevantes, em vez de usar somente o diálogo recente.
 - Ajustado o teste da janela de histórico configurável para solicitar uma análise detalhada, exercitando intencionalmente o caminho de contexto completo (12 mensagens), enquanto a conversa normal continua limitada a 8.
