@@ -196,4 +196,6 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 
 **Modo compacto:** perguntas gerais curtas e autossuficientes podem omitir histórico e memórias antigas para reduzir o prefill, desde que não façam referência a projetos, conversas anteriores ou contexto pessoal. Saudações comuns, incluindo "Oi, Iasmin! Tudo bem?", devem ser reconhecidas pelo micro-modo.
 
-**Validação pendente:** a nova classificação e os caminhos compactos foram cobertos por testes automatizados, mas a suíte atualizada e os tempos reais ainda precisam ser confirmados no computador do usuário.
+**Caminho de código simples:** pedidos independentes e curtos para criar funções podem usar o prompt compacto sem Thinking nem histórico antigo. A regra exige um início explícito de criação de função e rejeita sinais de projeto, sistema, arquivos, bugs, arquitetura ou integração. Pedidos associados a um projeto continuam recebendo histórico e memória relevantes.
+
+**Validação pendente:** a suíte atualizada e os tempos reais ainda precisam ser confirmados no computador do usuário. A primeira execução da suíte 0.2.12-dev encontrou uma expectativa incorreta em um teste: ele exigia mais de duas mensagens mesmo num banco de teste sem histórico prévio. O teste foi reescrito para verificar o caminho compacto e não exigir mensagens que não existem.
