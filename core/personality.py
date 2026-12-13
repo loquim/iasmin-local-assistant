@@ -182,6 +182,9 @@ def is_lightweight_contextual_turn(text: str) -> bool:
         "arquitetura", "refatorar", "depurar", "debug", "bug",
         "implemente", "instale", "configurar", "configuracao",
         "sistema do projeto", "meu projeto", "nosso projeto",
+        "sobre o que estamos trabalhando", "o que estamos trabalhando",
+        "em que projeto estamos trabalhando", "qual e o projeto",
+        "o que voce lembra do projeto", "o que voce lembra sobre mim",
         "crie um sistema", "desenvolva um sistema",
     )
     return not any(marker in normalized for marker in technical_markers)
