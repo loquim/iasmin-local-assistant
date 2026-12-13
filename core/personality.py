@@ -21,6 +21,31 @@ def _normalize_intent(text: str) -> str:
     return " ".join(normalized.split())
 
 
+CONTEXTUAL_REFERENCE_WORDS = {
+    "projeto", "meu", "minha", "nosso", "nossa", "jogo", "arquivo",
+    "codigo", "historico", "antes", "continuar", "retomar", "lembra",
+    "isso", "esse", "essa", "esses", "essas", "aquele", "aquela",
+    "aquilo", "ele", "ela", "eles", "elas", "nele", "nela", "deles",
+    "delas", "desse", "dessa", "desses", "dessas", "aqui", "ali",
+    "la", "agora", "ainda", "entao", "assim", "tambem",
+}
+
+CONTEXTUAL_REFERENCE_PHRASES = (
+    "conversa anterior", "essa funcao", "aquela funcao", "na aplicacao",
+    "e agora", "como assim", "o que aconteceu", "o que faco",
+    "o que eu faco", "por que ele", "por que ela", "desse jeito",
+    "dessa forma", "nesse caso", "nesse projeto",
+)
+
+
+def _has_contextual_reference(normalized: str) -> bool:
+    """Evita tratar referências ao diálogo em andamento como pedidos isolados."""
+    words = set(normalized.split())
+    return bool(CONTEXTUAL_REFERENCE_WORDS.intersection(words)) or any(
+        phrase in normalized for phrase in CONTEXTUAL_REFERENCE_PHRASES
+    )
+
+
 def is_lightweight_casual_message(text: str) -> bool:
     """Reconhece apenas mensagens curtas e autossuficientes de conversa casual."""
     normalized = _normalize_intent(text)
@@ -48,22 +73,7 @@ def is_lightweight_casual_message(text: str) -> bool:
 
     # Perguntas gerais curtas podem usar o prompt compacto, desde que não
     # dependam de contexto pessoal, histórico ou de um projeto em andamento.
-    contextual_words = {
-        "projeto", "meu", "minha", "nosso", "nossa", "jogo", "arquivo",
-        "codigo", "historico", "antes", "continuar", "retomar", "lembra",
-        "isso", "esse", "essa", "esses", "essas", "aquele", "aquela",
-        "ele", "ela", "eles", "elas", "aqui", "ali", "la", "agora",
-        "ainda", "entao",
-    }
-    contextual_phrases = (
-        "conversa anterior", "essa funcao", "aquela funcao", "na aplicacao",
-        "e agora", "como assim", "o que aconteceu", "o que faco",
-        "o que eu faco", "por que ele", "por que ela",
-    )
-    words = set(normalized.split())
-    if contextual_words.intersection(words) or any(
-        phrase in normalized for phrase in contextual_phrases
-    ):
+    if _has_contextual_reference(normalized):
         return False
 
     standalone_question_starts = (
@@ -88,13 +98,14 @@ def is_standalone_simple_code_request(text: str) -> bool:
         return False
 
     contextual_markers = (
-        "projeto", "meu ", "minha ", "nosso ", "nossa ", "jogo",
-        "arquivo", "sistema", "bug", "bugs", "depurar", "debug",
-        "refatorar", "arquitetura", "integrar", "integracao",
-        "historico", "conversa anterior", "continuar", "retomar",
-        "classe", "banco de dados", "api",
+        "sistema", "bug", "bugs", "depurar", "debug", "refatorar",
+        "arquitetura", "integrar", "integracao", "classe",
+        "banco de dados", "api",
     )
-    return not any(marker in normalized for marker in contextual_markers)
+    return (
+        not any(marker in normalized for marker in contextual_markers)
+        and not _has_contextual_reference(normalized)
+    )
 
 
 MICRO_CONVERSATION_PROMPT = """Você é Iasmin: natural, breve e espontânea em português brasileiro. Tenha opiniões próprias e discorde com respeito quando fizer sentido; não finja sentimentos reais.
