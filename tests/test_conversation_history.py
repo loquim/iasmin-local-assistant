@@ -74,7 +74,7 @@ class ConversationHistoryTests(unittest.TestCase):
                 f"Resposta antiga da Iasmin {index}.",
             )
 
-        assistant.respond("Esta é a mensagem mais recente.")
+        assistant.respond("Explique detalhadamente o histórico desta conversa e identifique o padrão.")
         context = [
             item for item in provider.messages
             if item["role"] != "system"
@@ -83,7 +83,7 @@ class ConversationHistoryTests(unittest.TestCase):
 
         self.assertEqual(len(context), self.config.history_messages)
         self.assertNotIn("Mensagem antiga do usuário 0.", contents)
-        self.assertIn("Esta é a mensagem mais recente.", contents)
+        self.assertIn("Explique detalhadamente o histórico desta conversa e identifique o padrão.", contents)
 
     def test_legacy_think_blocks_are_removed_from_model_history(self):
         assistant = IasminAssistant(self.config)
