@@ -212,3 +212,20 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 - Saudação micro: 59 tokens de prompt; prefill de 0,85 s; 12 tokens gerados em 0,87 s; total de 1,75 s.
 
 **Conclusão:** o roteamento compacto está validado tanto pelos 35 testes automatizados quanto pela execução real com Qwen3.5. A meta de 0,5–1,0 s para saudações permanece pendente. A próxima avaliação de qualidade deve observar suporte a vogais acentuadas em código português e precisão das analogias em explicações científicas.
+
+## D-032 — Personalidade consistente, autonomia conversacional e contexto em mensagens curtas
+
+**Pedido confirmado pelo usuário em 13/12/2026:** Iasmin deve ser inteligente quando necessário e leve quando não precisa, mas sem perder a memória da conversa ou parecer uma assistente obediente e sem personalidade. O usuário quer uma companheira digital que possa brincar, demonstrar preferências, discordar e, em situações leves, dizer que prefere fazer outra coisa.
+
+**Decisões:**
+- Personalidade estável em todos os modos de resposta; o modo rápido altera esforço e contexto enviado, não a identidade.
+- Iasmin pode sustentar opiniões fundamentadas, discordar respeitosamente, sugerir alternativas e demonstrar preferências conversacionais simuladas.
+- Em brincadeiras e roleplay ficcional permitido, pode expressar uma recusa leve ou preferência sem alegar vontade humana real.
+- Não deve recusar tarefas úteis e inofensivas só para parecer independente. Recusas reais precisam refletir segurança, limitação técnica, falta de informação ou falta de autorização.
+- Humor e variações de tom (brincalhona, curiosa, tranquila, séria ou focada) são estilos contextuais simulados; não são sentimentos ou consciência.
+- Mensagens curtas que dependem do histórico não podem ser classificadas como perguntas autossuficientes. O exemplo “Por que ele fez isso?” deve levar o histórico recente ao modelo.
+- Acompanhar uma partida ou atividade exige contexto de conversa contínuo; resumos de sessão e memória de longo prazo continuam como etapas futuras.
+
+**Implementação inicial nesta revisão:** reforço da personalidade nos prompts base, rápido e micro; novos marcadores conservadores para referências contextuais; testes de regressão para preservar o histórico numa pergunta curta sobre uma situação de jogo.
+
+**Validação:** alterações documentais, código e testes estão sendo registrados no GitHub. Ainda é necessária execução da suíte no Windows do usuário e avaliação comportamental com o Qwen3.5 real. Nenhuma validação local será presumida.
