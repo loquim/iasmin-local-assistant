@@ -107,3 +107,6 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Adicionados testes automatizados para leitura de blocos SSE, retorno consolidado e fluxo vazio.
 - O histórico enviado ao modelo deve ser inspecionado pelo usuário com `/history`; a resposta anterior do Qwen não é prova de que o histórico estava ausente.
 - Ainda é necessária validação local da atualização e teste de streaming na instalação KoboldCpp 1.126.2.
+
+- Verificação local do comando `/history` concluída: após iniciar novamente o CLI, o usuário confirmou que mensagens anteriores de usuário e Iasmin continuam listadas no SQLite.
+- Isso confirma persistência e leitura do histórico. A interpretação correta pelo Qwen e a exibição incremental do streaming ainda aguardam teste específico.
