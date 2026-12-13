@@ -184,7 +184,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", "\n".join(second_contents))
         self.assertLess(len(provider.messages[0]["content"]), 500)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 96)
+        self.assertEqual(provider.max_tokens, 64)
 
     def test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions(self):
         assistant = IasminAssistant(self.config)
@@ -209,7 +209,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("não invente fatos, mecânicas ou intenções", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 96)
+        self.assertEqual(provider.max_tokens, 64)
 
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
@@ -236,7 +236,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("histórico recente", provider.messages[0]["content"])
         self.assertLess(len(provider.messages[0]["content"]), 500)
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 96)
+        self.assertEqual(provider.max_tokens, 64)
 
     def test_ordinary_chat_uses_minimal_prompt_recent_history_and_no_saved_memories(self):
         assistant = IasminAssistant(self.config)
@@ -264,7 +264,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertIn("Mensagem antiga 11.", [item["content"] for item in history])
         self.assertIn("Hoje foi um dia complicado, acredita?", [item["content"] for item in history])
         self.assertFalse(provider.enable_thinking)
-        self.assertEqual(provider.max_tokens, 96)
+        self.assertEqual(provider.max_tokens, 64)
 
     def test_technical_request_enables_thinking_and_keeps_context(self):
         assistant = IasminAssistant(self.config)
