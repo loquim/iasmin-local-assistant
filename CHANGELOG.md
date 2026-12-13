@@ -67,3 +67,16 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Inicialização detectou 8.545 MB de RAM disponível; este valor é instantâneo e não representa o consumo máximo durante o uso.
 - Flash Attention estava ativado. O log registrou `jinja=false` e heurística `ChatML (Generic)`; revisar template em teste separado, sem alterar uma configuração que já funciona antes de comparar.
 - Conclusão: primeira execução funcional e desempenho inicial consistente. Ainda faltam medições de uso de memória em sessão prolongada e testes de estabilidade/qualidade adicionais.
+
+## [0.2.0] — Primeiro núcleo conversacional e memória
+
+- Adicionado adaptador HTTP para a API OpenAI-compatível local do KoboldCpp, usando somente a biblioteca padrão do Python.
+- Adicionado prompt-base da personalidade contextual da Iasmin.
+- Adicionado orquestrador de conversa com histórico recente.
+- Adicionado banco SQLite local para conversas, mensagens e memórias explícitas.
+- Adicionados comandos CLI para iniciar conversa, consultar memórias, salvar, corrigir e apagar memórias.
+- Adicionada configuração de exemplo e validação para restringir a API a localhost.
+- Adicionados testes automatizados iniciais para persistência SQLite e prompt de personalidade.
+- Adicionado inicializador PowerShell e documentação de preparação em ambiente Python isolado.
+- Os dados em data/ e a configuração privada config/iasmin.local.json permanecem fora do Git.
+- A implementação foi enviada ao repositório; execução local e testes automatizados ainda aguardam validação no computador do usuário.
