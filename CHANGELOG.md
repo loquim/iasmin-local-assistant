@@ -1,3 +1,13 @@
+## [0.2.22] — Respostas leves completas e mais curtas
+
+- O prompt mínimo agora pede até duas frases curtas e completas, sem perguntas adicionais desnecessárias.
+- Reforçada a cautela em jogos: não deduzir como funciona um escudo ou uma fraqueza elemental sem evidência.
+- Reduzido de 96 para 64 tokens o teto de geração nas conversas comuns com histórico recente. Convites rápidos e saudações mantêm seus limites próprios; tarefas complexas permanecem no caminho completo.
+- A conversa real em modo leve preservou contexto e discordância respeitosa, mas três respostas atingiram o teto de 96 tokens e foram cortadas no meio da frase.
+- Medições reportadas pelo usuário em 13/12/2026: saudação — 57 tokens de prompt e 2,34 s totais; descrição do chefe — 174 tokens de prompt, 9,68 s; pergunta contextual — 144 tokens, 9,21 s com cache KV; pergunta estratégica — 271 tokens, 10,28 s com cache KV. Thinking desligado nas quatro chamadas.
+- Adicionados testes para exigir concisão, cautela com mecânicas de jogo e o novo teto de 64 tokens.
+- A nova suíte e a qualidade das respostas com 64 tokens ainda aguardam validação no Windows.
+
 ## [0.2.21] — Correções de roteamento e regressões dos testes
 - Validação confirmada pelo usuário em 13/12/2026 no Windows: 44/44 testes aprovados em 0,797 s, sem falhas.
 
