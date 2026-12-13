@@ -207,7 +207,7 @@ class ConversationHistoryTests(unittest.TestCase):
         prompt = provider.messages[0]["content"]
         self.assertIn("não deduza como funciona um escudo nem fraquezas elementais sem evidência", prompt)
         self.assertIn("Não invente fatos, mecânicas, intenções ou fraquezas", prompt)
-        self.assertIn("não presuma que gelo, água, ataques físicos, distração ou itens", prompt)
+        self.assertIn("Não presuma que gelo, água, ataques físicos, distração ou itens", prompt)
         self.assertIn("testes observáveis como hipóteses, não conclusões", prompt)
         self.assertNotIn("MEMORIA_PERMANENTE_NAO_ENVIAR", prompt)
         self.assertFalse(provider.enable_thinking)
