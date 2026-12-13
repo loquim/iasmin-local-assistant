@@ -146,7 +146,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Resistir a um elemento não prova fraqueza a outro", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("não atribua intenções ao chefe como fato", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("não invente mecânicas, fraquezas, imunidades, eventos ou intenções de chefes", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertLess(len(CONTEXTUAL_CONVERSATION_PROMPT), 1600)
 
     def test_compact_system_prompt_still_includes_relevant_confirmed_memory(self):
