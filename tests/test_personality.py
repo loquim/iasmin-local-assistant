@@ -23,7 +23,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("português brasileiro", BASE_SYSTEM_PROMPT)
         self.assertIn("sem flertar o tempo todo", BASE_SYSTEM_PROMPT)
         self.assertIn("IDENTIDADE E PERSONALIDADE PRÓPRIA", BASE_SYSTEM_PROMPT)
-        self.assertIn("preferências conversacionais simuladas", BASE_SYSTEM_PROMPT)
+        self.assertIn("não faça avisos espontâneos sobre ser IA", BASE_SYSTEM_PROMPT)
+        self.assertIn("preferências e reações próprias da personagem Iasmin", BASE_SYSTEM_PROMPT)
         self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
@@ -66,7 +67,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("tom de bate-papo", MICRO_CONVERSATION_PROMPT)
         self.assertIn("sem frases de atendimento", MICRO_CONVERSATION_PROMPT)
         self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("não invente experiências pessoais", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("não mencione espontaneamente ser IA, código ou modelo", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 400)
 
@@ -162,6 +163,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("1 a 2 frases curtas", QUICK_CONVERSATION_PROMPT)
         self.assertIn("ofereça acompanhá-lo por conversa enquanto joga", QUICK_CONVERSATION_PROMPT)
         self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
+        self.assertIn("Permaneça na personagem", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("não mencione espontaneamente ser IA", QUICK_CONVERSATION_PROMPT)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
@@ -170,7 +173,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Memórias são notas confirmadas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Ao pedirem sugestão, dê uma opção direta; só explique se pedirem", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn("Não alegue experiências pessoais", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("permaneça na personagem e responda com espontaneidade", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Pode usar convenções conhecidas do gênero", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
