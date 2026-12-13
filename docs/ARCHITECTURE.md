@@ -143,3 +143,40 @@ Captura de tela e automação de entrada são experimentais. Podem ser imprecisa
 - Modelos GGUF, vozes, banco local, logs e dados pessoais fora do Git.
 - Nunca incluir segredos, tokens ou caminhos pessoais no histórico Git.
 - O usuário deve conseguir desativar rede, microfone, ferramentas e autonomia separadamente.
+
+
+## 11. Estrutura de instalação centralizada
+
+A Iasmin deve manter aplicação, runtime, modelos, memória e configurações em uma única pasta-raiz no Windows. Caminho sugerido:
+
+```text
+%USERPROFILE%\AI\Iasmin\
+├── app/                    # Código-fonte e interface
+│   └── .venv/              # Ambiente Python exclusivo da Iasmin
+├── runtime/
+│   └── koboldcpp/          # Executável/runtime local
+├── models/
+│   ├── llm/                # Modelos GGUF
+│   ├── stt/                # Modelos de reconhecimento de fala
+│   └── tts/                # Vozes e modelos de síntese
+├── data/
+│   ├── memory/             # Memória persistente
+│   ├── conversations/      # Histórico local
+│   └── logs/               # Registros
+├── config/                 # Configuração local
+├── cache/                  # Cache descartável
+├── backups/                # Cópias de segurança
+├── launchers/              # Inicializadores .bat/.ps1
+└── workspaces/             # Projetos que o usuário autorizar
+```
+
+O checkout Git pode ocupar essa própria pasta-raiz. Dados pessoais, modelos, ambientes virtuais, cache e logs devem ser ignorados pelo Git e nunca enviados ao repositório.
+
+### Limites da centralização
+
+- O ComfyUI Vulkan que já funciona permanece em seu diretório atual. A Iasmin usa a API local configurada pelo usuário, sem duplicar modelos nem modificar seu ambiente Python.
+- Drivers AMD/Vulkan e dependências compartilhadas do Windows podem continuar instalados no sistema.
+- Não instalar ferramentas ou runtimes em diretórios globais sem necessidade.
+- Todos os caminhos devem ser relativos à raiz ou definidos em configuração local, nunca codificados com o nome de usuário.
+- A aplicação deve detectar quando um runtime ou modelo está ausente e explicar como restaurá-lo.
+- Deve ser possível mover a pasta-raiz para outro disco atualizando somente a configuração, desde que caminhos externos como o ComfyUI sejam novamente apontados.
