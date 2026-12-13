@@ -105,6 +105,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("resistência a um elemento não prova fraqueza a outro", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("até duas frases curtas e completas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não deduza como funciona um escudo", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("sem perguntas extras", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 500)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
