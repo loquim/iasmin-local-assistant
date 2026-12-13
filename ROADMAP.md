@@ -44,7 +44,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Testar uma resposta longa em português: estrutura de 8 tópicos coerente, sem erro aparente; avaliação qualitativa concluída.
 - [ ] Testar estabilidade em várias mensagens e avaliar qualidade, factualidade e consistência da personalidade.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
-- [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
+- [ ] Validar localmente o núcleo Python já criado em core/ e executar os testes automatizados.
+- [ ] Confirmar persistência do histórico e das memórias após fechar e reabrir o CLI.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
 - [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
 - [ ] Permitir parar o modelo e liberar memória.
@@ -54,12 +55,13 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 
 ## Fase 2 — Personalidade e memória
 
-- [ ] Criar o perfil de personalidade da Iasmin baseado em docs/PERSONALITY.md.
-- [ ] Armazenar conversas e memórias em SQLite local.
-- [ ] Separar memória de longo prazo, histórico recente, tarefas e notas de projeto.
-- [ ] Permitir consultar, corrigir, exportar e apagar memórias pela interface.
-- [ ] Criar resumo de sessão para retomar trabalho após fechar o aplicativo.
-- [ ] Não transformar inferências do modelo em fatos sem indicação de incerteza.
+- [x] Criar o prompt-base da personalidade em core/personality.py, com tom contextual e regras de honestidade.
+- [x] Criar camada SQLite em core/memory.py para conversas, mensagens e memórias confirmadas.
+- [x] Adicionar comandos CLI para listar, corrigir e apagar memórias; salvar memória somente por solicitação explícita.
+- [ ] Validar no computador do usuário que histórico e memória persistem após reiniciar.
+- [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
+- [ ] Criar resumo de sessão para retomar projetos longos.
+- [x] Não transformar automaticamente inferências do modelo em fatos persistentes.
 
 **Critério de saída:** Iasmin retoma informações autorizadas de um projeto e o usuário consegue revisar e apagar o que foi guardado.
 
