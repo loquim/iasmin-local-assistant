@@ -10,9 +10,10 @@ class CaptureProvider:
     def __init__(self):
         self.messages = None
 
-    def chat(self, messages, on_token=None, enable_thinking=False):
+    def chat(self, messages, on_token=None, enable_thinking=False, max_tokens=None):
         self.messages = messages
         self.enable_thinking = enable_thinking
+        self.max_tokens = max_tokens
         return "Vou responder somente com base no histórico."
 
 
@@ -54,6 +55,7 @@ class MemoryScopeTests(unittest.TestCase):
         self.assertIn("MODO DESTA RESPOSTA — HISTÓRICO SEM MEMÓRIA PERMANENTE", system_message)
         self.assertIn("arquitetura de jogo 2D", all_content)
         self.assertIn("separar lógica, apresentação e dados", all_content)
+        self.assertIsNone(self.provider.max_tokens)
 
     def test_normal_request_still_receives_saved_memory(self):
         self.assistant.memory.add_memory(
