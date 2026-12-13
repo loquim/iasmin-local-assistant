@@ -186,7 +186,7 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 80)
 
-    def test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions(self):
+    def test_game_context_prompt_labels_weaknesses_as_hypotheses(self):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Não dá para concluir uma fraqueza só pela resistência.")
         assistant.provider = provider
