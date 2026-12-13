@@ -88,3 +88,6 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Testada a aplicação CLI com o KoboldCpp: resposta real em português recebida pela interface própria da Iasmin.
 - Memória explícita de projeto salva como registro nº 1 e exibida pelo comando `/memories`.
 - A confirmação de persistência após fechar e reabrir o processo permanece pendente.
+
+- Confirmada a persistência SQLite após encerrar e reabrir o CLI: a memória nº 1 foi recuperada com o mesmo conteúdo pelo comando `/memories`.
+- Próximo teste: confirmar que o contexto de memória é enviado ao modelo e lembrado numa resposta normal.
