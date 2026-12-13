@@ -69,11 +69,12 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Implementar streaming SSE na API do KoboldCpp para exibir respostas progressivamente no terminal.
 - [x] Adicionar fallback para resposta completa quando o SSE não fornecer texto final; não exibir `reasoning_content`.
 - [x] Confirmar no computador do usuário que `/history` recupera mensagens de sessões anteriores do SQLite.
-- [ ] Confirmar visualmente que as novas respostas aparecem em fluxo, antes de o modelo terminar.
+- [x] Confirmar visualmente no computador do usuário que as respostas aparecem progressivamente antes de o modelo terminar (teste real aprovado em 12/12/2026).
 - [ ] Validar no computador do usuário o fallback quando o fluxo contém somente raciocínio separado.
 - [x] Implementar exclusão determinística das memórias permanentes quando o usuário pede para não utilizá-las.
 - [x] Manter o histórico recente disponível no mesmo turno, mesmo quando a memória permanente é excluída.
 - [ ] Testar localmente a exclusão de memórias e a compreensão do histórico após esta atualização.
+- [ ] Validar que Iasmin prioriza a mensagem mais recente e não resume o histórico sem solicitação.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.

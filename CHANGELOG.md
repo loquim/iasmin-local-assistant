@@ -129,3 +129,12 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Se o fluxo terminar sem texto final, o cliente repete automaticamente a solicitação em modo não-streaming para tentar recuperar a resposta final em vez de apresentar erro vazio.
 - Adicionado teste automatizado simulando fluxo com somente `reasoning_content`, validando fallback e garantindo que o conteúdo de raciocínio não seja exibido.
 - O fallback foi implementado no repositório, mas ainda precisa ser testado com o Qwen3.5 e KoboldCpp reais no computador do usuário.
+
+
+## [0.2.4] — Prioridade ao pedido atual e streaming validado
+
+- O usuário confirmou que a resposta agora aparece progressivamente no terminal durante a geração, usando KoboldCpp 1.126.2 e Qwen3.5 9B.
+- O item de validação visual do streaming foi marcado como concluído no roadmap. O fallback para fluxos sem conteúdo final ainda não foi validado manualmente no computador.
+- Ajustado o prompt-base para deixar explícito que a mensagem mais recente tem prioridade; histórico serve como contexto e não deve ser retomado espontaneamente.
+- Incluídas orientações para não substituir perguntas atuais por resumos antigos e para respeitar formatos pedidos, como quantidade de frases.
+- Adicionado teste automatizado para a presença dessas regras no prompt. A execução local do conjunto atualizado e a confirmação comportamental com o modelo ainda estão pendentes.

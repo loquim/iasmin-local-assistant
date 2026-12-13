@@ -15,6 +15,12 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
 
+    def test_latest_user_request_has_priority_over_history(self):
+        self.assertIn("A mensagem mais recente do usuário é a prioridade principal", BASE_SYSTEM_PROMPT)
+        self.assertIn("não como uma pauta que precisa ser retomada", BASE_SYSTEM_PROMPT)
+        self.assertIn("Não faça resumo de conversas", BASE_SYSTEM_PROMPT)
+        self.assertIn("quantidade de frases", BASE_SYSTEM_PROMPT)
+
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(
             [{"category": "projeto", "content": "O jogo se chama Teste"}],
