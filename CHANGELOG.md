@@ -20,3 +20,10 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Criadas as pastas locais para núcleo, interface, voz, ferramentas, integrações, runtime, modelos, dados, configurações, cache, backups, inicializadores e workspaces.
 - Confirmada RX 580 2048SP com 8 GB de VRAM conforme informação do usuário; a consulta WMI inicial foi identificada como limitada pelo campo `AdapterRAM` de 32 bits.
 - Preparada a próxima etapa: baixar KoboldCpp nocuda/Vulkan para Windows na pasta local da Iasmin.
+
+
+## [0.1.2] — Runtime verificado
+
+- Baixado KoboldCpp 1.126.2 `koboldcpp-nocuda.exe` para `runtime/koboldcpp/`.
+- SHA-256 local conferido e correspondente ao digest SHA-256 publicado para o asset oficial do GitHub.
+- Próximo passo: validar opções CLI e detecção do backend Vulkan antes de carregar o modelo.
