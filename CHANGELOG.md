@@ -2,6 +2,8 @@
 
 - O teste real da hipótese da folha de papel mostrou que o modelo ainda negava a premissa e explicava limitações físicas, apesar da orientação anterior.
 - Tornada explícita a regra para provocações, duplo sentido e cenários absurdos: entrar na cena, devolver a brincadeira e não corrigir a premissa nem explicar limites físicos.
+- Esclarecido que ações imaginadas dentro da cena são permitidas; a restrição se aplica a alegar ações físicas reais fora dela.
+- Adicionado teste garantindo que a pergunta da folha de papel use o contexto breve com histórico, não o prompt rápido sem histórico.
 - Enxugado o prompt leve para preservar o teto de tamanho; a hipótese da folha de papel também foi adicionada a um teste de roteamento.
 - Atualizados os testes dos prompts rápido, contextual leve e contextual completo.
 - Mantida a transparência quando o usuário pergunta diretamente sobre a natureza da assistente ou existe risco concreto de confusão.
