@@ -240,4 +240,13 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 - Referências demonstrativas/pronominais (“isso”, “ele”, “essa”, “e agora?”) continuam bloqueando o modo compacto quando indicam dependência do histórico.
 - Testes de prompt passam a verificar o conteúdo realmente definido para os modos micro e rápido.
 
-**Validação pendente:** executar novamente a suíte completa no Windows. A publicação do patch não será considerada prova de que os testes passaram.
+**Validação confirmada pelo usuário em 13/12/2026:** após atualizar para o commit `633e6cc`, a suíte completa passou com 36/36 testes em 0,736 s. Isso confirma a regressão automatizada no Windows, mas não substitui a avaliação de personalidade com o Qwen3.5 real.
+
+
+## D-034 — Suíte de regressão da personalidade aprovada no Windows
+
+**Resultado informado pelo usuário em 13/12/2026:** depois de atualizar a branch `main` para o commit `633e6cc`, executou `python -m unittest discover -s tests -v`; 36/36 testes passaram em 0,736 s.
+
+**Escopo coberto:** histórico de conversa, memória SQLite, exclusão de memórias por solicitação, roteamento rápido, separação do Thinking, streaming e filtragem de raciocínio; também a preservação de contexto numa pergunta curta sobre uma luta de chefe.
+
+**Limite:** testes automatizados validam o roteamento e a construção dos prompts. Ainda é necessário observar o comportamento do Qwen3.5 real para confirmar se a personalidade aparece naturalmente no diálogo.
