@@ -184,6 +184,27 @@ class ConversationHistoryTests(unittest.TestCase):
         self.assertFalse(provider.enable_thinking)
         self.assertEqual(provider.max_tokens, 128)
 
+    def test_game_context_prompt_does_not_infer_weaknesses_or_boss_intentions(self):
+        assistant = IasminAssistant(self.config)
+        provider = FakeProvider("Não dá para concluir uma fraqueza só pela resistência.")
+        assistant.provider = provider
+        assistant.memory.add_message(
+            assistant.conversation_id, "user",
+            "O chefe levanta um escudo e prepara um ataque."
+        )
+        assistant.memory.add_message(
+            assistant.conversation_id, "assistant",
+            "Pode ser um padrão defensivo, mas ainda não sabemos como funciona."
+        )
+
+        assistant.respond("Ele também resiste a fogo. Gelo é a fraqueza dele?")
+
+        prompt = provider.messages[0]["content"]
+        self.assertIn("Resistir a um elemento não prova fraqueza a outro", prompt)
+        self.assertIn("não atribua intenções ao chefe como fato", prompt)
+        self.assertFalse(provider.enable_thinking)
+        self.assertEqual(provider.max_tokens, 128)
+
     def test_short_contextual_follow_up_keeps_game_history(self):
         assistant = IasminAssistant(self.config)
         provider = FakeProvider("Ele ficou vulnerável depois de perder o escudo.")
