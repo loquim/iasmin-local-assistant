@@ -38,10 +38,18 @@ CONTEXTUAL_REFERENCE_PHRASES = (
 )
 
 
-def _has_contextual_reference(normalized: str) -> bool:
+def _has_contextual_reference(
+    normalized: str,
+    *,
+    allow_code_topic: bool = False,
+) -> bool:
     """Evita tratar referências ao diálogo em andamento como pedidos isolados."""
     words = set(normalized.split())
-    return bool(CONTEXTUAL_REFERENCE_WORDS.intersection(words)) or any(
+    reference_words = CONTEXTUAL_REFERENCE_WORDS
+    if allow_code_topic:
+        # "código" é parte normal de um pedido independente para criar uma função.
+        reference_words = reference_words - {"codigo"}
+    return bool(reference_words.intersection(words)) or any(
         phrase in normalized for phrase in CONTEXTUAL_REFERENCE_PHRASES
     )
 
@@ -104,7 +112,7 @@ def is_standalone_simple_code_request(text: str) -> bool:
     )
     return (
         not any(marker in normalized for marker in contextual_markers)
-        and not _has_contextual_reference(normalized)
+        and not _has_contextual_reference(normalized, allow_code_topic=True)
     )
 
 
