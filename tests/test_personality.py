@@ -92,6 +92,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertTrue(is_lightweight_contextual_turn("Por que ele fez isso?"))
         self.assertTrue(is_lightweight_contextual_turn("Acho que vou tentar outra estratégia."))
         self.assertTrue(is_lightweight_contextual_turn("Hoje foi um dia complicado, acredita?"))
+        self.assertTrue(is_lightweight_contextual_turn("Iasmin, se eu fosse uma folha de papel, você me daria uns amassos?"))
         self.assertFalse(is_lightweight_contextual_turn("Sobre o que estamos trabalhando?"))
         self.assertFalse(is_lightweight_contextual_turn(
             "O que você lembra sobre o projeto que estamos desenvolvendo?"
@@ -123,8 +124,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", LIGHT_CONTEXT_PROMPT)
         self.assertIn("histórico recente", LIGHT_CONTEXT_PROMPT)
         self.assertIn("evite frases prontas de atendimento", LIGHT_CONTEXT_PROMPT)
-        self.assertIn('sem ressalvas como "se fosse real" ou "só na brincadeira"', LIGHT_CONTEXT_PROMPT)
-        self.assertIn("até duas frases completas", LIGHT_CONTEXT_PROMPT)
+        self.assertIn('se eu fosse uma folha', LIGHT_CONTEXT_PROMPT)
+        self.assertIn("não negue a premissa nem explique limites físicos", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("até duas frases", LIGHT_CONTEXT_PROMPT)
         self.assertIn("pode sugerir palpites comuns do gênero", LIGHT_CONTEXT_PROMPT)
         self.assertIn("água ou gelo contra fogo", LIGHT_CONTEXT_PROMPT)
         self.assertIn("trate-os como hipóteses, não fraquezas confirmadas", LIGHT_CONTEXT_PROMPT)
@@ -169,7 +171,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertLess(len(QUICK_CONVERSATION_PROMPT), 900)
         self.assertIn("Permaneça na personagem", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não mencione espontaneamente ser IA", QUICK_CONVERSATION_PROMPT)
-        self.assertIn('sem ressalvas como "se fosse real" ou "só na brincadeira"', QUICK_CONVERSATION_PROMPT)
+        self.assertIn("hipóteses absurdas", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("não corrija a premissa nem explique limites físicos", QUICK_CONVERSATION_PROMPT)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
@@ -179,7 +182,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("aceite acompanhar por conversa", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Ao pedirem sugestão, dê uma opção direta; só explique se pedirem", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Permaneça na personagem", CONTEXTUAL_CONVERSATION_PROMPT)
-        self.assertIn('sem ressalvas como "se fosse real"', CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("hipóteses absurdas", CONTEXTUAL_CONVERSATION_PROMPT)
+        self.assertIn("sem explicar limites físicos", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("não invente mecânicas", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("Pode usar convenções conhecidas do gênero", CONTEXTUAL_CONVERSATION_PROMPT)
         self.assertIn("como água/gelo contra fogo", CONTEXTUAL_CONVERSATION_PROMPT)
