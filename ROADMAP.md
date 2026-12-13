@@ -139,3 +139,24 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 4. Não baixar modelos gigantes nem instalar dependências sem confirmar necessidade, espaço e compatibilidade.
 5. Proteger o ambiente ComfyUI Vulkan existente.
 6. Se a máquina não suportar uma configuração, reduzir contexto/camadas ou escolher uma alternativa validada, documentando a troca.
+
+
+## Decisão transversal — Instalação concentrada em uma pasta
+
+Objetivo: manter o máximo possível dos arquivos da Iasmin em uma única raiz local, sugerida como `%USERPROFILE%\AI\Iasmin\`.
+
+Estrutura esperada:
+- Aplicação e ambiente Python próprios.
+- Runtime do modelo (KoboldCpp) em subpasta local.
+- Modelos LLM, STT e TTS dentro de `models/`.
+- Memória, conversas, configurações, logs e cache dentro de `data/`, `config/` e `cache/`.
+- Inicializadores e scripts dentro de `launchers/`.
+- Backups dentro de `backups/`.
+
+- [ ] Criar e validar a estrutura centralizada antes da primeira instalação.
+- [ ] Garantir que os caminhos sejam relativos à pasta-raiz ou configuráveis.
+- [ ] Incluir dados locais, modelos, ambientes virtuais, logs e segredos no `.gitignore`.
+- [ ] Criar um inicializador que use os runtimes e modelos dentro dessa raiz.
+- [ ] Documentar backup, restauração e atualização sem espalhar arquivos pelo Windows.
+
+O ComfyUI Vulkan existente permanece onde está e será acessado pela API local. Não mover nem duplicar essa instalação durante a primeira versão. Drivers AMD/Vulkan e dependências do Windows permanecem instalados no sistema operacional.
