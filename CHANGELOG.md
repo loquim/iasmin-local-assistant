@@ -11,7 +11,9 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Motivação observada em 13/12/2026: uma função simples ativou Thinking, consumiu o limite de 700 tokens em 75,77 s e não entregou resposta final ao CLI. A pergunta geral levou 33,50 s e a saudação 22,70 s porque ambas enviaram cerca de 1,7–1,8 mil tokens de prompt.
 - Adicionado caminho compacto específico para pedidos independentes de criação de funções simples: desliga Thinking e omite histórico/memórias antigas, mas preserva o contexto em tarefas ligadas a projetos.
 - Corrigida a expectativa de um teste que exigia histórico em um caso isolado sem mensagens anteriores; o teste agora verifica o comportamento compacto pretendido.
-- Atualizações publicadas; a nova suíte local e a medição com Qwen3.5 continuam pendentes.
+- Validação automatizada confirmada pelo usuário em 13/12/2026: 35/35 testes passaram em 0,757 s no Windows.
+- Testes automatizados confirmam roteamento compacto para função simples independente, pergunta geral curta e saudação; Thinking permanece desligado nesses casos.
+- Ainda falta repetir os três prompts com o Qwen3.5 real para medir prefill, geração e tempo total após a mudança.
 
 
 ## [0.2.11] — Conversa mais natural e correção de compatibilidade
