@@ -145,6 +145,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar com o Qwen3.5 se o orçamento mínimo de 2.048 tokens e o prompt técnico focado permitem concluir raciocínio e resposta final, sem alterar limites de conversas comuns (versão 0.2.33).
 - [ ] Validar no Windows se o novo teto de 128 tokens melhora a conclusão de conversas leves com histórico, sem tornar respostas casuais longas (versão 0.2.34).
 - [ ] Validar no Qwen3.5 se a Iasmin permanece na personagem em conversas afetivas e brincadeiras, sem avisos espontâneos de que é IA, mantendo transparência quando perguntada diretamente (versão 0.2.35).
+- [ ] Reexecutar no Windows a suíte após alinhar quatro asserções textuais do prompt rápido à redação compacta da versão 0.2.35 (versão 0.2.36).
 
 - [ ] Corrigir respostas de convite para aceitar o papel de companheira conversacional de jogo, sem recusar por não controlar teclado/tela nem alegar experiências pessoais.
 - [ ] Repetir a sequência usando `/new` para isolar o teste. Na execução de 13/12/2026, o CLI retomou automaticamente a conversa anterior; o histórico continha afirmações antigas sobre resistência a fogo, contaminando a avaliação do novo chefe. O CLI agora avisa que o histórico é retomado e lembra o comando `/new`.
