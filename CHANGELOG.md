@@ -1,3 +1,12 @@
+## [0.2.28] — Sugestões diretas e prompts mais enxutos
+
+- Atendida a preferência do usuário: quando pedirem uma sugestão, Iasmin deve oferecer uma opção direta e breve; só deve explicar o motivo quando isso for solicitado.
+- Encurtado o prompt contextual completo de 1.839 para aproximadamente 1.537 caracteres, para reduzir o prefill e manter espaço para memórias confirmadas no teste de prompt compacto.
+- Mantida a possibilidade de palpites de gênero em jogos, como água/gelo contra fogo, apresentados como hipóteses.
+- Corrigido o teste da conversa de jogo para conferir a formulação real “água ou gelo contra fogo”, em vez da forma com barra.
+- Na execução do usuário da versão 0.2.27, 43/45 testes passaram; as duas falhas restantes eram expectativas automatizadas: uma divergência textual e um limite de tamanho do prompt. Não indicavam erro de execução.
+- A suíte completa da versão 0.2.28 ainda precisa ser reexecutada no Windows.
+
 ## [0.2.27] — Hipóteses calibradas e proteção de perguntas sérias
 
 - Ajustado o modo leve para permitir palpites baseados em convenções comuns de jogos (por exemplo, água/gelo contra fogo), desde que sejam apresentados como hipóteses e não como fraquezas confirmadas.
