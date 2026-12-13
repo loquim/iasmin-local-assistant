@@ -125,7 +125,12 @@ class IasminAssistant:
             "on_token": on_token,
             "enable_thinking": enable_thinking,
         }
-        if request_max_tokens is not None:
+        if enable_thinking:
+            # O orçamento precisa comportar raciocínio interno e resposta final.
+            # O piso só vale para tarefas profundas; conversas comuns preservam
+            # seus limites curtos e o valor configurado continua podendo ser maior.
+            provider_options["max_tokens"] = max(self.config.max_tokens, 1600)
+        elif request_max_tokens is not None:
             provider_options["max_tokens"] = request_max_tokens
 
         answer = self.provider.chat(messages, **provider_options)
