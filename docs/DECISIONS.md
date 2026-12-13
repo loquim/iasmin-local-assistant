@@ -88,7 +88,7 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 
 **Data:** 12/12/2026.
 
-**Resultado:** Windows identificou AMD Radeon RX 580 2048SP com 4 GB de VRAM e driver 31.0.21925.1001. O sistema reportou 15,95 GB de RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C. A pasta existente do ComfyUI Vulkan foi encontrada em `%USERPROFILE%\AI\ComfyUI-Vulkan`.
+**Resultado:** Windows identificou AMD Radeon RX 580 2048SP e driver 31.0.21925.1001. O usuário informou que a placa possui 8 GB de VRAM. A consulta Win32_VideoController.AdapterRAM reportou 4 GB, mas essa propriedade é uint32 e não consegue representar valores acima de 4.294.967.295 bytes; portanto, não confirma uma placa de 4 GB. O sistema reportou 15,95 GB de RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C. A pasta existente do ComfyUI Vulkan foi encontrada em `%USERPROFILE%\AI\ComfyUI-Vulkan`.
 
 **Implicações:** usar o modelo 9B em quantização GGUF Q4_K_M com offload parcial entre Vulkan e CPU. Começar com contexto reduzido e fechar o ComfyUI durante os primeiros testes de carga para reduzir pressão de memória. Confirmar o espaço livre novamente antes do download.
 
@@ -99,4 +99,13 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 
 **Motivo:** documentação atual do KoboldCpp recomenda a build nocuda com Vulkan para placas AMD no Windows; o mantenedor confirmou suporte ao Qwen 3.5 em versões recentes. O modelo GGUF tem licença Apache-2.0 indicada no repositório de distribuição.
 
-**Limites:** ainda precisa ser validado no computador. A RX 580 possui 4 GB VRAM, portanto o modelo será dividido entre GPU e RAM/CPU. Começar com contexto pequeno e sem ComfyUI aberto. Não baixar o encoder visual na primeira etapa.
+**Limites:** ainda precisa ser validado no computador. A RX 580 possui 8 GB VRAM conforme informado pelo usuário; ainda assim, Q4_K_M requer espaço adicional para contexto e buffers, portanto o uso de offload parcial será medido. Começar com contexto pequeno e sem ComfyUI aberto. Não baixar o encoder visual na primeira etapa.
+
+
+## D-018 — Divergência na medição de VRAM
+
+**Decisão:** considerar 8 GB de VRAM na RX 580 2048SP conforme informação do usuário, até a confirmação por ferramenta adequada.
+
+**Motivo:** o diagnóstico anterior consultou `Win32_VideoController.AdapterRAM`, que é declarado pela Microsoft como `uint32` em bytes. Esse tipo não consegue representar mais de 4.294.967.295 bytes, de modo que a leitura de 4 GB não comprova que a placa tenha apenas 4 GB.
+
+**Ação:** confirmar a capacidade com GPU-Z ou AMD Software: Adrenalin antes de ajustar o offload do modelo. Não usar AdapterRAM como fonte definitiva para placas acima de 4 GB.
