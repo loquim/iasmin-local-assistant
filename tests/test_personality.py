@@ -47,6 +47,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_lightweight_casual_message("Bora jogar aquele jogo de ontem?"))
         self.assertFalse(is_lightweight_casual_message("Oi, vamos continuar o projeto do jogo?"))
         self.assertFalse(is_lightweight_casual_message("Qual foi a ferramenta que mencionei antes?"))
+        self.assertFalse(is_lightweight_casual_message(
+            "Iasmin, se eu fosse uma folha de papel, você me daria uns amassos?"
+        ))
         self.assertTrue(is_lightweight_casual_message(
             "Por que o céu parece azul durante o dia? Explique de forma simples."
         ))
@@ -173,6 +176,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("não mencione espontaneamente ser IA", QUICK_CONVERSATION_PROMPT)
         self.assertIn("hipóteses absurdas", QUICK_CONVERSATION_PROMPT)
         self.assertIn("não corrija a premissa nem explique limites físicos", QUICK_CONVERSATION_PROMPT)
+        self.assertIn("fora da cena imaginada", QUICK_CONVERSATION_PROMPT)
 
     def test_contextual_prompt_keeps_identity_and_history_rules_compact(self):
         self.assertIn("Você é Iasmin", CONTEXTUAL_CONVERSATION_PROMPT)
