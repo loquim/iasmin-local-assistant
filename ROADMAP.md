@@ -1,0 +1,141 @@
+# Roadmap — Iasmin Local Assistant
+
+Este roadmap é a referência principal para a sequência de desenvolvimento. As caixas só devem ser marcadas quando a entrega existir e tiver sido verificada no computador do usuário.
+
+## Estado geral
+
+- [x] Repositório criado.
+- [x] Identidade e objetivos iniciais documentados.
+- [ ] Protótipo local funcional.
+- [ ] Memória persistente.
+- [ ] Conversa por texto e voz.
+- [ ] Ferramentas de computador com permissões.
+- [ ] Integração com desenvolvimento de jogos.
+- [ ] Integração com ComfyUI.
+- [ ] Companheira de jogo em um jogo próprio.
+
+## Fase 0 — Preparação e validação
+
+- [x] Registrar o nome Iasmin e as preferências de personalidade.
+- [x] Registrar o hardware conhecido: Ryzen 5 3600XT, 16 GB RAM e Radeon RX 580 com Vulkan.
+- [x] Registrar o modelo-alvo inicial: Qwen3.5 9B Q4_K_M.
+- [x] Criar README, arquitetura, decisões e este roadmap.
+- [ ] Confirmar VRAM exata da RX 580, driver AMD e espaço livre em disco.
+- [ ] Verificar a compatibilidade atual do modelo 9B GGUF com o runtime escolhido.
+- [ ] Medir consumo de RAM/VRAM, velocidade de geração e estabilidade com contexto pequeno.
+- [ ] Manter o ComfyUI Vulkan independente; não substituir nem alterar seu ambiente Python.
+
+**Critério de saída:** um modelo local responde em português de forma estável e a configuração pode ser iniciada e encerrada sem afetar o ComfyUI.
+
+## Fase 1 — Cérebro local e interface mínima
+
+- [ ] Instalar/configurar KoboldCpp com Vulkan em uma pasta separada.
+- [ ] Configurar o modelo Qwen3.5 9B Q4_K_M como primeira opção.
+- [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
+- [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
+- [ ] Criar uma interface desktop mínima com histórico de conversa.
+- [ ] Exibir estado do modelo, conexão, uso/limites e erros de forma clara.
+- [ ] Permitir parar o modelo e liberar memória.
+- [ ] Criar configurações sem gravar caminhos pessoais absolutos no Git.
+
+**Critério de saída:** abrir o aplicativo, conversar por texto, fechar e reabrir mantendo configurações e histórico.
+
+## Fase 2 — Personalidade e memória
+
+- [ ] Criar o perfil de personalidade da Iasmin baseado em docs/PERSONALITY.md.
+- [ ] Armazenar conversas e memórias em SQLite local.
+- [ ] Separar memória de longo prazo, histórico recente, tarefas e notas de projeto.
+- [ ] Permitir consultar, corrigir, exportar e apagar memórias pela interface.
+- [ ] Criar resumo de sessão para retomar trabalho após fechar o aplicativo.
+- [ ] Não transformar inferências do modelo em fatos sem indicação de incerteza.
+
+**Critério de saída:** Iasmin retoma informações autorizadas de um projeto e o usuário consegue revisar e apagar o que foi guardado.
+
+## Fase 3 — Voz
+
+- [ ] Integrar reconhecimento de fala local (candidato: whisper.cpp).
+- [ ] Integrar síntese de fala local (candidato: Piper).
+- [ ] Selecionar e testar uma voz em português brasileiro com licença adequada.
+- [ ] Implementar ativação por botão antes de considerar palavra de ativação.
+- [ ] Permitir interromper a fala e alternar facilmente entre texto e voz.
+- [ ] Manter microfone desligado por padrão e mostrar claramente quando estiver ativo.
+
+**Critério de saída:** conversa de ida e volta por voz em português, com opção de usar somente texto.
+
+## Fase 4 — Ferramentas do computador
+
+- [ ] Criar um sistema de ferramentas tipadas, com entradas e saídas validadas.
+- [ ] Implementar leitura de arquivos somente em pastas autorizadas.
+- [ ] Implementar busca de arquivos e leitura de projetos.
+- [ ] Implementar edição com diff, backup e opção de desfazer.
+- [ ] Integrar Git para status, diff, branch e commits com revisão.
+- [ ] Integrar terminal por comandos permitidos e parâmetros validados.
+- [ ] Exigir confirmação para exclusões, instalações, comandos privilegiados, alterações de sistema e ações externas.
+- [ ] Adicionar registro local das ações executadas e seus resultados.
+- [ ] Adicionar botão global para pausar/revogar ferramentas.
+
+**Critério de saída:** Iasmin consegue trabalhar numa cópia de teste de um projeto, mostrar alterações, executar testes permitidos e reverter mudanças.
+
+## Fase 5 — Assistente de desenvolvimento de jogos
+
+- [ ] Criar um modo de projeto com contexto, tarefas, decisões e roadmap.
+- [ ] Ler estrutura e arquivos de projetos Godot/Python/C++ sem assumir uma engine específica.
+- [ ] Gerar e editar scripts e dados de jogo.
+- [ ] Criar sistemas de inventário, itens, equipamentos, atributos e progressão.
+- [ ] Criar sistemas de habilidades, elementos, fraquezas, resistências, imunidades e efeitos.
+- [ ] Ajudar com NPCs, inimigos, chefes, missões, diálogo e balanceamento.
+- [ ] Executar testes e validar mudanças em etapas pequenas.
+- [ ] Manter documentação e decisões no próprio repositório de cada jogo.
+
+**Critério de saída:** completar uma pequena funcionalidade de ponta a ponta num projeto de demonstração, com testes.
+
+## Fase 6 — Integração com ComfyUI
+
+- [ ] Criar adaptador opcional para a API local do ComfyUI.
+- [ ] Listar workflows e validar JSON antes de enviar.
+- [ ] Permitir executar workflows apenas após configuração explícita.
+- [ ] Consultar estado da fila e resultados.
+- [ ] Não copiar modelos nem modificar a instalação Vulkan existente.
+- [ ] Manter configurações e caminhos locais fora do Git.
+
+**Critério de saída:** selecionar e executar um workflow de teste, acompanhar a fila e mostrar o resultado.
+
+## Fase 7 — Iasmin como companheira de jogo
+
+### Jogos próprios ou modificáveis — prioridade
+
+- [ ] Definir um protocolo local entre jogo e assistente (HTTP/WebSocket).
+- [ ] O jogo envia estado resumido e ações disponíveis.
+- [ ] A IA escolhe somente entre ações válidas oferecidas pelo jogo.
+- [ ] O jogo valida cooldown, alcance, recursos, estado e regras antes de executar.
+- [ ] Implementar uma personagem-companheira com inventário, habilidades, objetivos e personalidade.
+- [ ] Criar decisões de combate, exploração, suporte e diálogo.
+- [ ] Adicionar testes para impedir ações inválidas ou loops de decisão.
+
+### Jogos de terceiros — experimental
+
+- [ ] Investigar captura de tela e interpretação visual.
+- [ ] Testar controle de entrada somente em jogos compatíveis e sem violar regras/anticheat.
+- [ ] Não tentar contornar anticheat, DRM ou controles de acesso.
+- [ ] Deixar claro quando a percepção visual ou o controle forem incertos.
+
+**Critério de saída:** Iasmin acompanha uma sessão de um jogo de demonstração e toma ações válidas como companheira.
+
+## Fase 8 — Qualidade e distribuição
+
+- [ ] Testes automatizados para memória, ferramentas, permissões e integrações.
+- [ ] Logs úteis sem senhas, tokens ou conteúdo sensível desnecessário.
+- [ ] Exportação/importação de configurações e memórias escolhidas pelo usuário.
+- [ ] Instalador ou inicializador simples para Windows.
+- [ ] Documentar requisitos, limitações, licenças e recuperação de falhas.
+- [ ] Testar uso de RAM/VRAM enquanto o ComfyUI está fechado e aberto.
+- [ ] Criar backups antes de atualizações.
+
+## Regras de execução do roadmap
+
+1. Trabalhar em uma fase de cada vez.
+2. Não marcar uma tarefa como concluída apenas porque o código foi escrito; executar e verificar.
+3. Fazer commits pequenos e explicar o que mudou.
+4. Não baixar modelos gigantes nem instalar dependências sem confirmar necessidade, espaço e compatibilidade.
+5. Proteger o ambiente ComfyUI Vulkan existente.
+6. Se a máquina não suportar uma configuração, reduzir contexto/camadas ou escolher uma alternativa validada, documentando a troca.
