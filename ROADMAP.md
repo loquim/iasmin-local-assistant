@@ -23,7 +23,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Confirmar RX 580 2048SP com 4 GB de VRAM; Windows reportou driver 31.0.21925.1001.
 - [x] Registrar diagnóstico: 15,95 GB RAM total, 7,69 GB livres no momento da medição e 71,33 GB livres no disco C.
 - [ ] Reconfirmar espaço livre e memória disponível antes do download/carregamento do modelo.
-- [ ] Verificar a compatibilidade atual do modelo 9B GGUF com o runtime escolhido.
+- [x] Confirmar pela documentação do KoboldCpp que Qwen 3.5 é suportado em versões recentes e que a build nocuda com Vulkan é a recomendada para AMD no Windows.
+- [ ] Validar carregamento real do arquivo Qwen3.5-9B-Q4_K_M.gguf no computador (compatibilidade documental não substitui teste local).
 - [ ] Medir consumo de RAM/VRAM, velocidade de geração e estabilidade com contexto pequeno.
 - [ ] Manter o ComfyUI Vulkan independente; não substituir nem alterar seu ambiente Python.
 
@@ -31,8 +32,8 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 
 ## Fase 1 — Cérebro local e interface mínima
 
-- [ ] Instalar/configurar KoboldCpp com Vulkan em uma pasta separada.
-- [ ] Configurar o modelo Qwen3.5 9B Q4_K_M como primeira opção.
+- [ ] Instalar KoboldCpp 1.126.2 (koboldcpp-nocuda.exe) em runtime/koboldcpp, usando Vulkan.
+- [ ] Baixar vultr/Qwen3.5-9B-GGUF / Qwen3.5-9B-Q4_K_M.gguf em models/llm e configurar como primeira opção.
 - [ ] Ajustar camadas na GPU, contexto e threads da CPU conforme medições reais.
 - [ ] Criar um pequeno serviço Python que conversa com a API local do runtime.
 - [ ] Criar uma interface desktop mínima com histórico de conversa.
@@ -162,3 +163,12 @@ Estrutura esperada:
 - [ ] Documentar backup, restauração e atualização sem espalhar arquivos pelo Windows.
 
 O ComfyUI Vulkan existente permanece onde está e será acessado pela API local. Não mover nem duplicar essa instalação durante a primeira versão. Drivers AMD/Vulkan e dependências do Windows permanecem instalados no sistema operacional.
+
+
+### Runtime/modelo selecionados para a primeira prova
+
+- KoboldCpp 1.126.2, build Windows nocuda, backend Vulkan.
+- Qwen3.5 9B GGUF Q4_K_M, arquivo de aproximadamente 6,13 GB.
+- Primeira sessão apenas texto, sem encoder multimodal.
+- Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
+- A máquina tem 4 GB de VRAM e 16 GB de RAM; velocidade e estabilidade são incógnitas até medir.
