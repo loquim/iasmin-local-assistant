@@ -75,6 +75,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Manter o histórico recente disponível no mesmo turno, mesmo quando a memória permanente é excluída.
 - [ ] Testar localmente a exclusão de memórias e a compreensão do histórico após esta atualização.
 - [ ] Validar que Iasmin prioriza a mensagem mais recente e não resume o histórico sem solicitação.
+- [x] Executar após a correção da classificação: 36/36 testes automatizados aprovados em 0,736 s no Windows do usuário (13/12/2026).
 - [x] Testar o envio do histórico completo; experimento revertido após o usuário confirmar latência muito maior e piora na resposta.
 - [x] Restaurar o limite configurado de mensagens recentes para manter o prompt curto.
 - [x] Filtrar blocos <think> na saída SSE e na resposta não-streaming, inclusive quando as tags chegam divididas entre blocos.
@@ -107,10 +108,10 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
 - [ ] Criar resumo de sessão para retomar projetos longos.
 - [x] Não transformar automaticamente inferências do modelo em fatos persistentes.
-- [ ] Reforçar a personalidade central nos prompts rápido, micro e completo sem aumentar desnecessariamente o tamanho dos prompts compactos.
+- [x] Reforçar a personalidade central nos prompts rápido, micro e completo sem aumentar desnecessariamente o tamanho dos prompts compactos.
 - [ ] Validar que Iasmin discorda com respeito, tem opiniões fundamentadas e não concorda automaticamente apenas para agradar.
 - [ ] Validar preferências conversacionais simuladas e recusas leves em brincadeiras/roleplay, sem recusar tarefas úteis e inofensivas.
-- [ ] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo compacto.
+- [x] Garantir que mensagens curtas dependentes do contexto (ex.: “Por que ele fez isso?” ou “E agora?”) preservem o histórico recente e não entrem no modo compacto; teste de regressão aprovado.
 - [ ] Definir e testar variações de tom contextuais (brincalhona, curiosa, tranquila, séria e focada), sem alegar emoções ou consciência reais.
 - [ ] Criar resumo de sessão para acompanhar conversas longas e partidas além da janela recente de contexto.
 
