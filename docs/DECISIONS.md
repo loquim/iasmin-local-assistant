@@ -186,3 +186,14 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Limite:** não alterar a configuração global do KoboldCpp para ativar thinking. O comportamento deve ser garantido no orquestrador e coberto por teste de regressão com a sequência técnica → pergunta comum → saudação.
 
 **Validação automatizada:** em 13/12/2026, o usuário executou a suíte no Windows e confirmou 32/32 testes aprovados em 0,587 s. A sequência testada resultou em `true` para a tarefa técnica e `false` para a pergunta comum e a saudação seguintes. Isso valida a decisão por requisição no orquestrador; não substitui um novo teste de latência com o modelo local real.
+
+
+## D-030 — Thinking reservado para tarefas técnicas complexas e modo compacto autossuficiente
+
+**Motivação observada em 13/12/2026:** uma solicitação simples para criar uma função Python ativou Thinking apenas por conter termos genéricos de programação. O modelo consumiu 700 tokens em 75,77 s sem entregar uma resposta final ao CLI. Uma pergunta geral e uma saudação também carregaram o prompt longo e o histórico porque o classificador não reconheceu essas formas de mensagem.
+
+**Decisão técnica:** nomes de linguagens e pedidos simples de código não ativam Thinking por si só. A ativação fica reservada a sinais explícitos de depuração, bugs, refatoração, arquitetura, diagnóstico ou planejamento complexo. Cada requisição continua sendo classificada de forma independente, com Thinking desligado por padrão.
+
+**Modo compacto:** perguntas gerais curtas e autossuficientes podem omitir histórico e memórias antigas para reduzir o prefill, desde que não façam referência a projetos, conversas anteriores ou contexto pessoal. Saudações comuns, incluindo "Oi, Iasmin! Tudo bem?", devem ser reconhecidas pelo micro-modo.
+
+**Validação pendente:** a nova classificação e os caminhos compactos foram cobertos por testes automatizados, mas a suíte atualizada e os tempos reais ainda precisam ser confirmados no computador do usuário.
