@@ -2,6 +2,14 @@
 
 Mudanças relevantes do projeto serão registradas aqui.
 
+## [0.2.11] — Conversa mais natural e correção de compatibilidade
+
+- Removida a instrução rígida de responder saudações em até seis palavras; o micro prompt agora pede naturalidade, espontaneidade e respostas proporcionais ao assunto.
+- Mantido o limite de 24 tokens somente como teto de segurança para saudações, sem exigir que a resposta use esse total.
+- Corrigido o orquestrador para só enviar `max_tokens` quando existe um limite específico. Chamadas comuns mantêm compatibilidade com provedores que não recebem esse argumento.
+- Atualizados os testes do micro prompt. A execução anterior no computador do usuário teve 29 aprovações e dois erros causados pelo argumento opcional; a nova suíte ainda aguarda reexecução.
+
+
 ## [0.2.10] — Micro-respostas para conversas sociais
 
 - Criado um segundo nível de resposta rápida para saudações, agradecimentos e interações sociais muito curtas.
