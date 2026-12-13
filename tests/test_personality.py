@@ -50,6 +50,25 @@ class PersonalityTests(unittest.TestCase):
             )
 
 
+    def test_conversation_style_varies_and_follows_topic_changes(self):
+        prompts = (
+            BASE_SYSTEM_PROMPT,
+            QUICK_CONVERSATION_PROMPT,
+            LIGHT_CONTEXT_PROMPT,
+            CONTEXTUAL_CONVERSATION_PROMPT,
+        )
+        for prompt in prompts:
+            self.assertTrue(
+                "não repita" in prompt.lower() or "sem repetir" in prompt.lower()
+            )
+            self.assertTrue(
+                "mudar de assunto" in prompt.lower()
+                or "mudança de assunto" in prompt.lower()
+            )
+        self.assertIn("não tente superar a ousadia", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("sem puxar o flerte anterior", LIGHT_CONTEXT_PROMPT)
+        self.assertIn('sem repetir "hahaha"', QUICK_CONVERSATION_PROMPT)
+
     def test_latest_user_request_has_priority_over_history(self):
         self.assertIn("A mensagem mais recente do usuário é a prioridade principal", BASE_SYSTEM_PROMPT)
         self.assertIn("não como uma pauta que precisa ser retomada", BASE_SYSTEM_PROMPT)
