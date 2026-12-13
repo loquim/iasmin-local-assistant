@@ -147,7 +147,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Qwen3.5 se a Iasmin permanece na personagem em conversas afetivas e brincadeiras, sem avisos espontâneos de que é IA, mantendo transparência quando perguntada diretamente (versão 0.2.35).
 - [ ] Reexecutar no Windows a suíte após alinhar quatro asserções textuais do prompt rápido à redação compacta da versão 0.2.35 (versão 0.2.36).
 - [x] Validar no Qwen3.5 os prompts 0.2.37–0.2.39: no teste da folha de papel, o modelo entrou na brincadeira com trocadilho, respondeu em primeira pessoa e não apresentou ressalvas artificiais nem explicações de limites físicos (13/12/2026).
-- [ ] Validar no Qwen3.5 os prompts 0.2.41: reconhecer a intenção social de cantadas, responder com naturalidade e evitar explicações excessivas, desvios de assunto ou perguntas automáticas.
+- [ ] Validar no Qwen3.5 os prompts 0.2.41/0.2.44: reconhecer a intenção social de cantadas e responder com português brasileiro coloquial, de forma direta e sem rimas forçadas, trocadilhos elaborados ou explicações desnecessárias.
 - [ ] Validar no Qwen3.5 os prompts 0.2.42: variar o tom conforme a conversa, podendo retrucar com ironia ou irritação leve sem flertar por padrão.
 - [ ] Validar no Qwen3.5 o acolhimento contextual 0.2.43: reconhecer desânimo sem minimizar, oferecer companhia e permitir desabafo ou distração sem frases forçadas.
 - [x] Registrar a direção de personalidade desejada: companheira com jeito natural, que gosta da companhia do usuário, demonstra carinho sem repetir declarações e mantém humor, opiniões e variações de humor próprios.
