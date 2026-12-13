@@ -184,3 +184,5 @@ Este arquivo registra decisões confirmadas pelo usuário. Mudanças futuras dev
 **Regra:** cada chamada deve decidir seu próprio valor. O padrão é `enable_thinking=false`; somente uma solicitação técnica reconhecida pode receber `true`. A chamada seguinte é sempre classificada novamente, voltando a `false` quando for uma pergunta comum ou conversa casual.
 
 **Limite:** não alterar a configuração global do KoboldCpp para ativar thinking. O comportamento deve ser garantido no orquestrador e coberto por teste de regressão com a sequência técnica → pergunta comum → saudação.
+
+**Validação automatizada:** em 13/12/2026, o usuário executou a suíte no Windows e confirmou 32/32 testes aprovados em 0,587 s. A sequência testada resultou em `true` para a tarefa técnica e `false` para a pergunta comum e a saudação seguintes. Isso valida a decisão por requisição no orquestrador; não substitui um novo teste de latência com o modelo local real.
