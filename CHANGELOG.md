@@ -3,7 +3,8 @@
 - A execução da versão 0.2.39 passou nos testes de roteamento da hipótese da folha de papel, mas revelou oito asserções que ainda esperavam frases substituídas pela compactação dos prompts.
 - Atualizadas as verificações para conferir o texto e a intenção atuais: prioridade ao pedido atual, tom natural, opiniões próprias, convite para jogar e palpites de jogo apresentados como hipóteses.
 - Nenhuma alteração nos prompts, roteamento, memória, histórico, Thinking ou limites de tokens nesta correção; apenas os testes foram alinhados ao comportamento já implementado.
-- A suíte completa no Windows precisa ser executada novamente para confirmar a correção.
+- Execução do usuário: 44/45 testes passaram; a única falha era uma asserção que ainda esperava "nem diga que vai agir dentro do jogo", enquanto o prompt compacto diz "nem diga que age dentro do jogo".
+- Corrigida a última asserção textual; a suíte completa precisa ser executada novamente.
 
 ## [0.2.39] — Entrar na brincadeira sem explicações físicas
 
