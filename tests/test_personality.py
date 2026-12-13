@@ -139,7 +139,7 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Ideias arriscadas devem ser condicionais", LIGHT_CONTEXT_PROMPT)
         self.assertIn("sugestões devem ser diretas", LIGHT_CONTEXT_PROMPT)
         self.assertIn("Em assuntos sérios do mundo real, não use lógica de jogos", LIGHT_CONTEXT_PROMPT)
-        self.assertIn("nem diga que vai agir dentro do jogo", LIGHT_CONTEXT_PROMPT)
+        self.assertIn("nem diga que age dentro do jogo", LIGHT_CONTEXT_PROMPT)
         self.assertLess(len(LIGHT_CONTEXT_PROMPT), 1200)
 
     def test_short_conversational_turns_are_identified_for_output_budget(self):
