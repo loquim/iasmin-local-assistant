@@ -31,3 +31,11 @@ Mudanças relevantes do projeto serão registradas aqui.
 - Confirmadas pela saída `--help` as opções `--usevulkan`, `--gpulayers`, `--contextsize` e a versão 1.126.2.
 
 - Confirmado no launcher do KoboldCpp que o backend Vulkan e a Radeon RX 580 aparecem corretamente; o carregamento do modelo continua pendente.
+
+## [0.1.3] — Vulkan detectado e modelo definido
+
+- Confirmado que o launcher do KoboldCpp abriu com Vulkan e listou a Radeon RX 580.
+- Fechado o launcher sem carregar modelo.
+- Definido como candidato inicial o `unsloth/Qwen3.5-9B-GGUF` — `Qwen3.5-9B-Q4_K_M.gguf`, 5,68 GB.
+- Registrado o SHA-256 publicado para validar o arquivo após o download.
+- O carregamento e a geração de texto ainda precisam ser testados localmente.
