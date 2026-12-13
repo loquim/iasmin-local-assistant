@@ -150,9 +150,13 @@ Captura de tela e automação de entrada são experimentais. Podem ser imprecisa
 A Iasmin deve manter aplicação, runtime, modelos, memória e configurações em uma única pasta-raiz no Windows. Caminho sugerido:
 
 ```text
-%USERPROFILE%\AI\Iasmin\
-├── app/                    # Código-fonte e interface
-│   └── .venv/              # Ambiente Python exclusivo da Iasmin
+%USERPROFILE%\AI\Iasmin\  # clone Git + instalação local
+├── core/                   # Núcleo, orquestração e memória
+├── interface/              # Interface desktop e avatar
+├── voice/                  # Reconhecimento e síntese de voz
+├── tools/                  # Ferramentas locais com permissões
+├── integrations/           # ComfyUI, editores e jogos
+├── .venv/                  # Ambiente Python exclusivo da Iasmin
 ├── runtime/
 │   └── koboldcpp/          # Executável/runtime local
 ├── models/
