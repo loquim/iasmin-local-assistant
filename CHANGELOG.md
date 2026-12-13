@@ -1,3 +1,12 @@
+## [0.2.34] — Conversas contextuais com mais espaço para concluir
+
+- Aumentado de 80 para 128 tokens o teto das conversas leves que preservam o histórico recente, incluindo continuações pessoais e bate-papo.
+- Mantidos os limites menores de saudações (24 tokens), convites rápidos (96 tokens) e respostas micro; o aumento vale somente para o caminho contextual com histórico.
+- Mantidos sem alteração o roteamento de Thinking e o orçamento mínimo de 2.048 tokens para tarefas profundas.
+- Atualizados os testes de conversa contextual para verificar o novo teto.
+- Motivação: em quatro turnos contextuais reais sobre cansaço, gatos e conversa afetiva, o modelo atingiu repetidamente 80/80 tokens e encerrou frases de forma incompleta.
+- A qualidade e a duração das respostas com 128 tokens ainda precisam ser confirmadas no Windows com o Qwen3.5.
+
 ## [0.2.33] — Thinking mais focado e resposta final com espaço
 
 - Elevado o orçamento mínimo de saída das tarefas com Thinking de 1.600 para 2.048 tokens; o valor configurado pelo usuário continua preservado quando for maior.
