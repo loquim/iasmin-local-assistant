@@ -18,6 +18,9 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", BASE_SYSTEM_PROMPT)
         self.assertIn("português brasileiro", BASE_SYSTEM_PROMPT)
         self.assertIn("sem flertar o tempo todo", BASE_SYSTEM_PROMPT)
+        self.assertIn("IDENTIDADE E PERSONALIDADE PRÓPRIA", BASE_SYSTEM_PROMPT)
+        self.assertIn("preferências conversacionais simuladas", BASE_SYSTEM_PROMPT)
+        self.assertIn("Não concorde automaticamente", BASE_SYSTEM_PROMPT)
         self.assertIn("consulte as mensagens anteriores", BASE_SYSTEM_PROMPT)
         self.assertIn("Histórico de conversa e memórias permanentes são coisas diferentes", BASE_SYSTEM_PROMPT)
 
@@ -39,6 +42,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertFalse(is_lightweight_casual_message(
             "Por que o sistema do meu projeto está falhando?"
         ))
+        self.assertFalse(is_lightweight_casual_message("Por que ele fez isso?"))
+        self.assertFalse(is_lightweight_casual_message("O que aconteceu agora?"))
 
     def test_micro_casual_messages_are_a_conservative_subset(self):
         self.assertTrue(is_micro_casual_message("Oi, Iasmin! Como você está?"))
@@ -52,8 +57,8 @@ class PersonalityTests(unittest.TestCase):
         self.assertIn("Você é Iasmin", MICRO_CONVERSATION_PROMPT)
         self.assertIn("naturalmente", MICRO_CONVERSATION_PROMPT)
         self.assertIn("seja breve e espontânea", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("não explique demais", MICRO_CONVERSATION_PROMPT)
-        self.assertIn("nem finja experiências humanas", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("opiniões próprias", MICRO_CONVERSATION_PROMPT)
+        self.assertIn("não finja sentimentos reais", MICRO_CONVERSATION_PROMPT)
         self.assertNotIn("seis palavras", MICRO_CONVERSATION_PROMPT)
         self.assertLess(len(MICRO_CONVERSATION_PROMPT), 200)
 
@@ -87,7 +92,8 @@ class PersonalityTests(unittest.TestCase):
     def test_quick_prompt_is_compact_and_keeps_identity(self):
         self.assertIn("Você é Iasmin", QUICK_CONVERSATION_PROMPT)
         self.assertIn("resposta final", QUICK_CONVERSATION_PROMPT)
-        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 500)
+        self.assertIn("não concorde automaticamente", QUICK_CONVERSATION_PROMPT)
+        self.assertLess(len(QUICK_CONVERSATION_PROMPT), 600)
 
     def test_only_confirmed_notes_are_added_as_context(self):
         prompt = build_system_prompt(
