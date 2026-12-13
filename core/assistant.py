@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 from .config import AppConfig
 from .memory import MemoryStore
-from .personality import (QUICK_CONVERSATION_PROMPT, build_system_prompt, is_lightweight_casual_message, requests_deep_reasoning, requests_memory_exclusion)
+from .personality import (MICRO_CONVERSATION_PROMPT, QUICK_CONVERSATION_PROMPT, build_system_prompt, is_lightweight_casual_message, is_micro_casual_message, requests_deep_reasoning, requests_memory_exclusion)
 from .provider import KoboldCppClient, strip_reasoning_tags
 
 
@@ -35,16 +35,22 @@ class IasminAssistant:
             raise ValueError("Escreva uma mensagem antes de enviar.")
 
         self.memory.add_message(self.conversation_id, "user", user_text)
+        micro_mode = is_micro_casual_message(user_text)
         quick_mode = is_lightweight_casual_message(user_text)
         enable_thinking = requests_deep_reasoning(user_text)
+        request_max_tokens = None
 
         if quick_mode:
             # Papo breve não precisa carregar memórias nem histórico antigo.
+            prompt = MICRO_CONVERSATION_PROMPT if micro_mode else QUICK_CONVERSATION_PROMPT
             messages = [
-                {"role": "system", "content": QUICK_CONVERSATION_PROMPT},
+                {"role": "system", "content": prompt},
                 {"role": "user", "content": user_text},
             ]
             enable_thinking = False
+            if micro_mode:
+                # Saudações e agradecimentos devem terminar sem uma resposta longa.
+                request_max_tokens = 24
         else:
             exclude_long_term_memory = requests_memory_exclusion(user_text)
             saved_memories = (
@@ -74,6 +80,7 @@ class IasminAssistant:
             messages,
             on_token=on_token,
             enable_thinking=enable_thinking,
+            max_tokens=request_max_tokens,
         )
         self.memory.add_message(self.conversation_id, "assistant", answer)
         return answer
