@@ -97,9 +97,11 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [x] Validar a regressão do Thinking por chamada: teste local no Windows confirmou a sequência tarefa técnica (`true`) → pergunta comum (`false`) → saudação (`false`); 32/32 testes aprovados em 0,587 s (13/12/2026).
 - [x] Executar a suíte após refinar o classificador: 35/35 testes aprovados em 0,757 s no Windows do usuário (13/12/2026).
 - [x] Validar por testes automatizados que pedidos independentes de funções simples, perguntas gerais curtas e saudações usam o prompt compacto sem Thinking e sem histórico antigo.
-- [ ] Repetir com o Qwen3.5 real o teste de geração de código simples: a execução anterior com Thinking ativado atingiu o teto de 700 tokens sem entregar resposta final ao CLI.
+- [x] Repetir com o Qwen3.5 real o teste de geração de código simples em modo compacto: resposta final entregue corretamente, 161 tokens de prompt, prefill de 2,22 s e geração de 104 tokens em 7,99 s (10,22 s no total; `enable_thinking=false`; 13/12/2026).
 - [x] Corrigir a expectativa incorreta do teste de código simples e validar o novo caminho compacto; suíte completa aprovada com 35/35 testes em 0,757 s.
-- [ ] Medir prefill, geração e tempo total após a correção e o ajuste de personalidade; meta desejada pelo usuário: aproximadamente 0,5–1,0 s para saudações simples (ainda não comprovada e pode exceder o limite no modelo 9B).
+- [x] Medir prefill, geração e tempo total dos três fluxos compactos no Qwen3.5 real (13/12/2026): função Python — 161 tokens, prefill 2,22 s, geração 104 tokens em 7,99 s, total 10,22 s; pergunta geral — 126 tokens, prefill 1,80 s, geração 86 tokens em 6,57 s, total 8,40 s; saudação — 59 tokens, prefill 0,85 s, geração 12 tokens em 0,87 s, total 1,75 s. Os três payloads confirmaram `enable_thinking=false` e o CLI exibiu as respostas finais.
+- [ ] Reduzir a latência do micro-modo de saudação de 1,75 s para a meta desejada de aproximadamente 0,5–1,0 s, sem sacrificar naturalidade nem estabilidade.
+- [ ] Refinar a qualidade das respostas em português: considerar vogais acentuadas em exemplos de código e evitar analogias que confundam o espalhamento da luz pelas moléculas do ar com gotículas de água.
 - [ ] Comparar várias saudações consecutivas para verificar se FastForwarding reaproveita o prefixo estável do prompt.
 - [ ] Investigar cache de prompt apenas com suporte explícito e medição real, sem aumentar o histórico enviado.
 - [ ] Adicionar exportação/importação de memórias escolhidas pelo usuário.
