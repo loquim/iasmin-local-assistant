@@ -4,7 +4,8 @@
 - A execução local da versão 0.2.55 passou em 41/47 testes (0,926 s). As seis falhas eram expectativas textuais antigas: capitalização do modo rápido, formulação de opiniões e frases/expressões que deixaram de fazer parte dos prompts compactos.
 - Atualizadas as verificações para aceitar capitalização independente e conferir as instruções atuais de variação, flerte e mudança de assunto.
 - Nenhuma alteração nos prompts de produção, personalidade, roteamento, memória, histórico, Thinking, provedor ou limites de tokens.
-- Reexecutar a suíte no Windows para confirmar 47/47.
+- A primeira reexecução após a correção passou em 46/47 testes (0,830 s). Restou uma asserção no teste de convite para jogar que ainda comparava a capitalização literal do prompt; corrigida na versão 0.2.57.
+- Nenhuma mudança nos prompts de produção; repetir a suíte no Windows para confirmar 47/47.
 
 
 ## [0.2.55] — Conversa menos repetitiva e melhor mudança de assunto
