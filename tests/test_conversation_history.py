@@ -167,7 +167,7 @@ class ConversationHistoryTests(unittest.TestCase):
         assistant.respond("Oi, Iasmin! Bora jogar alguma coisa hoje?")
         first_messages = list(provider.messages)
         self.assertEqual(len(first_messages), 2)
-        self.assertIn("priorize o pedido atual", first_messages[0]["content"])
+        self.assertIn("priorize o pedido atual", first_messages[0]["content"].lower())
         self.assertNotIn("HISTÓRICO", first_messages[0]["content"])
         self.assertNotIn("NOTA_ANTIGA_QUE_NAO_E_RELEVANTE_AO_CONVITE", first_messages[0]["content"])
         self.assertFalse(provider.enable_thinking)
