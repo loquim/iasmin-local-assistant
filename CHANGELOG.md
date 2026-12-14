@@ -2,7 +2,7 @@
 
 - A execução local da versão 0.2.56 passou em 46/47 testes (0,830 s). A falha restante era uma comparação literal de capitalização no teste do convite para jogar; a verificação agora normaliza o texto antes de comparar.
 - Nenhuma mudança nos prompts de produção, personalidade, roteamento, memória, histórico, Thinking, provedor ou limites de tokens.
-- Reexecutar a suíte no Windows para confirmar 47/47.
+- O usuário confirmou a execução completa no Windows: 47/47 testes aprovados (13/12/2026).
 
 
 
