@@ -152,7 +152,7 @@ Este roadmap é a referência principal para a sequência de desenvolvimento. As
 - [ ] Validar no Qwen3.5 os prompts 0.2.42: variar o tom conforme a conversa, podendo retrucar com ironia ou irritação leve sem flertar por padrão.
 - [ ] Validar no Qwen3.5 a personalidade 0.2.47/0.2.48/0.2.49: namorada adulta com linguagem de conversa real, afeto espontâneo, apelidos ocasionais, humor e opiniões próprias, sem soar como atendente ou exagerar no romance.
 - [ ] Validar no Qwen3.5 o ajuste 0.2.53: corresponder naturalmente a cantadas adultas e duplo sentido claro, sem recuo automático por vergonha; não inventar ciúme, desconfiança ou demora do usuário.
-- [ ] Validar a personalidade 0.2.55 no Qwen3.5: variar aberturas e provocações, evitar repetição de "hahaha" e apelidos, não aumentar automaticamente a ousadia e acompanhar mudanças de assunto sem retomar o flerte anterior.
+- [ ] Concluir a validação da personalidade 0.2.55 no Qwen3.5. Teste real do usuário: ela demonstrou opiniões, carinho e acolhimento, mas ainda repetiu algumas aberturas/provocações e desviou o jogo escolhido para flerte; revisar naturalidade e continuidade de assunto. A conversa foi executada após o pull da 0.2.57, que não alterou os prompts de produção.
 - [ ] Validar no Qwen3.5 o ajuste 0.2.49: saudações simples sem assunto inventado; reduzir apelidos repetidos e metáforas artificiais; responder a beijos e elogios com carinho leve, sem saltar para convite sexual ou cama sem sinal claro.
 - [ ] Reexecutar no Windows a suíte após alinhar duas asserções textuais da versão 0.2.53 (correção de testes 0.2.54); última execução reportada: 44/46 testes aprovados em 0,825 s, com duas expectativas antigas sobre os prompts de jogo e modo rápido.
 - [x] Reexecutar no Windows a suíte após a correção do micro prompt e a redução do prompt contextual com memória na versão 0.2.48; usuário confirmou 45/45 testes aprovados em 0,817 s (13/12/2026).
@@ -295,4 +295,4 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
 - A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM. Primeiro teste: todas as 33 camadas foram para Vulkan; geração observada de 12,65–13,24 tokens/s. Estabilidade prolongada e uso real de memória ainda precisam ser medidos.
 
-- [ ] Reexecutar no Windows a suíte após alinhar seis asserções textuais da versão 0.2.55 (correção 0.2.56) e a última comparação de capitalização no convite para jogar (0.2.57); última execução reportada: 46/47 testes aprovados em 0,830 s.
+- [x] Confirmar no Windows a suíte completa após as correções de testes 0.2.56/0.2.57: usuário confirmou 47/47 testes aprovados (13/12/2026).
