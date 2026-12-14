@@ -295,4 +295,4 @@ O ComfyUI Vulkan existente permanece onde está e será acessado pela API local.
 - Contexto inicial conservador (2k–4k) e camadas Vulkan parciais, ajustadas por teste. Fechar o ComfyUI e outros programas pesados durante o primeiro carregamento.
 - A máquina tem 8 GB de VRAM informados pelo usuário e 16 GB de RAM. Primeiro teste: todas as 33 camadas foram para Vulkan; geração observada de 12,65–13,24 tokens/s. Estabilidade prolongada e uso real de memória ainda precisam ser medidos.
 
-- [ ] Reexecutar no Windows a suíte após alinhar seis asserções textuais da versão 0.2.55 (correção de testes 0.2.56); última execução reportada: 41/47 aprovados em 0,926 s. As seis falhas eram expectativas antigas de texto/capitalização nos prompts rápidos e contextual leve.
+- [ ] Reexecutar no Windows a suíte após alinhar seis asserções textuais da versão 0.2.55 (correção 0.2.56) e a última comparação de capitalização no convite para jogar (0.2.57); última execução reportada: 46/47 testes aprovados em 0,830 s.
